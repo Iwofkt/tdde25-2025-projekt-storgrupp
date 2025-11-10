@@ -1,0 +1,7 @@
+# -- Constants
+FRAME_RATE = 50  # Framerate
+TILE_SIZE = 40  # Default size of tiles
+BULLET_SPEED = 5
+SHOOT_DELAY = 200
+TANK_ACCELERATION = 0.4
+TANK_NORMAL_MAX_SPEED = 5.0

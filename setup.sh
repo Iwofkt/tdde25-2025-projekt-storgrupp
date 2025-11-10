@@ -16,7 +16,7 @@ then
 fi
 
 # Check if the 'ctf-env' environment was already created
-if [ -d "ctf-env" ] 
+if [ -d "ctf-env" ]
 then
     # Check that it is a valid python environment
     if ! [ -f "ctf-env/bin/activate" ]
@@ -24,7 +24,7 @@ then
         printf "${RED}'ctf-env' does not appear to be a valid python environment. Remove it with 'rm -rf ctf-env' and try again.${NC}\n"
         return
     fi
-    printf "Virtual environment already exists, reusing...\n" 
+    printf "Virtual environment already exists, reusing...\n"
 else
   # Create the environment
   printf "${GREEN}Creating virtual environment in 'ctf-env'.${NC}\n"
