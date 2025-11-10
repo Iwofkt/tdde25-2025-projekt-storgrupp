@@ -7,6 +7,7 @@ from game.utils.image_loader import get_bullet
 import math
 import pymunk
 
+
 def clamp(min_max, value):
     """ Convenient helper function to bound a value to a specific interval. """
     return min(max(-min_max, value), min_max)

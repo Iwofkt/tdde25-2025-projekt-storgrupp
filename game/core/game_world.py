@@ -2,6 +2,8 @@ from ..entities import box, tank, base, flag, static_barrier
 from ..entities.lights import circle_light
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD
+from game.entities.score import Score
+from game.entities.highscore import Highscore
 
 
 class GameWorld:
@@ -11,6 +13,7 @@ class GameWorld:
         self.game_objects_list = []
         self.tanks_list = []
         self.lights_list = []
+        self.text_list = []
 
         self.flag_inst = None
         self.create_world()
@@ -63,6 +66,11 @@ class GameWorld:
         
         # -- Create the static barriers
         self.create_static_barriers()
+
+        # -- Create text instance
+        self.text_list.append(Score())
+        self.text_list.append(Highscore())
+        
     
     def create_static_barriers(self):
         # left barrier
@@ -107,3 +115,17 @@ class GameWorld:
     
     def get_player_tank(self):
         return self.tanks_list[0] if self.tanks_list else None
+    
+
+    def reset_map(self):
+        # Reset flag
+        self.get_player_tank().flag = None
+        self.flag_inst.is_on_tank = False
+        self.flag_inst.x, self.flag_inst.y = self.current_map.flag_position
+        self.flag_inst.orientation = 0
+
+        # Reset tank
+
+
+
+        

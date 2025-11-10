@@ -56,13 +56,18 @@ class Game:
 
             # Post-update and check win condition
             if self.game_world.post_update():
+                # Update the score by 1, when win
+                self.game_world.text_list[0].update_score(1)
+                self.game_world.text_list[1].update_score(1)
                 print("Tank has won!")
-                break
+                self.game_world.reset_map()
+                
 
             # -- Update Display
             self.renderer.render(
                 self.game_world.game_objects_list,
-                self.game_world.lights_list
+                self.game_world.lights_list,
+                self.game_world.text_list
             )
 
             # Control the game frame rate
