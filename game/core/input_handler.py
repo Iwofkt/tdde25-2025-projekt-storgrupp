@@ -3,7 +3,7 @@ from pygame.locals import (
     K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, K_SPACE,
     KEYDOWN, KEYUP, QUIT, K_w, K_a, K_s, K_d
 )
-from ..entities.lights import circle_light
+from ..entities.light_objects import circle_light
 
 
 class InputHandler:
@@ -79,6 +79,8 @@ class InputHandler:
             bullet = player_tank.shoot(self.space, )
             if bullet:
                 self.game_world.game_objects_list.append(bullet)
-                light = circle_light.CircleLight(bullet.body.position, (40, 40, 10), 8)
+                light = circle_light.CircleLight(
+                    bullet.body.position, (40, 40, 10), 8
+                    )
                 self.game_world.lights_list.append(light)
                 bullet.follow = light

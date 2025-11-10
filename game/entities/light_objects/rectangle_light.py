@@ -1,16 +1,24 @@
-from game.entities.lights.light import Light
+from game.entities.light_objects.light_object import Light
 import pygame
-from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
+from pygame import BLEND_RGB_ADD
+
 
 class RectangleLight(Light):
     """Rectangular light source"""
 
-    def __init__(self, position, color, size, blend_mode=BLEND_RGB_ADD):
+    def __init__(
+            self,
+            position: tuple[int, int],
+            color,
+            size,
+            blend_mode: int = BLEND_RGB_ADD
+            ):
+
         self.width, self.height = size
         super().__init__(position, color, blend_mode)
 
     def _create_surface(self):
-        surf = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
+        surf = pygame.Surface((self.width, self.height))
         surf.fill(self.color)
         return surf
 

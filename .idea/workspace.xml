@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/highscore.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/lights/circle_light.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/lights/circle_light.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/lights/light.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/lights/light.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/lights/rectangle_light.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/lights/rectangle_light.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/score.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/static_barrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/static_barrier.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="350XK15JAsElDbQkfR2XYaL7mGy" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.ctf.executor": "Run",
+    "Python.highscore.executor": "Run",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "dev",
+    "last_opened_file_path": "/home/simon/Developer/School/tdde25-2025-projekt-storgrupp-4-01",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="" />
+      <created>1762247894976</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1762247894976</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

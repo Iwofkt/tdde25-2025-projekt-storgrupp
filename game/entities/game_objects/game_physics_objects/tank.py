@@ -60,7 +60,9 @@ class Tank(GamePhysicsObject):
         self.body.angular_velocity = 0
 
     def update(self):
-        """ A function to update the objects coordinates. Gets called at every tick of the game. """
+        """
+        A function to update the objects coordinates. Gets called at every tick of the game.
+        """
 
         # Creates a vector in the direction we want accelerate / decelerate
         acceleration_vector = pymunk.Vec2d(0, self.TANK_ACCELERATION * self.acceleration).rotated(self.body.angle)
@@ -104,12 +106,33 @@ class Tank(GamePhysicsObject):
         """ Check if the current tank has won (if it is has the flag and it is close to its start position). """
         return self.flag is not None and (self.start_position - self.body.position).length < 0.2
 
-    def shoot(self, space):
-        """ Call this function to shoot a missile"""
+    def shoot(self, space: pymunk.Space):
+        """
+        Call this function to shoot a missile
+        """
         bullet_position = self.body.position + pymunk.Vec2d(-0.2, 0.3).rotated(self.body.angle)
         now = pygame.time.get_ticks()
         ready = (now - self.last_shot) > SHOOT_DELAY
+
+        # Only shoot if the shoot delay time has passed
         if ready:
             self.last_shot = now
-            bullet = Bullet(bullet_position.x, bullet_position.y, math.degrees(self.body.angle), get_bullet(), space)
+            # Create the bullet
+            bullet = Bullet(
+                bullet_position.x,
+                bullet_position.y,
+                math.degrees(self.body.angle),
+                get_bullet(),
+                space)
             return bullet
+
+    def reset(self):
+        """ Resets the tank to its start position and orientation """
+        self.body.position = self.start_position
+        self.body.angle = 0
+        self.body.velocity = pymunk.Vec2d.zero()
+        self.body.angular_velocity = 0
+        self.acceleration = 0
+        self.rotation = 0
+        self.flag = None
+        self.max_speed = TANK_NORMAL_MAX_SPEED

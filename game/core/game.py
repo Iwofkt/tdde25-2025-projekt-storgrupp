@@ -6,8 +6,6 @@ from .game_world import GameWorld
 from .renderer import Renderer
 from .input_handler import InputHandler
 from ..maps import tilemaps as maps
-from ..entities.lights import rectangle_light
-from pygame import BLEND_RGB_SUB
 
 
 class Game:
@@ -22,19 +20,13 @@ class Game:
 
         # -- Initialise the physics engine
         self.space = pymunk.Space()
-        self.space.gravity = (0.0, 0.0)
-        self.space.damping = 0.1 # Adds friction to the ground for all objects
+        self.space.gravity = (0.0, 0.0)  # No gravity in top-down view
+        self.space.damping = 0.1  # Adds friction to the ground for all objects
 
         # -- Initialize the components
         self.game_world = GameWorld(self.current_map, self.space)
         self.renderer = Renderer(self.screen, self.current_map)
         self.input_handler = InputHandler(self.space, self.game_world)
-
-        # Add darkness to the whole map
-        darkness = rectangle_light.RectangleLight(
-            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
-        )
-        self.game_world.lights_list.append(darkness)
 
         # -- Initialise the clock
         self.clock = pygame.time.Clock()
@@ -59,9 +51,7 @@ class Game:
                 # Update the score by 1, when win
                 self.game_world.text_list[0].update_score(1)
                 self.game_world.text_list[1].update_score(1)
-                print("Tank has won!")
                 self.game_world.reset_map()
-                
 
             # -- Update Display
             self.renderer.render(

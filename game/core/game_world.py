@@ -1,18 +1,20 @@
-from ..entities import box, tank, base, flag, static_barrier
-from ..entities.lights import circle_light
+from ..entities import box, tank, base, flag, static_barrier, game_object
+from game.entities import light_object, rectangle_light, circle_light
 from ..utils import image_loader
-from pygame import BLEND_RGB_ADD
-from game.entities.score import Score
-from game.entities.highscore import Highscore
+from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
+from game.entities.text_objects.score import Score
+from game.entities.text_objects.highscore import Highscore
+from game.maps.map import Map
+from pymunk import Space
 
 
 class GameWorld:
-    def __init__(self, current_map, space):
-        self.space = space
-        self.current_map = current_map
-        self.game_objects_list = []
-        self.tanks_list = []
-        self.lights_list = []
+    def __init__(self, current_map: Map, space: Space):
+        self.space: Space = space
+        self.current_map: Map = current_map
+        self.game_objects_list: list[game_object.GameObject] = []
+        self.tanks_list: list[tank.Tank] = []
+        self.lights_list: list[light_object.Light] = []
         self.text_list = []
 
         self.flag_inst = None
@@ -26,31 +28,40 @@ class GameWorld:
                 box_type = self.current_map.boxAt(x, y)
                 # If the box type is not 0 (aka grass tile), create a box
                 if box_type != 0:
-                    # Create a "Box" using the box type, aswell as the x,y coordinates,
-                    # and the pymunk space
-                    box_inst = box.get_box_with_type(x, y, box_type, self.space)
+                    # Create a "Box" using the box type, as well as the x,y
+                    # coordinates, and the pymunk space
+                    box_inst = box.get_box_with_type(
+                        x, y, box_type, self.space
+                        )
+
                     self.game_objects_list.append(box_inst)
 
         # -- Create the tanks
-        # Loop over the starting poistion
+        # Loop over the starting position
         for i in range(0, len(self.current_map.start_positions)):
             # Get the starting position of the tank "i"
             pos = self.current_map.start_positions[i]
-            # Create the tank, image_loader.get_tanks() contains the images representing the tanks
+
+            # Create the tank
             tank_inst = tank.Tank(
-                pos[0], pos[1], pos[2], image_loader.get_tanks()[i], self.space
-            )
+                pos[0], pos[1], pos[2],
+                image_loader.get_tanks()[i], self.space)
+
             # Add the tank to the list of tanks
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
-        
+
         # -- Create the flag
         self.flag_inst = flag.Flag(
             self.current_map.flag_position[0],
             self.current_map.flag_position[1]
         )
         self.game_objects_list.append(self.flag_inst)
-        flag_light = circle_light.CircleLight((self.flag_inst.x, self.flag_inst.y), (50, 15, 15), 50, BLEND_RGB_ADD)
+
+        # Create flag light
+        flag_light = circle_light.CircleLight(
+            (self.flag_inst.x, self.flag_inst.y),
+            (50, 15, 15), 50, BLEND_RGB_ADD)
         self.lights_list.append(flag_light)
         self.flag_inst.follow = flag_light
 
@@ -59,19 +70,24 @@ class GameWorld:
             pos = self.current_map.start_positions[i]
             base_inst = base.Base(pos[0], pos[1], image_loader.get_bases()[i])
             self.game_objects_list.append(base_inst)
-            
+
             # Create base light
             base_light = circle_light.CircleLight(pos, (25, 25, 25), 75, BLEND_RGB_ADD)
             self.lights_list.append(base_light)
-        
+
         # -- Create the static barriers
         self.create_static_barriers()
 
         # -- Create text instance
         self.text_list.append(Score())
         self.text_list.append(Highscore())
-        
-    
+
+        # Add darkness to the whole map
+        darkness = rectangle_light.RectangleLight(
+            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
+        )
+        self.lights_list.append(darkness)
+
     def create_static_barriers(self):
         # left barrier
         static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space)
@@ -104,18 +120,17 @@ class GameWorld:
     def post_update(self):
         for obj in self.game_objects_list:
             obj.post_update()
-        
-        for tank in self.tanks_list:
+
+        for tank_inst in self.tanks_list:
             # Grab the flag if possible
-            tank.try_grab_flag(self.flag_inst)
+            tank_inst.try_grab_flag(self.flag_inst)
             # Check for win condition
-            if tank.has_won():
+            if tank_inst.has_won():
                 return True  # Win condition met
         return False
-    
+
     def get_player_tank(self):
         return self.tanks_list[0] if self.tanks_list else None
-    
 
     def reset_map(self):
         # Reset flag
@@ -124,8 +139,6 @@ class GameWorld:
         self.flag_inst.x, self.flag_inst.y = self.current_map.flag_position
         self.flag_inst.orientation = 0
 
-        # Reset tank
-
-
-
-        
+        # Reset tanks
+        for tank_inst in self.tanks_list:
+            tank_inst.reset()
