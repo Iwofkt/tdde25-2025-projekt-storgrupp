@@ -1,9 +1,6 @@
-from ..entities import box, tank, base, flag, static_barrier, game_object
-from game.entities import light_object, rectangle_light, circle_light
+from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
-from game.entities.text_objects.score import Score
-from game.entities.text_objects.highscore import Highscore
 from game.maps.map import Map
 from pymunk import Space
 
@@ -16,6 +13,7 @@ class GameWorld:
         self.tanks_list: list[tank.Tank] = []
         self.lights_list: list[light_object.Light] = []
         self.text_list = []
+        self.particles_list = []
 
         self.flag_inst = None
         self.create_world()
@@ -79,8 +77,8 @@ class GameWorld:
         self.create_static_barriers()
 
         # -- Create text instance
-        self.text_list.append(Score())
-        self.text_list.append(Highscore())
+        self.text_list.append(score.Score())
+        self.text_list.append(highscore.Highscore())
 
         # Add darkness to the whole map
         darkness = rectangle_light.RectangleLight(
@@ -93,7 +91,7 @@ class GameWorld:
         static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space)
         # right barrier
         static_barrier.StaticBarrier(
-            self.current_map.width, 0, 
+            self.current_map.width, 0,
             self.current_map.width, self.current_map.height, self.space
         )
         # top barrier
@@ -142,3 +140,10 @@ class GameWorld:
         # Reset tanks
         for tank_inst in self.tanks_list:
             tank_inst.reset()
+
+    def create_particle(self):
+        particle_inst = particles.Particle(self.space)
+        particle_inst.rand_velocity()
+        self.particles_list.append(particle_inst)
+        print(len(self.particles_list))
+        print(self.particles_list[0].body.position)

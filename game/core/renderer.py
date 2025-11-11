@@ -1,5 +1,5 @@
 import pygame
-from ..utils import image_loader
+from game.utils import image_loader
 
 
 class Renderer:
@@ -28,7 +28,7 @@ class Renderer:
     # -- Update Display
 
     # Display the background on the screen
-    def render(self, game_objects, lights_list, text_list):
+    def render(self, game_objects, lights_list, text_list, particle_list):
         self.screen.blit(self.background, (0, 0))
 
         # Update the display of the game objects on the screen
@@ -38,10 +38,13 @@ class Renderer:
         # Update the display of the lights on the screen
         for light in lights_list:
             light.update_screen(self.screen)
-        
+
         # Update the display of the text on the screen
         for text in text_list:
             text.update_screen(self.screen)
+
+        for particle in particle_list:
+            particle.update_screen(self.screen)
 
         # Redisplay the entire screen (see double buffer technique)
         pygame.display.flip()

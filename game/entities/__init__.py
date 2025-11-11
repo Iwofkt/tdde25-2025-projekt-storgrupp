@@ -1,5 +1,5 @@
 # Import all public classes
-from game.entities import static_barrier
+from game.entities import static_barrier, particles
 from game.entities.game_objects import game_object
 from game.entities.game_objects.game_physics_objects import box, tank, game_physics_object, bullet
 from game.entities.light_objects import light_object, rectangle_light, circle_light
@@ -25,5 +25,6 @@ __all__ = [
     "flag",
     "highscore",
     "score",
-    "text_object"
+    "text_object",
+    "particles"
 ]

@@ -1,6 +1,5 @@
 import pygame
 import pymunk
-import pymunk.pygame_util
 from config.settings import FRAME_RATE
 from .game_world import GameWorld
 from .renderer import Renderer
@@ -35,8 +34,12 @@ class Game:
     # ----- Main Loop -----#
 
     def run(self):
+
         # -- Handle the events (now dependent on eventhandler running)
         while self.input_handler.running:
+            for i in range(10):
+                self.game_world.create_particle()
+
             player_tank = self.game_world.get_player_tank()
             self.input_handler.handle_events(player_tank)
 
@@ -57,7 +60,8 @@ class Game:
             self.renderer.render(
                 self.game_world.game_objects_list,
                 self.game_world.lights_list,
-                self.game_world.text_list
+                self.game_world.text_list,
+                self.game_world.particles_list
             )
 
             # Control the game frame rate
