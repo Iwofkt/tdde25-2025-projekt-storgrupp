@@ -1,10 +1,9 @@
-import pygame
 from game.entities.text_objects.text_object import TextObject
 
 
 class Highscore(TextObject):
     def __init__(self):
-        super().__init__("Score: 0")
+        super().__init__("Highscore: 0")
         self.score = 0
         self.position = (5, 22)
 
