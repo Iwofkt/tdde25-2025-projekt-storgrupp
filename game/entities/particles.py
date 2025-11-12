@@ -36,7 +36,7 @@ class Particle:
             random.uniform(position[0], position[0] + spawn_area[0]),
             random.uniform(position[1], position[1] + spawn_area[1]),
         )
-        self.body.velocity = pymunk.Vec2d(*velocity)
+        self.set_velocity(velocity[0], velocity[1])
         self.body.velocity_func = no_damping
 
         self.shape = pymunk.Circle(self.body, self.radius)
@@ -67,7 +67,10 @@ class Particle:
         """Assign a small random velocity to the particle."""
         angle = random.uniform(0, math.pi * 2)
         speed = random.uniform(0, 0.1)  # tile units per second
-        self.body.velocity = pymunk.Vec2d(speed, 0).rotated(angle)
+        self.set_velocity(angle, speed)
+
+    def set_velocity(self, angle, speed):
+        self.body.velocity = pymunk.Vec2d(0, speed).rotated(angle)
 
     def update_screen(self, screen):
         """Draw the particle on the given screen surface."""
