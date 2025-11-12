@@ -34,6 +34,9 @@ class Renderer:
         # Update the display of the game objects on the screen
         for obj in game_objects:
             obj.update_screen(self.screen)
+        
+        for particle in particle_list:
+            particle.update_screen(self.screen)
 
         # Update the display of the lights on the screen
         for light in lights_list:
@@ -43,8 +46,6 @@ class Renderer:
         for text in text_list:
             text.update_screen(self.screen)
 
-        for particle in particle_list:
-            particle.update_screen(self.screen)
 
         # Redisplay the entire screen (see double buffer technique)
         pygame.display.flip()

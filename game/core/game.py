@@ -37,8 +37,6 @@ class Game:
 
         # -- Handle the events (now dependent on eventhandler running)
         while self.input_handler.running:
-            for i in range(10):
-                self.game_world.create_particle()
 
             player_tank = self.game_world.get_player_tank()
             self.input_handler.handle_events(player_tank)

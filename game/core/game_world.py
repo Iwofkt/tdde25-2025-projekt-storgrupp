@@ -1,3 +1,5 @@
+import random
+
 from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
@@ -86,6 +88,9 @@ class GameWorld:
         )
         self.lights_list.append(darkness)
 
+        #Create dust:
+        self.create_dust()
+
     def create_static_barriers(self):
         # left barrier
         static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space)
@@ -141,9 +146,19 @@ class GameWorld:
         for tank_inst in self.tanks_list:
             tank_inst.reset()
 
-    def create_particle(self):
-        particle_inst = particles.Particle(self.space)
-        particle_inst.rand_velocity()
-        self.particles_list.append(particle_inst)
-        print(len(self.particles_list))
-        print(self.particles_list[0].body.position)
+    def create_dust(self):
+        for i in range(1100):
+            color = random.randint(10, 100)
+            particle_inst = particles.Particle(
+                self.space,
+                (
+                    color,
+                    color,
+                    color,
+                    random.randint(10, 50)),
+                1,
+                (0, 0),
+                0,
+                (self.current_map.width, self.current_map.height))
+            particle_inst.rand_velocity()
+            self.particles_list.append(particle_inst)
