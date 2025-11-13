@@ -1,6 +1,6 @@
 import random
 
-from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles
+from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles, raycasting
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
@@ -48,6 +48,8 @@ class GameWorld:
 
         #Create dust:
         self.create_dust()
+
+        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
     
 
     ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
@@ -143,7 +145,7 @@ class GameWorld:
     # Add darkness function
     def create_darkness(self):
         darkness = rectangle_light.RectangleLight(
-            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
+            (0, 0), (10, 10, 10), self.current_map.rect().size, BLEND_RGB_SUB
         )
         self.lights_list.append(darkness)
 

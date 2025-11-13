@@ -7,52 +7,75 @@ class Raycasting():
     """ Implements raycasting fog of war """
 
     def __init__(self, current_map, player_tank):
-        # global constants
-        self.screen_width = current_map.height
-        self.screen_height = current_map.width
+        # store map and player
+        self.current_map = current_map
+        self.player_tank = player_tank
 
-        self.MAP_SIZE = 8
+        # screen size in pixels
+        self.screen_width, self.screen_height = current_map.rect().size
 
+        # angles and ray constants
         self.half_fov = FOV / 2
         self.step_angle = FOV / CASTED_RAYS
 
-        self.current_pos = player_tank.body.position
-        self.player_x = self.current_pos.x
-        self.player_y = self.current_pos.y
-        
-        self.start_angle = player_tank.body.angle - self.half_fov
-
-        self.light_points = []
-        
-        self.map_len = current_map.boxes
+        # convenience references
+        self.tile_size = TILE_SIZE
+        self.map_boxes = current_map.boxes
 
     # raycasting light and shadow system
-    def cast_light(self, screen):
+    def update(self, screen):
+        current_pos = self.player_tank.body.position
+        # convert physics (tile) coords to pixel coords for rendering/raycasting
+        player_x = current_pos.x * self.tile_size
+        player_y = current_pos.y * self.tile_size
+
+        light_points = []
+
+        # body.angle is already in radians
+        start_angle = self.player_tank.body.angle - self.half_fov
+
+        map_w = self.current_map.width
+        map_h = self.current_map.height
+
         for ray in range(CASTED_RAYS):
+            angle = start_angle + ray * self.step_angle
+            dx = -math.sin(angle)
+            dy = math.cos(angle)
+
+            hit = False
+            # step along the ray in pixels (can increase step for perf)
             for depth in range(MAX_DEPTH):
-                target_x = self.player_x - math.sin(self.start_angle) * depth
-                target_y = self.player_y + math.cos(self.start_angle) * depth
+                target_x = player_x + dx * depth
+                target_y = player_y + dy * depth
 
-                for rows in self.map_len:
-                    for boxes in rows:
-                        if boxes == 1:
-                            self.light_points.append((target_x, target_y))
-                            break
+                col = int(target_x / self.tile_size)
+                row = int(target_y / self.tile_size)
 
-            else:
-                # if no wall hit, use max distance point
-                target_x = self.player_x - math.sin(self.start_angle) * MAX_DEPTH
-                target_y = self.player_y + math.cos(self.start_angle) * MAX_DEPTH
-                self.light_points.append((target_x, target_y))
+                # check bounds and tile collision
+                if 0 <= col < map_w and 0 <= row < map_h:
+                    if self.current_map.boxAt(col, row) == 1:
+                        light_points.append((target_x, target_y))
+                        hit = True
+                        break
+                else:
+                    # outside map: use this point
+                    light_points.append((target_x, target_y))
+                    hit = True
+                    break
 
-            self.start_angle += self.step_angle
+            if not hit:
+                # no hit: use max distance point
+                target_x = player_x + dx * MAX_DEPTH
+                target_y = player_y + dy * MAX_DEPTH
+                light_points.append((target_x, target_y))
 
         # create a dark overlay
         shadow_surface = pygame.Surface((self.screen_width, self.screen_height), pygame.SRCALPHA)
-        shadow_surface.fill((0, 0, 0, 230))  # mostly dark
+        shadow_surface.fill((0, 1, 4, 150))  # mostly dark
 
-        # draw light cone polygon
-        pygame.draw.polygon(shadow_surface, (0, 0, 0, 0), [(self.player_x, self.player_y)] + self.light_points)
+        # draw light cone polygon (player position already in pixels)
+        if light_points:
+            pygame.draw.polygon(shadow_surface, (55, 55, 0, 20), [(player_x, player_y)] + light_points)
 
         # blend it onto the screen
         screen.blit(shadow_surface, (0, 0))
