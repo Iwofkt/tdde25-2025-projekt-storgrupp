@@ -59,7 +59,8 @@ class Game:
                 self.game_world.game_objects_list,
                 self.game_world.lights_list,
                 self.game_world.text_list,
-                self.game_world.particles_list
+                self.game_world.particles_list,
+                self.game_world.boxes_list
             )
 
             # Control the game frame rate

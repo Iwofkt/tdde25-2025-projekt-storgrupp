@@ -13,3 +13,4 @@ class Flag(GameVisibleObject):
 
     def post_update(self):
         self.follow.position = (self.x * TILE_SIZE, self.y * TILE_SIZE)
+

@@ -28,15 +28,20 @@ class Renderer:
     # -- Update Display
 
     # Display the background on the screen
-    def render(self, game_objects, lights_list, text_list, particle_list):
+    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list):
         self.screen.blit(self.background, (0, 0))
 
         # Update the display of the game objects on the screen
         for obj in game_objects:
             obj.update_screen(self.screen)
         
+        # Update the display of the particles on the screen
         for particle in particle_list:
             particle.update_screen(self.screen)
+
+        # Update the display of the boxes on the screen
+        for box in boxes_list:
+            box.update_screen(self.screen)
 
         # Update the display of the lights on the screen
         for light in lights_list:
@@ -45,6 +50,8 @@ class Renderer:
         # Update the display of the text on the screen
         for text in text_list:
             text.update_screen(self.screen)
+
+        
 
 
         # Redisplay the entire screen (see double buffer technique)

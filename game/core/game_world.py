@@ -16,12 +16,44 @@ class GameWorld:
         self.lights_list: list[light_object.Light] = []
         self.text_list = []
         self.particles_list = []
+        self.boxes_list = []
 
         self.flag_inst = None
         self.create_world()
 
     def create_world(self):
         # -- Create the boxes
+        self.create_boxes()
+
+        # -- Create the tanks
+        self.create_tanks()
+
+        # -- Create the flag
+        self.create_flag()
+
+        # Create flag light
+        self.create_light()
+
+        # -- Create the bases
+        self.create_base()
+
+        # -- Create the static barriers
+        self.create_static_barriers()
+
+        # -- Create text instance
+        self.create_text()
+
+        # Add darkness to the whole map
+        self.create_darkness()
+
+        #Create dust:
+        self.create_dust()
+    
+
+    ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
+
+    # Cretate boxes function
+    def create_boxes(self):
         for x in range(0, self.current_map.width):
             for y in range(0, self.current_map.height):
                 # Get the type of boxes
@@ -34,9 +66,11 @@ class GameWorld:
                         x, y, box_type, self.space
                         )
 
-                    self.game_objects_list.append(box_inst)
+                    self.boxes_list.append(box_inst)
 
-        # -- Create the tanks
+
+    # Cretate tanks function
+    def create_tanks(self):
         # Loop over the starting position
         for i in range(0, len(self.current_map.start_positions)):
             # Get the starting position of the tank "i"
@@ -51,21 +85,27 @@ class GameWorld:
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
 
-        # -- Create the flag
+
+    # Create flag function
+    def create_flag(self):
         self.flag_inst = flag.Flag(
             self.current_map.flag_position[0],
             self.current_map.flag_position[1]
         )
         self.game_objects_list.append(self.flag_inst)
 
-        # Create flag light
+
+    # Create light function
+    def create_light(self):
         flag_light = circle_light.CircleLight(
             (self.flag_inst.x, self.flag_inst.y),
             (50, 15, 15), 50, BLEND_RGB_ADD)
         self.lights_list.append(flag_light)
         self.flag_inst.follow = flag_light
 
-        # -- Create the bases
+
+    # Create base function
+    def create_base(self):
         for i in range(0, len(self.current_map.start_positions)):
             pos = self.current_map.start_positions[i]
             base_inst = base.Base(pos[0], pos[1], image_loader.get_bases()[i])
@@ -75,22 +115,8 @@ class GameWorld:
             base_light = circle_light.CircleLight(pos, (25, 25, 25), 75, BLEND_RGB_ADD)
             self.lights_list.append(base_light)
 
-        # -- Create the static barriers
-        self.create_static_barriers()
 
-        # -- Create text instance
-        self.text_list.append(score.Score())
-        self.text_list.append(highscore.Highscore())
-
-        # Add darkness to the whole map
-        darkness = rectangle_light.RectangleLight(
-            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
-        )
-        self.lights_list.append(darkness)
-
-        #Create dust:
-        self.create_dust()
-
+    # Create boundaries function
     def create_static_barriers(self):
         # left barrier
         static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space)
@@ -106,6 +132,73 @@ class GameWorld:
             0, self.current_map.height,
             self.current_map.width, self.current_map.height, self.space
         )
+
+
+    # Create text instance function
+    def create_text(self):
+        self.text_list.append(score.Score())
+        self.text_list.append(highscore.Highscore())
+
+
+    # Add darkness function
+    def create_darkness(self):
+        darkness = rectangle_light.RectangleLight(
+            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
+        )
+        self.lights_list.append(darkness)
+
+
+    # Create dust function
+    def create_dust(self):
+        for i in range(1100):
+            color = random.randint(10, 35)
+            particle_inst = particles.Particle(
+                self.space,
+                (
+                    color,
+                    color,
+                    color,
+                    random.randint(1, 100)),
+                1,
+                (0, 0),
+                0,
+                (self.current_map.width, self.current_map.height))
+            particle_inst.rand_velocity()
+            self.particles_list.append(particle_inst)
+
+
+    def reset_map(self):
+        # Reset game objetcs lists
+        for obj in self.boxes_list:
+                self.space.remove(obj.shape, obj.body)
+        self.game_objects_list: list[game_object.GameObject] = []
+        self.boxes_list = []
+        self.tanks_list: list[tank.Tank] = []
+
+        self.lights_list: list[light_object.Light] = []
+
+        for part in self.particles_list:
+                self.space.remove(part.shape, part.body)
+        self.particles_list = []
+
+        # Reset flag
+        self.create_flag()
+
+        # Reset tanks
+        self.create_tanks()
+
+        # Reset map
+        self.create_boxes()
+        self.create_base()
+        self.create_static_barriers()
+
+        # Reset darkness, light
+        self.create_darkness()
+        self.create_dust()
+        self.create_light()
+
+        # Reset physics?
+       # self.update_physics()
 
     # -- Update physics
     def update_physics(self, skip_update):
@@ -135,30 +228,3 @@ class GameWorld:
     def get_player_tank(self):
         return self.tanks_list[0] if self.tanks_list else None
 
-    def reset_map(self):
-        # Reset flag
-        self.get_player_tank().flag = None
-        self.flag_inst.is_on_tank = False
-        self.flag_inst.x, self.flag_inst.y = self.current_map.flag_position
-        self.flag_inst.orientation = 0
-
-        # Reset tanks
-        for tank_inst in self.tanks_list:
-            tank_inst.reset()
-
-    def create_dust(self):
-        for i in range(1100):
-            color = random.randint(10, 35)
-            particle_inst = particles.Particle(
-                self.space,
-                (
-                    color,
-                    color,
-                    color,
-                    random.randint(1, 100)),
-                1,
-                (0, 0),
-                0,
-                (self.current_map.width, self.current_map.height))
-            particle_inst.rand_velocity()
-            self.particles_list.append(particle_inst)
