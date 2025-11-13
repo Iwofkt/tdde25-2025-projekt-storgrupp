@@ -1,4 +1,4 @@
-from game.entities.lights.light import Light
+from game.entities.light_objects.light_object import Light
 import pygame
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 import math
@@ -7,13 +7,20 @@ import math
 class CircleLight(Light):
     """Circular light source with soft edges"""
 
-    def __init__(self, position, color, radius, blend_mode=BLEND_RGB_ADD):
+    def __init__(
+           self,
+            position: tuple[int, int],
+            color,
+            radius: int,
+            blend_mode: int = BLEND_RGB_ADD
+            ):
+
         self.radius = radius
         super().__init__(position, color, blend_mode)
 
     def _create_surface(self):
         # Create surface with smooth alpha
-        surf = pygame.Surface((self.radius * 2, self.radius * 2), pygame.SRCALPHA)
+        surf = pygame.Surface((self.radius * 2, self.radius * 2))
         center = (self.radius, self.radius)
 
         # Create gradient falloff for soft edges

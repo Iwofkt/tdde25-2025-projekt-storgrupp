@@ -1,9 +1,10 @@
 import pymunk
 
+
 class StaticBarrier:
     """ This class represents a barrier in the game, which is an object that
-        cannot be crossed by tanks or boxes. It is represented as a line segment
-        between two points (x1,y1) and (x2,y2) in the physic engine.
+        cannot be crossed by tanks or boxes. It is represented as a line
+        segment between two points (x1,y1) and (x2,y2) in the physic engine.
     """
 
     def __init__(self, x1, y1, x2, y2, space):

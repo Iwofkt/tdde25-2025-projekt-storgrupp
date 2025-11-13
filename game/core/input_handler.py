@@ -1,9 +1,12 @@
+import random
+
 import pygame
 from pygame.locals import (
     K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, K_SPACE,
     KEYDOWN, KEYUP, QUIT, K_w, K_a, K_s, K_d
 )
-from ..entities.lights import circle_light
+from game.entities import circle_light
+from game.entities import particles
 
 
 class InputHandler:
@@ -76,9 +79,21 @@ class InputHandler:
             player_tank.stop_turning()
 
         if self.keys_pressed["shoot"]:
-            bullet = player_tank.shoot(self.space, )
+            bullet = player_tank.shoot(self.space)
             if bullet:
+                for i in range(5):
+                    particle_inst = particles.Particle(
+                        self.space,
+                        (random.randint(10, 200), random.randint(10, 200), 0, random.randint(50, 100)),
+                        1,
+                        bullet.body.position,
+                        velocity=(bullet.body.angle + random.uniform(-0.5,0.5), 7)
+                    )
+                    self.game_world.particles_list.append(particle_inst)
+
                 self.game_world.game_objects_list.append(bullet)
-                light = circle_light.CircleLight(bullet.body.position, (40, 40, 10), 8)
+                light = circle_light.CircleLight(
+                    bullet.body.position, (40, 40, 10), 8
+                    )
                 self.game_world.lights_list.append(light)
                 bullet.follow = light

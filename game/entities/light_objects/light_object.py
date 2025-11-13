@@ -14,8 +14,7 @@ class Light:
     def _create_surface(self):
         """Default implementation - subclasses should override this"""
         # Return a small default surface so it doesn't crash
-        surf = pygame.Surface((10, 10), pygame.SRCALPHA)
-        surf.fill((255, 0, 0))  # Red so you notice if this gets drawn
+        surf = pygame.Surface((10, 10))
         return surf
 
     def update_screen(self, screen):
