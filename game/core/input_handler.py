@@ -81,7 +81,7 @@ class InputHandler:
         if self.keys_pressed["shoot"]:
             bullet = player_tank.shoot(self.space)
             if bullet:
-                for i in range(10):
+                for i in range(5):
                     particle_inst = particles.Particle(
                         self.space,
                         (random.randint(10, 200), random.randint(10, 200), 0, random.randint(50, 100)),

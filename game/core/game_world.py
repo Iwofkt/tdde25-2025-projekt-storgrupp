@@ -148,14 +148,14 @@ class GameWorld:
 
     def create_dust(self):
         for i in range(1100):
-            color = random.randint(10, 100)
+            color = random.randint(10, 35)
             particle_inst = particles.Particle(
                 self.space,
                 (
                     color,
                     color,
                     color,
-                    random.randint(10, 50)),
+                    random.randint(1, 100)),
                 1,
                 (0, 0),
                 0,
