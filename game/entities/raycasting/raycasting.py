@@ -1,5 +1,8 @@
 # packages
 import pygame
+import pymunk
+from pygame import BLEND_RGB_ADD
+
 from config.settings import TILE_SIZE, FOV, CASTED_RAYS, MAX_DEPTH
 import math
 
@@ -71,11 +74,11 @@ class Raycasting():
 
         # create a dark overlay
         shadow_surface = pygame.Surface((self.screen_width, self.screen_height), pygame.SRCALPHA)
-        shadow_surface.fill((0, 1, 4, 150))  # mostly dark
+        shadow_surface.fill((0, 0, 0, 0))  # mostly dark
 
         # draw light cone polygon (player position already in pixels)
         if light_points:
-            pygame.draw.polygon(shadow_surface, (55, 55, 0, 20), [(player_x, player_y)] + light_points)
+            pygame.draw.polygon(shadow_surface, (30, 25, 20), [(player_x, player_y)] + light_points)
 
         # blend it onto the screen
-        screen.blit(shadow_surface, (0, 0))
+        screen.blit(shadow_surface, (0, 0), special_flags=BLEND_RGB_ADD)

@@ -49,6 +49,7 @@ class GameWorld:
         #Create dust:
         self.create_dust()
 
+        #Create raycasting for the player
         self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
     
 
@@ -101,7 +102,7 @@ class GameWorld:
     def create_light(self):
         flag_light = circle_light.CircleLight(
             (self.flag_inst.x, self.flag_inst.y),
-            (50, 15, 15), 50, BLEND_RGB_ADD)
+            (70, 25, 25), 55, BLEND_RGB_ADD)
         self.lights_list.append(flag_light)
         self.flag_inst.follow = flag_light
 
@@ -114,7 +115,7 @@ class GameWorld:
             self.game_objects_list.append(base_inst)
 
             # Create base light
-            base_light = circle_light.CircleLight(pos, (25, 25, 25), 75, BLEND_RGB_ADD)
+            base_light = circle_light.CircleLight(pos, (45, 45, 45), 85, BLEND_RGB_ADD)
             self.lights_list.append(base_light)
 
 
@@ -145,7 +146,7 @@ class GameWorld:
     # Add darkness function
     def create_darkness(self):
         darkness = rectangle_light.RectangleLight(
-            (0, 0), (10, 10, 10), self.current_map.rect().size, BLEND_RGB_SUB
+            (0, 0), (70, 70, 70), self.current_map.rect().size, BLEND_RGB_SUB
         )
         self.lights_list.append(darkness)
 
