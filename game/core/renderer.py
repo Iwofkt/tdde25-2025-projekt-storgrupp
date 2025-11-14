@@ -28,7 +28,7 @@ class Renderer:
     # -- Update Display
 
     # Display the background on the screen
-    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list, raycasting):
+    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list):
         self.screen.blit(self.background, (0, 0))
 
         # Update the display of the game objects on the screen
@@ -42,8 +42,6 @@ class Renderer:
         # Update the display of the boxes on the screen
         for box in boxes_list:
             box.update_screen(self.screen)
-
-        raycasting.update(self.screen)
 
         # Update the display of the lights on the screen
         for light in lights_list:

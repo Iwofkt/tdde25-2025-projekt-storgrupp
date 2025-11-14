@@ -13,12 +13,13 @@ class GameWorld:
         self.current_map: Map = current_map
         self.game_objects_list: list[game_object.GameObject] = []
         self.tanks_list: list[tank.Tank] = []
-        self.lights_list: list[light_object.Light] = []
+        self.lights_list: list[light_object.Light | raycasting.Raycasting] = []
         self.text_list = []
         self.particles_list = []
         self.boxes_list = []
 
         self.flag_inst = None
+        self.raycasting = None
         self.create_world()
 
     def create_world(self):
@@ -51,6 +52,7 @@ class GameWorld:
 
         #Create raycasting for the player
         self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.lights_list.append(self.raycasting)
     
 
     ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
@@ -171,18 +173,23 @@ class GameWorld:
 
 
     def reset_map(self):
-        # Reset game objetcs lists
+        # Reset all boxes
         for obj in self.boxes_list:
                 self.space.remove(obj.shape, obj.body)
-        self.game_objects_list: list[game_object.GameObject] = []
         self.boxes_list = []
+
+        # Reset all players
+        for obj in self.tanks_list:
+                self.space.remove(obj.shape, obj.body)
         self.tanks_list: list[tank.Tank] = []
 
-        self.lights_list: list[light_object.Light] = []
-
+        # Reset all particles
         for part in self.particles_list:
                 self.space.remove(part.shape, part.body)
         self.particles_list = []
+
+        self.game_objects_list: list[game_object.GameObject] = []
+        self.lights_list: list[light_object.Light] = []
 
         # Reset flag
         self.create_flag()
@@ -200,8 +207,9 @@ class GameWorld:
         self.create_dust()
         self.create_light()
 
-        # Reset physics?
-       # self.update_physics()
+        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.lights_list.append(self.raycasting)
+
 
     # -- Update physics
     def update_physics(self, skip_update):
