@@ -1,6 +1,6 @@
 import random
 
-from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles
+from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles, raycasting
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
@@ -13,12 +13,13 @@ class GameWorld:
         self.current_map: Map = current_map
         self.game_objects_list: list[game_object.GameObject] = []
         self.tanks_list: list[tank.Tank] = []
-        self.lights_list: list[light_object.Light] = []
+        self.lights_list: list[light_object.Light | raycasting.Raycasting] = []
         self.text_list = []
         self.particles_list = []
         self.boxes_list = []
 
         self.flag_inst = None
+        self.raycasting = None
         self.create_world()
 
     def create_world(self):
@@ -48,6 +49,10 @@ class GameWorld:
 
         #Create dust:
         self.create_dust()
+
+        #Create raycasting for the player
+        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.lights_list.append(self.raycasting)
     
 
     ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
@@ -99,7 +104,7 @@ class GameWorld:
     def create_light(self):
         flag_light = circle_light.CircleLight(
             (self.flag_inst.x, self.flag_inst.y),
-            (50, 15, 15), 50, BLEND_RGB_ADD)
+            (70, 25, 25), 55, BLEND_RGB_ADD)
         self.lights_list.append(flag_light)
         self.flag_inst.follow = flag_light
 
@@ -112,7 +117,7 @@ class GameWorld:
             self.game_objects_list.append(base_inst)
 
             # Create base light
-            base_light = circle_light.CircleLight(pos, (25, 25, 25), 75, BLEND_RGB_ADD)
+            base_light = circle_light.CircleLight(pos, (45, 45, 45), 85, BLEND_RGB_ADD)
             self.lights_list.append(base_light)
 
 
@@ -143,7 +148,7 @@ class GameWorld:
     # Add darkness function
     def create_darkness(self):
         darkness = rectangle_light.RectangleLight(
-            (0, 0), (50, 50, 50), self.current_map.rect().size, BLEND_RGB_SUB
+            (0, 0), (70, 70, 70), self.current_map.rect().size, BLEND_RGB_SUB
         )
         self.lights_list.append(darkness)
 
@@ -168,18 +173,23 @@ class GameWorld:
 
 
     def reset_map(self):
-        # Reset game objetcs lists
+        # Reset all boxes
         for obj in self.boxes_list:
                 self.space.remove(obj.shape, obj.body)
-        self.game_objects_list: list[game_object.GameObject] = []
         self.boxes_list = []
+
+        # Reset all players
+        for obj in self.tanks_list:
+                self.space.remove(obj.shape, obj.body)
         self.tanks_list: list[tank.Tank] = []
 
-        self.lights_list: list[light_object.Light] = []
-
+        # Reset all particles
         for part in self.particles_list:
                 self.space.remove(part.shape, part.body)
         self.particles_list = []
+
+        self.game_objects_list: list[game_object.GameObject] = []
+        self.lights_list: list[light_object.Light] = []
 
         # Reset flag
         self.create_flag()
@@ -197,8 +207,9 @@ class GameWorld:
         self.create_dust()
         self.create_light()
 
-        # Reset physics?
-       # self.update_physics()
+        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.lights_list.append(self.raycasting)
+
 
     # -- Update physics
     def update_physics(self, skip_update):

@@ -6,6 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/renderer.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/renderer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/particles.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/particles.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -13,6 +18,11 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="2ac60baeeb8985e180acb7f9a31e332baad581cc" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
@@ -32,7 +42,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;lu__experimental&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/simon/Developer/School/tdde25-2025-projekt-storgrupp-4-01&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }

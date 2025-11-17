@@ -66,7 +66,7 @@ class Particle:
     def rand_velocity(self):
         """Assign a small random velocity to the particle."""
         angle = random.uniform(0, math.pi * 2)
-        speed = random.uniform(0, 0.1)  # tile units per second
+        speed = random.uniform(0, 0.5)  # tile units per second
         self.set_velocity(angle, speed)
 
     def set_velocity(self, angle, speed):

@@ -5,6 +5,7 @@ from game.entities.game_objects.game_physics_objects import box, tank, game_phys
 from game.entities.light_objects import light_object, rectangle_light, circle_light
 from game.entities.text_objects import text_object, score, highscore
 from game.entities.game_objects.game_visible_objects import game_visible_object, base, flag
+from game.entities.raycasting import raycasting
 
 # Define what's available when someone imports from entities
 __all__ = [
@@ -26,5 +27,6 @@ __all__ = [
     "highscore",
     "score",
     "text_object",
-    "particles"
+    "particles",
+    "raycasting"
 ]

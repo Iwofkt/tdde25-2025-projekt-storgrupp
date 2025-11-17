@@ -93,7 +93,7 @@ class InputHandler:
 
                 self.game_world.game_objects_list.append(bullet)
                 light = circle_light.CircleLight(
-                    bullet.body.position, (40, 40, 10), 8
+                    bullet.body.position, (70, 70, 50), 6
                     )
                 self.game_world.lights_list.append(light)
                 bullet.follow = light
