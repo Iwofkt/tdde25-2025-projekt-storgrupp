@@ -13,3 +13,11 @@ TANK_NORMAL_MAX_SPEED: float = 5.0
 FOV = math.pi / 2
 CASTED_RAYS = 150
 MAX_DEPTH = 250
+
+COLLISION_TYPE = {
+    "player": 1,
+    "bullet": 2,
+    "wooden_box": 3,
+    "stone_box": 4,
+    "metal_box": 5
+}

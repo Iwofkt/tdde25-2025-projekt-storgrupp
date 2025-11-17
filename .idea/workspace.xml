@@ -5,16 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/game/core/collision_handler.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/ai.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -42,7 +50,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHELLCHECK.PATH": "/home/simon/.local/share/JetBrains/PyCharmCE2025.2/Shell Script/shellcheck",
-    "git-widget-placeholder": "lu__experimental",
+    "git-widget-placeholder": "dev",
     "last_opened_file_path": "/home/simon/Developer/School/tdde25-2025-projekt-storgrupp-4-01",
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }

@@ -1,5 +1,6 @@
 from game.entities.game_objects.game_physics_objects.game_physics_object import GamePhysicsObject
 from game.utils import image_loader
+from config.settings import COLLISION_TYPE
 
 class Box(GamePhysicsObject):
     """ This class extends the GamePhysicsObject to handle box objects. """
@@ -9,6 +10,12 @@ class Box(GamePhysicsObject):
         super().__init__(x, y, 0, sprite, space, movable)
         self.destructable = destructable
 
+        if destructable and movable:
+            self.shape.collision_type = COLLISION_TYPE["wooden_box"]
+        elif not movable:
+            self.shape.collision_type = COLLISION_TYPE["stone_box"]
+        else:
+            self.shape.collision_type = COLLISION_TYPE["metal_box"]
 
 def get_box_with_type(x, y, type, space):
     """ Create a box with the correct type at coordinate x, y.

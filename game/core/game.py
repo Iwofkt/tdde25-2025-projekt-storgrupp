@@ -4,6 +4,7 @@ from config.settings import FRAME_RATE
 from .game_world import GameWorld
 from .renderer import Renderer
 from .input_handler import InputHandler
+from .collision_handler import CollisionHandler
 from ..maps import tilemaps as maps
 
 
@@ -26,6 +27,7 @@ class Game:
         self.game_world = GameWorld(self.current_map, self.space)
         self.renderer = Renderer(self.screen, self.current_map)
         self.input_handler = InputHandler(self.space, self.game_world)
+        self.collision_handler = CollisionHandler(self.space, self.game_world)
 
         # -- Initialise the clock
         self.clock = pygame.time.Clock()
