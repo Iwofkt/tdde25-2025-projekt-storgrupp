@@ -1,5 +1,10 @@
 from game.maps.map import Map
 
+def randomMap():
+    import random
+    maps = [map0, map1, map2, map3, map4, map5, map6]
+    return random.choice(maps)
+
 map0 = Map(9, 9,
            [[0, 1, 0, 0, 0, 0, 0, 1, 0],
             [0, 1, 0, 2, 0, 2, 0, 1, 0],
