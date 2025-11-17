@@ -6,7 +6,7 @@ class Score(TextObject):
     def __init__(self):
         super().__init__("Score: 0")
         self.score = 0
-        self.position = (5, 3)
+        self.position = (5, 3) # threeee is the magic number!
 
     def update_score(self, points):
         """
