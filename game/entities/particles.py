@@ -19,7 +19,7 @@ class Particle:
         color: tuple[int, int, int, int],
         radius: int,
         position: tuple[int, int],
-        spawn_interval: int = 0,
+        life_time: int = 0,
         spawn_area: tuple[int, int] = (0, 0),
         mass=0.00001,
         velocity: tuple[int, int] = (0, 0),
@@ -47,6 +47,9 @@ class Particle:
         self.space.add(self.body, self.shape)
 
         self.surface = self._create_surface()
+
+        self.life_time = life_time
+        self.age = 0
 
     def _create_surface(self):
         """Create a visible circle surface with alpha transparency."""
@@ -76,3 +79,12 @@ class Particle:
         """Draw the particle on the given screen surface."""
         blit_pos = self._get_blit_position()
         screen.blit(self.surface, blit_pos, special_flags=self.blend_mode)
+
+    def update(self, dt):
+        """Update particle logic. Return True if the particle should be destroyed."""
+        if self.life_time > 0:
+            self.age += dt
+            if self.age >= self.life_time:
+                return True  # kill particle
+        return False
+

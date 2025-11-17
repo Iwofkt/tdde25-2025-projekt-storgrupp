@@ -87,7 +87,8 @@ class InputHandler:
                         (random.randint(10, 200), random.randint(10, 200), 0, random.randint(50, 100)),
                         1,
                         bullet.body.position,
-                        velocity=(bullet.body.angle + random.uniform(-0.5,0.5), 7)
+                        velocity=(bullet.body.angle + random.uniform(-0.5,0.5), 7),
+                        life_time=1
                     )
                     self.game_world.particles_list.append(particle_inst)
 

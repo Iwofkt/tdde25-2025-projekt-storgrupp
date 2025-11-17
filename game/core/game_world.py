@@ -218,6 +218,9 @@ class GameWorld:
             # of their acceleration.
             for obj in self.game_objects_list:
                 obj.update()
+
+                self.update_particles(1 / 60)
+
             return 2
         else:
             return skip_update - 1
@@ -238,4 +241,16 @@ class GameWorld:
 
     def get_player_tank(self):
         return self.tanks_list[0] if self.tanks_list else None
+
+    def update_particles(self, dt):
+        dead_particles = []
+
+        for p in self.particles_list:
+            if p.update(dt):  # particle requests destruction
+                dead_particles.append(p)
+
+        # remove dead ones
+        for p in dead_particles:
+            self.space.remove(p.shape, p.body)
+            self.particles_list.remove(p)
 
