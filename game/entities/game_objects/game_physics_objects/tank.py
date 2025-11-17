@@ -110,7 +110,7 @@ class Tank(GamePhysicsObject):
         """
         Call this function to shoot a missile
         """
-        bullet_position = self.body.position + pymunk.Vec2d(-0.2, 0.3).rotated(self.body.angle)
+        bullet_position = self.body.position + pymunk.Vec2d(-0.2, 0.5).rotated(self.body.angle)
         now = pygame.time.get_ticks()
         ready = (now - self.last_shot) > SHOOT_DELAY
 

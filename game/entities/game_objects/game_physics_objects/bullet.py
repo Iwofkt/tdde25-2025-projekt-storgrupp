@@ -12,6 +12,3 @@ class Bullet(GamePhysicsObject):
 
     def update(self):
         self.body.velocity = pymunk.Vec2d(0, BULLET_SPEED).rotated(self.body.angle)
-
-    def post_update(self):
-        self.follow.position = self.body.position * TILE_SIZE

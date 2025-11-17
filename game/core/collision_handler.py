@@ -51,8 +51,6 @@ class CollisionHandler:
 
         return True
 
-        return True
-
     def collision_bullet_stone(self, arb, space, data):
         # Identify which shape is the bullet
         if arb.shapes[0].collision_type == COLLISION_TYPE["bullet"]:
