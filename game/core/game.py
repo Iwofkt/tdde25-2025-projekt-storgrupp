@@ -52,20 +52,14 @@ class Game:
                 # Update the score by 1, when win
                 self.game_world.text_list[0].update_score(1)
                 self.game_world.text_list[1].update_score(1)
-                # Reset the map inside the game world (creates new map,
-                # objects and lights). After that we must update the
-                # Game-level references (current_map, screen, renderer)
-                # so the display adapts to the new map size.
+
+                # Reset the map
                 self.game_world.reset_map()
 
-                # Sync the Game's current_map with the GameWorld
                 self.current_map = self.game_world.current_map
 
-                # Recreate the display surface to match the new map size
                 self.screen = pygame.display.set_mode(self.current_map.rect().size)
 
-                # Recreate the renderer so the background is regenerated
-                # with the new screen size and map
                 self.renderer = Renderer(self.screen, self.current_map)
 
             # -- Update Display
