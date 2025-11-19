@@ -16,12 +16,17 @@ class Game:
 
         # -- Initialise the display
         pygame.init()
-        self.current_state = "GAME"
+        self.current_state = "MENU"
         self.current_map = maps.randomMap()
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
 
+        self.MENU_WIDTH, self.MENU_HEIGHT = 800, 600
+        self.font = pygame.font.SysFont(None, 36)
+        self.menu_screen = pygame.display.set_mode((self.MENU_WIDTH, self.MENU_HEIGHT))
+
+        # -- Initialise the menu buttons
         self.buttons = [
-            "Play (Survival)", 20, 20, 50, 50, "GAME"
+            button.Button("Play (Survival)", 20, 20, 50, 50, "GAME")
         ]
 
         # -- Initialise the physics engine
@@ -52,16 +57,24 @@ class Game:
             self.clock.tick(FRAME_RATE)
             
     def run_menu(self):
-        
-        self.screen.fill((30, 30, 30))
+        self.input_handler.handle_menu()
+
+        mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()
+
         for btn in self.buttons:
-            btn.draw(self.screen, font, mouse_pos)
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                self.current_state = btn.action
+        
+        self.menu_screen.fill((30, 30, 30))
+        for btn in self.buttons:
+            btn.draw(self.menu_screen, self.font, mouse_pos)
 
         pygame.display.flip()
 
     def run_game(self):
         player_tank = self.game_world.get_player_tank()
-        self.input_handler.handle_events(player_tank)
+        self.input_handler.handle_game(player_tank)
 
         # -- Update physics
         self.skip_update = self.game_world.update_physics(self.skip_update)

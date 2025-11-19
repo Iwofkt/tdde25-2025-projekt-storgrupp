@@ -24,10 +24,13 @@ class InputHandler:
         self.game_world = game_world
 
     # -- Handle the events
-    def handle_events(self, player_tank):
+    def handle_menu(self):
         for event in pygame.event.get():
-            # Check if we receive a QUIT event (for instance, if the user press the
-            # close button of the window) or if the user press the escape key.
+            if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
+                self.running = False
+
+    def handle_game(self, player_tank):
+        for event in pygame.event.get():
             if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
                 self.running = False
 
