@@ -55,7 +55,6 @@ class GameWorld:
         #Create raycasting for the player
         self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
         self.lights_list.append(self.raycasting)
-    
 
     ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
 

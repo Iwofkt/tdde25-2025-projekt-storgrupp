@@ -17,18 +17,21 @@ class Game:
         # -- Initialise the display
         pygame.init()
         self.current_state = "MENU"
+
         self.current_map = maps.randomMap()
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
 
-        self.MENU_WIDTH, self.MENU_HEIGHT = 800, 600
-        self.font = pygame.font.SysFont(None, 36)
+        self.MENU_WIDTH, self.MENU_HEIGHT = 500, 450
         self.menu_screen = pygame.display.set_mode((self.MENU_WIDTH, self.MENU_HEIGHT))
+        self.font = pygame.font.SysFont(None, 36)
 
-        # -- Initialise the menu buttons
-        self.buttons = [
-            button.Button("Play (Survival)", 20, 20, 50, 50, "GAME")
+        # -- Initialise the buttons
+        self.menu_buttons = [
+            button.Button("Play", 187, 150, 126, 50, "GAME"),
+            button.Button("Map Selector", 150, 230, 200, 50, "MAP_SELECTOR"),
+            button.Button("Settings", 170, 310, 160, 50, "SETTINGS")
         ]
-
+        
         # -- Initialise the physics engine
         self.space = pymunk.Space()
         self.space.gravity = (0.0, 0.0)  # No gravity in top-down view
@@ -62,12 +65,12 @@ class Game:
         mouse_pos = pygame.mouse.get_pos()
         mouse_pressed = pygame.mouse.get_pressed()
 
-        for btn in self.buttons:
+        for btn in self.menu_buttons:
             if btn.is_clicked(mouse_pos, mouse_pressed):
                 self.current_state = btn.action
         
         self.menu_screen.fill((30, 30, 30))
-        for btn in self.buttons:
+        for btn in self.menu_buttons:
             btn.draw(self.menu_screen, self.font, mouse_pos)
 
         pygame.display.flip()
