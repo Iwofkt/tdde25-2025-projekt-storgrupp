@@ -5,10 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/tdde25-2025-projekt-storgrupp-4-01.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/core/input_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/input_handler.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/particles.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/particles.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,8 +48,8 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHELLCHECK.PATH": "/home/simon/.local/share/JetBrains/PyCharmCE2025.2/Shell Script/shellcheck",
-    "git-widget-placeholder": "dev",
-    "last_opened_file_path": "/home/simon/Developer/School/tdde25-2025-projekt-storgrupp-4-01",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/home/simjo878/Developer/tdde25-2025-projekt-storgrupp-4-01/.ctf-env/bin/python3.11",
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
 }]]></component>
@@ -77,6 +77,14 @@
       <method v="2" />
     </configuration>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-ce3d9afa04ac-ba05f1cad1b1-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-242.20224.347" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="" />
