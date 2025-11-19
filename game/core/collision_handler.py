@@ -1,82 +1,88 @@
 import pymunk
-
 from config.settings import COLLISION_TYPE
+
 
 class CollisionHandler:
     def __init__(self, space: pymunk.Space, game_world):
         self.space = space
         self.game_world = game_world
 
-        bullet_wood_handler = self.space.add_collision_handler(
-            COLLISION_TYPE["bullet"],
-            COLLISION_TYPE["wooden_box"]
-        )
-        bullet_wood_handler.pre_solve = self.collision_bullet_wood
+        # Map of what should happen when a bullet hits each type
+        bullet_collision_map = {
+            COLLISION_TYPE["wooden_box"]: self.handle_bullet_hits_wood,
+            COLLISION_TYPE["stone_box"]: self.handle_bullet_hits_solid,
+            COLLISION_TYPE["metal_box"]: self.handle_bullet_hits_solid,
+            COLLISION_TYPE["barrier"]: self.handle_bullet_hits_solid,
+            COLLISION_TYPE["player"]: self.handle_bullet_hits_player
+        }
 
-        bullet_stone_handler = self.space.add_collision_handler(
-            COLLISION_TYPE["bullet"],
-            COLLISION_TYPE["stone_box"]
-        )
-        bullet_stone_handler.pre_solve = self.collision_bullet_stone
+        # Register handlers
+        for target_type, handler in bullet_collision_map.items():
+            ch = self.space.add_collision_handler(
+                COLLISION_TYPE["bullet"],
+                target_type
+            )
+            ch.pre_solve = handler
+
+    @staticmethod
+    def get_bullet_and_other(arb):
+        """
+        Return (bullet_shape, other_shape).
+        """
+        a, b = arb.shapes
+        if a.collision_type == COLLISION_TYPE["bullet"]:
+            return a, b
+        return b, a
+
+    def safe_remove(self, obj, list_ref=None):
+        """Remove an object from pymunk + game list."""
+        # Remove physics body & shape from space
+        try:
+            self.space.remove(obj.shape, obj.shape.body)
+        except Exception:
+            pass
+
+        # Remove visual list if provided
+        if list_ref and obj in list_ref:
+            list_ref.remove(obj)
 
 
-        bullet_metal_handler = self.space.add_collision_handler(
-            COLLISION_TYPE["bullet"],
-            COLLISION_TYPE["metal_box"]
-        )
-        bullet_metal_handler.pre_solve = self.collision_bullet_stone
+    def handle_bullet_hits_wood(self, arb, space, data):
+        """
+        Bullet destroys wooden box and itself.
+        """
+        bullet_shape, box_shape = self.get_bullet_and_other(arb)
 
-    def collision_bullet_wood(self, arb, space, data):
-        # Identify which shape is the bullet, which is the box
-        if arb.shapes[0].collision_type == COLLISION_TYPE["bullet"]:
-            bullet_shape = arb.shapes[0]
-            box_shape = arb.shapes[1]
-        else:
-            bullet_shape = arb.shapes[1]
-            box_shape = arb.shapes[0]
+        bullet = bullet_shape.parent
+        box = box_shape.parent
 
-        bullet_obj = bullet_shape.parent
-        box_obj = box_shape.parent
-
-        # Remove from physics engine
-        self.space.remove(bullet_shape, bullet_shape.body)
-        self.space.remove(box_shape, box_shape.body)
-
-        # Safely remove from game lists
-        if box_obj in self.game_world.boxes_list:
-            self.game_world.boxes_list.remove(box_obj)
-
-        if bullet_obj in self.game_world.game_objects_list:
-            self.game_world.game_objects_list.remove(bullet_obj)
+        self.safe_remove(bullet, self.game_world.game_objects_list)
+        self.safe_remove(box, self.game_world.boxes_list)
 
         return True
 
-    def collision_bullet_stone(self, arb, space, data):
-        # Identify which shape is the bullet
-        if arb.shapes[0].collision_type == COLLISION_TYPE["bullet"]:
-            bullet_shape = arb.shapes[0]
-        else:
-            bullet_shape = arb.shapes[1]
+    def handle_bullet_hits_solid(self, arb, space, data):
+        """
+        Bullet is destroyed.
+        """
+        bullet_shape, _ = self.get_bullet_and_other(arb)
+        bullet = bullet_shape.parent
 
-        bullet_obj = bullet_shape.parent
-
-        self.space.remove(bullet_shape, bullet_shape.body)
-
-        if bullet_obj in self.game_world.game_objects_list:
-            self.game_world.game_objects_list.remove(bullet_obj)
+        self.safe_remove(bullet, self.game_world.game_objects_list)
         return True
 
-    def collision_bullet_metal(self, arb, space, data):
-        # Identify which shape is the bullet
-        if arb.shapes[0].collision_type == COLLISION_TYPE["bullet"]:
-            bullet_shape = arb.shapes[0]
-        else:
-            bullet_shape = arb.shapes[1]
+    def handle_bullet_hits_player(self, arb, space, data):
+        """
+        Bullet destroys kills player and gets destroyed.
+        """
+        bullet_shape, player_shape = self.get_bullet_and_other(arb)
 
-        bullet_obj = bullet_shape.parent
+        bullet = bullet_shape.parent
+        player = player_shape.parent
 
-        self.space.remove(bullet_shape, bullet_shape.body)
+        self.safe_remove(bullet, self.game_world.game_objects_list)
+        self.safe_remove(player, self.game_world.game_objects_list)
+        self.safe_remove(player, self.game_world.tanks_list)
 
-        if bullet_obj in self.game_world.game_objects_list:
-            self.game_world.game_objects_list.remove(bullet_obj)
+        return True
 

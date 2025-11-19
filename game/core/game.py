@@ -16,7 +16,7 @@ class Game:
 
         # -- Initialise the display
         pygame.init()
-        self.current_state = "MENU"
+        self.current_state = "GAME"
         self.current_map = maps.randomMap()
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
 
@@ -42,7 +42,6 @@ class Game:
     # ----- Main Loop -----#
 
     def run(self):
-        # -- Handle the events (now dependent on eventhandler running)
         while self.input_handler.running:
             if self.current_state == "MENU":
                 self.run_menu()
@@ -53,7 +52,6 @@ class Game:
             self.clock.tick(FRAME_RATE)
             
     def run_menu(self):
-        #import pyrfc3339 from gooners # ska vi ta bort simon??
         
         self.screen.fill((30, 30, 30))
         for btn in self.buttons:

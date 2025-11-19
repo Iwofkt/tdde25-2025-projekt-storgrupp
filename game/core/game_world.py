@@ -5,7 +5,7 @@ from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
-from ..maps import tilemaps as maps # Sori simon
+from game.maps import tilemaps
 
 
 class GameWorld:
@@ -159,7 +159,7 @@ class GameWorld:
 
     # Create dust function
     def create_dust(self):
-        for i in range(1100):
+        for i in range(self.current_map.width*self.current_map.height*10):
             color = random.randint(10, 35)
             particle_inst = particles.Particle(
                 self.space,
@@ -200,7 +200,7 @@ class GameWorld:
         self.static_barriers_list = []
         
 
-        self.current_map = maps.randomMap()
+        self.current_map = tilemaps.randomMap()
 
         # Reset flag
         self.create_flag()

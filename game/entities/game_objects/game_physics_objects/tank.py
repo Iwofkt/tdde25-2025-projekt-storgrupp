@@ -1,6 +1,6 @@
 import pygame.time
 
-from config.settings import SHOOT_DELAY, TANK_ACCELERATION, TANK_NORMAL_MAX_SPEED
+from config.settings import SHOOT_DELAY, TANK_ACCELERATION, TANK_NORMAL_MAX_SPEED, COLLISION_TYPE
 from game.entities.game_objects.game_physics_objects.game_physics_object import GamePhysicsObject
 from game.entities.game_objects.game_physics_objects.bullet import Bullet
 from game.utils.image_loader import get_bullet
@@ -31,6 +31,7 @@ class Tank(GamePhysicsObject):
         self.TANK_ACCELERATION = TANK_ACCELERATION
         self.start_position = pymunk.Vec2d(x, y)        # Define the start position, which is also the position where the tank has to return with the flag
 
+        self.shape.collision_type = COLLISION_TYPE["player"]
         self.last_shot = 0
 
     def accelerate(self):
