@@ -1,6 +1,6 @@
 import pygame.time
 
-from config.settings import SHOOT_DELAY, TANK_ACCELERATION, TANK_NORMAL_MAX_SPEED, COLLISION_TYPE
+from config.settings import SHOOT_DELAY, TANK_ACCELERATION, TANK_NORMAL_MAX_SPEED, COLLISION_TYPE, RESPAWN_PROTECTION
 from game.entities.game_objects.game_physics_objects.game_physics_object import GamePhysicsObject
 from game.entities.game_objects.game_physics_objects.bullet import Bullet
 from game.utils.image_loader import get_bullet
@@ -33,6 +33,7 @@ class Tank(GamePhysicsObject):
 
         self.shape.collision_type = COLLISION_TYPE["player"]
         self.last_shot = 0
+        self.last_respawn = 0
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """
@@ -129,11 +130,17 @@ class Tank(GamePhysicsObject):
 
     def reset(self):
         """ Resets the tank to its start position and orientation """
-        self.body.position = self.start_position
-        self.body.angle = 0
-        self.body.velocity = pymunk.Vec2d.zero()
-        self.body.angular_velocity = 0
-        self.acceleration = 0
-        self.rotation = 0
-        self.flag = None
-        self.max_speed = TANK_NORMAL_MAX_SPEED
+        now = pygame.time.get_ticks()
+        ready = (now - self.last_respawn) > RESPAWN_PROTECTION
+        if ready:
+            self.last_respawn = now
+            self.body.position = self.start_position
+            self.body.angle = 0
+            self.body.velocity = pymunk.Vec2d.zero()
+            self.body.angular_velocity = 0
+            self.acceleration = 0
+            self.rotation = 0
+            self.flag = None
+            self.max_speed = TANK_NORMAL_MAX_SPEED
+            return True
+        return False

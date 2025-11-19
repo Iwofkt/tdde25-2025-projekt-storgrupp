@@ -265,3 +265,15 @@ class GameWorld:
             self.space.remove(p.shape, p.body)
             self.particles_list.remove(p)
 
+    def tank_halo(self, tank):
+        for i in range(5):
+            particle_inst = particles.Particle(
+                self.space,
+                (random.randint(10, 255), random.randint(10, 255), random.randint(10, 255), random.randint(50, 100)),
+                2,
+                tank.body.position,
+                velocity=(tank.body.angle + random.uniform(-1.5, 1.5), 4),
+                life_time=10
+            )
+            self.particles_list.append(particle_inst)
+

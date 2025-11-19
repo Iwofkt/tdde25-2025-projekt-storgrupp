@@ -81,8 +81,8 @@ class CollisionHandler:
         player = player_shape.parent
 
         self.safe_remove(bullet, self.game_world.game_objects_list)
-        self.safe_remove(player, self.game_world.game_objects_list)
-        self.safe_remove(player, self.game_world.tanks_list)
-
+        self.game_world.tank_halo(player)
+        if player.reset():
+            self.game_world.flag_inst.is_on_tank = False
         return True
 
