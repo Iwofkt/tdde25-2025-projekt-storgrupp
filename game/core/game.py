@@ -16,24 +16,42 @@ class Game:
 
         # -- Initialise the display
         pygame.init()
-        self.current_state = "GAME"
-        self.current_map = maps.randomMap()
-        self.screen = pygame.display.set_mode(self.current_map.rect().size)
+        self.current_state = "MENU"
 
-        self.buttons = [
-            "Play (Survival)", 20, 20, 50, 50, "GAME"
+        self.MENU_WIDTH, self.MENU_HEIGHT = 500, 450
+        self.screen = pygame.display.set_mode((self.MENU_WIDTH, self.MENU_HEIGHT))
+        self.font = pygame.font.SysFont(None, 36)
+
+        # -- Initialise the buttons
+        self.menu_buttons = [
+            button.Button("Play", 187, 150, 126, 50, "GAME"),
+            button.Button("Map Selector", 150, 230, 200, 50, "MAP_SELECTOR"),
+            button.Button("Settings", 170, 310, 160, 50, "SETTINGS")
         ]
 
+        self.settings_buttons = [
+            button.Button("<-", 30, 30, 50, 50, "MENU"),
+            button.Button("bla bal", 150, 100, 200, 50, "MAP_SELECTOR"),
+            button.Button("bla", 170, 180, 160, 50, "SETTINGS")
+        ]
+
+        self.map_selector_buttons = [
+            button.Button("<-", 30, 30, 50, 50, "MENU"),
+            button.Button("Map 1", 200, 100, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 2", 200, 180, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 3", 200, 260, 100, 50, "MAP_SELECTOR")
+        ]
+        
         # -- Initialise the physics engine
         self.space = pymunk.Space()
         self.space.gravity = (0.0, 0.0)  # No gravity in top-down view
         self.space.damping = 0.1  # Adds friction to the ground for all objects
 
         # -- Initialize the components
-        self.game_world = GameWorld(self.current_map, self.space)
-        self.renderer = Renderer(self.screen, self.current_map)
-        self.input_handler = InputHandler(self.space, self.game_world)
-        self.collision_handler = CollisionHandler(self.space, self.game_world)
+        self.game_world = None
+        self.renderer = None
+        self.input_handler = InputHandler(self.space, None)
+        self.collision_handler = CollisionHandler(self.space, None)
 
         # -- Initialise the clock
         self.clock = pygame.time.Clock()
@@ -45,6 +63,10 @@ class Game:
         while self.input_handler.running:
             if self.current_state == "MENU":
                 self.run_menu()
+            elif self.current_state == "SETTINGS":
+                self.run_settings()
+            elif self.current_state == "MAP_SELECTOR":
+                self.run_map_selector()
             elif self.current_state == "GAME":
                 self.run_game()
 
@@ -52,16 +74,73 @@ class Game:
             self.clock.tick(FRAME_RATE)
             
     def run_menu(self):
+        self.input_handler.handle_menu()
+
+        mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()
+
+        for btn in self.menu_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                if btn.action == "GAME":
+                    self.start_game()
+                else:
+                    self.current_state = btn.action
         
         self.screen.fill((30, 30, 30))
-        for btn in self.buttons:
-            btn.draw(self.screen, font, mouse_pos)
+        for btn in self.menu_buttons:
+            btn.draw(self.screen, self.font, mouse_pos)
 
         pygame.display.flip()
 
+    def run_settings(self):
+        self.input_handler.handle_menu()
+
+        mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()
+
+        for btn in self.settings_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                self.current_state = btn.action
+        
+        self.screen.fill((30, 30, 30))
+        for btn in self.settings_buttons:
+            btn.draw(self.screen, self.font, mouse_pos)
+
+        pygame.display.flip()
+
+    def run_map_selector(self):
+        self.input_handler.handle_menu()
+
+        mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()
+
+        for btn in self.map_selector_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                self.current_state = btn.action
+        
+        self.screen.fill((30, 30, 30))
+        for btn in self.map_selector_buttons:
+            btn.draw(self.screen, self.font, mouse_pos)
+
+        pygame.display.flip()
+
+    def start_game(self):
+        self.current_map = maps.randomMap()
+
+        self.screen = pygame.display.set_mode(self.current_map.rect().size)
+
+        self.game_world = GameWorld(self.current_map, self.space)
+        self.renderer = Renderer(self.screen, self.current_map)
+
+        self.input_handler.game_world = self.game_world
+        self.collision_handler.game_world = self.game_world
+
+        self.current_state = "GAME"
+
+
     def run_game(self):
         player_tank = self.game_world.get_player_tank()
-        self.input_handler.handle_events(player_tank)
+        self.input_handler.handle_game(player_tank)
 
         # -- Update physics
         self.skip_update = self.game_world.update_physics(self.skip_update)
