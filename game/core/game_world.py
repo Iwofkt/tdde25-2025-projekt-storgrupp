@@ -5,6 +5,7 @@ from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
+from ..maps import tilemaps as maps # Sori simon
 
 
 class GameWorld:
@@ -17,6 +18,7 @@ class GameWorld:
         self.text_list = []
         self.particles_list = []
         self.boxes_list = []
+        self.static_barriers_list = []
 
         self.flag_inst = None
         self.raycasting = None
@@ -124,19 +126,21 @@ class GameWorld:
     # Create boundaries function
     def create_static_barriers(self):
         # left barrier
-        static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space)
+        self.static_barriers_list.append(static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space))
         # right barrier
-        static_barrier.StaticBarrier(
+        self.static_barriers_list.append(static_barrier.StaticBarrier(
             self.current_map.width, 0,
             self.current_map.width, self.current_map.height, self.space
-        )
+        ))
         # top barrier
-        static_barrier.StaticBarrier(0, 0, self.current_map.width, 0, self.space)
+        self.static_barriers_list.append(static_barrier.StaticBarrier(0, 0, self.current_map.width, 0, self.space))
         # bottom barrier
-        static_barrier.StaticBarrier(
+        self.static_barriers_list.append(static_barrier.StaticBarrier(
             0, self.current_map.height,
             self.current_map.width, self.current_map.height, self.space
-        )
+        ))
+
+        
 
 
     # Create text instance function
@@ -190,6 +194,13 @@ class GameWorld:
 
         self.game_objects_list: list[game_object.GameObject] = []
         self.lights_list: list[light_object.Light] = []
+
+        for barrier in self.static_barriers_list:
+            self.space.remove(barrier.shape)
+        self.static_barriers_list = []
+        
+
+        self.current_map = maps.randomMap()
 
         # Reset flag
         self.create_flag()
