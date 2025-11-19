@@ -33,15 +33,15 @@ class Ai:
     a breadth first search. Also capable of shooting other tanks and or wooden
     boxes. """
 
-    def __init__(self, tank, game_objects_list, tanks_list, space, currentmap):
+    def __init__(self, tank, game_objects_list, tanks_list, space, current_map):
         self.tank = tank
         self.game_objects_list = game_objects_list
         self.tanks_list = tanks_list
         self.space = space
-        self.currentmap = currentmap
+        self.current_map = current_map
         self.flag = None
-        self.max_x = currentmap.width - 1
-        self.max_y = currentmap.height - 1
+        self.max_x = current_map.width - 1
+        self.max_y = current_map.height - 1
 
         self.path = deque()
         self.move_cycle = self.move_cycle_gen()
