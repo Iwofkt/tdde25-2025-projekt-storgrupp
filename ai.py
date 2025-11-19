@@ -110,7 +110,12 @@ class Ai:
             A bordering square is only considered accessible if it is grass
             or a wooden box.
         """
-        neighbors = []  # Find the coordinates of the tiles' four neighbors
+        pos = coord_vec
+        neighbors = [
+            pos + delta for delta in [
+                (0, 1), (1, 0), (0, -1), (-1, 0)
+            ]
+        ]
         return filter(self.filter_tile_neighbors, neighbors)
 
     def filter_tile_neighbors(self, coord):
