@@ -1,4 +1,4 @@
-adddd""" This file contains function and classes for the Artificial Intelligence used in the game.
+""" This file contains function and classes for the Artificial Intelligence used in the game.
 """
 
 import math
@@ -6,7 +6,7 @@ from collections import defaultdict, deque
 
 import pymunk
 from pymunk import Vec2d
-import gameobjects
+from game.entities import flag
 
 # NOTE: use only 'map0' during development!
 
@@ -95,7 +95,7 @@ class Ai:
         if self.flag is None:
             # Find the flag in the game objects list
             for obj in self.game_objects_list:
-                if isinstance(obj, gameobjects.Flag):
+                if isinstance(obj, flag.Flag):
                     self.flag = obj
                     break
         return self.flag

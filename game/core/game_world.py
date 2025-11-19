@@ -6,6 +6,7 @@ from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
 from game.maps import tilemaps
+from ai import Ai
 
 
 class GameWorld:
@@ -19,6 +20,7 @@ class GameWorld:
         self.particles_list = []
         self.boxes_list = []
         self.static_barriers_list = []
+        self.ai_list = []
 
         self.flag_inst = None
         self.raycasting = None
@@ -92,6 +94,16 @@ class GameWorld:
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
 
+            if i != 0:
+                self.ai_list.append(
+                    Ai(
+                       tank_inst,
+                       self.game_objects_list,
+                       self.tanks_list, self.space,
+                       self.current_map
+                    )
+                )
+
 
     # Create flag function
     def create_flag(self):
@@ -139,9 +151,6 @@ class GameWorld:
             0, self.current_map.height,
             self.current_map.width, self.current_map.height, self.space
         ))
-
-        
-
 
     # Create text instance function
     def create_text(self):

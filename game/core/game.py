@@ -84,6 +84,10 @@ class Game:
 
             self.renderer = Renderer(self.screen, self.current_map)
 
+        # -- Update ai
+        for ai in self.game_world.ai_list:
+            ai.decide()
+
         # -- Update Display
         self.renderer.render(
             self.game_world.game_objects_list,
