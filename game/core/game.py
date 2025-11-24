@@ -1,12 +1,13 @@
 import pygame
 import pymunk
-from config.settings import FRAME_RATE
+import config.settings as settings
 from .game_world import GameWorld
 from .renderer import Renderer
 from .input_handler import InputHandler
 from .collision_handler import CollisionHandler
 from ..maps import tilemaps as maps
 from game.entities.text_objects import button
+from game.entities.text_objects import input_field
 from game.maps.tilemaps import map0, map1, map2, map3, map4, map5, map6, map7
 
 
@@ -30,12 +31,18 @@ class Game:
             button.Button("Settings", 170, 310, 160, 50, "SETTINGS")
         ]
 
+        # -- Initialise the settings buttons and input fields
         self.settings_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
-            button.Button("bla bal", 150, 100, 200, 50, "MAP_SELECTOR"),
-            button.Button("bla", 170, 180, 160, 50, "SETTINGS")
+            button.Button("Apply", 190, 320, 120, 50, "APPLY")
         ]
 
+        self.settings_inputs = {
+            "FRAME_RATE": input_field.InputField(260, 120, 150, 40, text=str(settings.FRAME_RATE), placeholder="FPS"),
+            
+        }
+
+        # -- Initialise the map selector buttons
         self.map_selector_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
             button.Button("Map 1", 50, 100, 100, 50, "MAP_SELECTOR"),
@@ -43,7 +50,7 @@ class Game:
             button.Button("Map 3", 50, 200, 100, 50, "MAP_SELECTOR"),
             button.Button("Map 4", 260, 200, 100, 50, "MAP_SELECTOR"),
             button.Button("Map 5", 50, 300, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR")
         ]
         
         # -- Initialise the physics engine
@@ -75,7 +82,7 @@ class Game:
                 self.run_game()
 
             # Control the game frame rate
-            self.clock.tick(FRAME_RATE)
+            self.clock.tick(settings.FRAME_RATE)
             
     def run_menu(self):
         self.input_handler.handle_menu()
@@ -102,16 +109,42 @@ class Game:
         pygame.display.flip()
 
     def run_settings(self):
-        self.input_handler.handle_menu()
+        events = pygame.event.get()
+        for event in events:
+            self.input_handler.handle_menu()
+
+            for field in self.settings_inputs.values():
+                field.handle_event(event)
 
         mouse_pos = pygame.mouse.get_pos()
         mouse_pressed = pygame.mouse.get_pressed()
 
         for btn in self.settings_buttons:
             if btn.is_clicked(mouse_pos, mouse_pressed):
-                self.current_state = btn.action
-        
+                if btn.action == "MENU":
+                    self.current_state = "MENU"
+                elif btn.action == "APPLY":
+                    frame_rate_val = self.settings_inputs["FRAME_RATE"].get_value()
+                    if frame_rate_val is not None and frame_rate_val > 0:
+                        settings.FRAME_RATE = int(frame_rate_val)
+
+        # Rita bakgrund
         self.screen.fill((30, 30, 30))
+
+        # Rubrik
+        title_font = pygame.font.SysFont(None, 42)
+        title_surface = title_font.render("Settings", True, (255, 255, 255))
+        self.screen.blit(title_surface, (190, 40))
+
+        # Labels för fälten
+        label_font = pygame.font.SysFont(None, 28)
+        fr_label = label_font.render("Frame Rate (FPS):", True, (255, 255, 255))
+        self.screen.blit(fr_label, (60, 130))
+
+        # Rita input-fälten
+        self.settings_inputs["FRAME_RATE"].draw(self.screen, self.font)
+
+        # Rita knapparna
         for btn in self.settings_buttons:
             btn.draw(self.screen, self.font, mouse_pos)
 
@@ -160,7 +193,7 @@ class Game:
         self.skip_update = self.game_world.update_physics(self.skip_update)
 
         # Check collisions and update the objects position
-        self.space.step(1 / FRAME_RATE)
+        self.space.step(1 / settings.FRAME_RATE)
 
         # Post-update and check win condition
         if self.game_world.post_update():
@@ -203,6 +236,7 @@ class Game:
                     color,
                     pygame.Rect(pos_x + x * tile_size, pos_y + y * tile_size, tile_size, tile_size)
                 )
+
     pygame.quit()
 
         
