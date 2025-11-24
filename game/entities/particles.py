@@ -4,7 +4,8 @@ import pymunk
 import random
 from pygame import BLEND_RGB_ADD
 
-from config.settings import TILE_SIZE  # assuming TILE_SIZE is defined elsewhere
+import config.settings as settings
+#from config.settings import TILE_SIZE  # assuming TILE_SIZE is defined elsewhere
 
 
 def no_damping(body, gravity, damping, dt):
@@ -27,7 +28,7 @@ class Particle:
         self.color = color
         self.blend_mode = BLEND_RGB_ADD
 
-        self.radius = radius / TILE_SIZE
+        self.radius = radius / settings.TILE_SIZE
         self.mass = mass
         self.moment = pymunk.moment_for_circle(self.mass, 0, self.radius)
 
@@ -53,7 +54,7 @@ class Particle:
 
     def _create_surface(self):
         """Create a visible circle surface with alpha transparency."""
-        size = int((self.radius * TILE_SIZE) * 2)
+        size = int((self.radius * settings.TILE_SIZE) * 2)
         surf = pygame.Surface((size, size), pygame.SRCALPHA)
         center = (size // 2, size // 2)
         pygame.draw.circle(surf, self.color, center, size // 2)
@@ -62,8 +63,8 @@ class Particle:
     def _get_blit_position(self):
         """Convert pymunk coords (in tiles) to screen coords (in pixels)."""
         return (
-            self.body.position.x * TILE_SIZE - self.surface.get_width() / 2,
-            self.body.position.y * TILE_SIZE - self.surface.get_height() / 2,
+            self.body.position.x * settings.TILE_SIZE - self.surface.get_width() / 2,
+            self.body.position.y * settings.TILE_SIZE - self.surface.get_height() / 2,
         )
 
     def rand_velocity(self):

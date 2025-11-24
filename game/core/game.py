@@ -34,12 +34,14 @@ class Game:
         # -- Initialise the settings buttons and input fields
         self.settings_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
-            button.Button("Apply", 190, 320, 120, 50, "APPLY")
+            button.Button("Apply", 200, 370, 100, 50, "APPLY")
         ]
 
         self.settings_inputs = {
             "FRAME_RATE": input_field.InputField(260, 120, 150, 40, text=str(settings.FRAME_RATE), placeholder="FPS"),
-            
+            "BULLET_SPEED": input_field.InputField(260, 180, 150, 40, text=str(settings.BULLET_SPEED), placeholder="Bullet Speed"),
+            "TANK_MAX_SPEED": input_field.InputField(260, 240, 150, 40, text=str(settings.TANK_NORMAL_MAX_SPEED), placeholder="Tank Max Speed"),
+            "TANK_ACCELERATION": input_field.InputField(260, 300, 150, 40, text=str(settings.TANK_ACCELERATION), placeholder="Tank Acceleration")
         }
 
         # -- Initialise the map selector buttons
@@ -112,7 +114,6 @@ class Game:
         events = pygame.event.get()
         for event in events:
             self.input_handler.handle_menu()
-
             for field in self.settings_inputs.values():
                 field.handle_event(event)
 
@@ -125,13 +126,21 @@ class Game:
                     self.current_state = "MENU"
                 elif btn.action == "APPLY":
                     frame_rate_val = self.settings_inputs["FRAME_RATE"].get_value()
+                    bullet_speed_val = self.settings_inputs["BULLET_SPEED"].get_value()
+                    tank_max_speed_val = self.settings_inputs["TANK_MAX_SPEED"].get_value()
+                    tank_acceleration_val = self.settings_inputs["TANK_ACCELERATION"].get_value()
+
                     if frame_rate_val is not None and frame_rate_val > 0:
                         settings.FRAME_RATE = int(frame_rate_val)
+                    if bullet_speed_val is not None and bullet_speed_val > 0:
+                        settings.BULLET_SPEED = int(bullet_speed_val)
+                    if tank_max_speed_val is not None and tank_max_speed_val > 0:
+                        settings.TANK_NORMAL_MAX_SPEED = float(tank_max_speed_val)
+                    if tank_acceleration_val is not None and tank_acceleration_val > 0:
+                        settings.TANK_ACCELERATION = float(tank_acceleration_val)
 
-        # Rita bakgrund
         self.screen.fill((30, 30, 30))
 
-        # Rubrik
         title_font = pygame.font.SysFont(None, 42)
         title_surface = title_font.render("Settings", True, (255, 255, 255))
         self.screen.blit(title_surface, (190, 40))
@@ -139,11 +148,20 @@ class Game:
         # Labels för fälten
         label_font = pygame.font.SysFont(None, 28)
         fr_label = label_font.render("Frame Rate (FPS):", True, (255, 255, 255))
+        bs_label = label_font.render("Bullet Speed:", True, (255, 255, 255))
+        tms_label = label_font.render("Tank Max Speed:", True, (255, 255, 255))
+        ta_label = label_font.render("Tank Acceleration:", True, (255, 255, 255))
         self.screen.blit(fr_label, (60, 130))
+        self.screen.blit(bs_label, (60, 190))
+        self.screen.blit(tms_label, (60, 250))
+        self.screen.blit(ta_label, (60, 310))
 
         # Rita input-fälten
         self.settings_inputs["FRAME_RATE"].draw(self.screen, self.font)
-
+        self.settings_inputs["BULLET_SPEED"].draw(self.screen, self.font)
+        self.settings_inputs["TANK_MAX_SPEED"].draw(self.screen, self.font)
+        self.settings_inputs["TANK_ACCELERATION"].draw(self.screen, self.font)
+        
         # Rita knapparna
         for btn in self.settings_buttons:
             btn.draw(self.screen, self.font, mouse_pos)

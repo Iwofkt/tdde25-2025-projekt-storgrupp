@@ -3,7 +3,8 @@ import pygame
 import pymunk
 from pygame import BLEND_RGB_ADD
 
-from config.settings import TILE_SIZE, FOV, CASTED_RAYS, MAX_DEPTH
+import config.settings as settings
+#from config.settings import TILE_SIZE, FOV, CASTED_RAYS, MAX_DEPTH
 import math
 
 class Raycasting():
@@ -18,11 +19,11 @@ class Raycasting():
         self.screen_width, self.screen_height = current_map.rect().size
 
         # angles and ray constants
-        self.half_fov = FOV / 2
-        self.step_angle = FOV / CASTED_RAYS
+        self.half_fov = settings.FOV / 2
+        self.step_angle = settings.FOV / settings.CASTED_RAYS
 
         # convenience references
-        self.tile_size = TILE_SIZE
+        self.tile_size = settings.TILE_SIZE
         self.map_boxes = current_map.boxes
 
         # create a surface
@@ -43,14 +44,14 @@ class Raycasting():
         map_w = self.current_map.width
         map_h = self.current_map.height
 
-        for ray in range(CASTED_RAYS):
+        for ray in range(settings.CASTED_RAYS):
             angle = start_angle + ray * self.step_angle
             dx = -math.sin(angle)
             dy = math.cos(angle)
 
             hit = False
             # step along the ray in pixels (can increase step for perf)
-            for depth in range(MAX_DEPTH):
+            for depth in range(settings.MAX_DEPTH):
                 target_x = player_x + dx * depth
                 target_y = player_y + dy * depth
 
@@ -71,8 +72,8 @@ class Raycasting():
 
             if not hit:
                 # no hit: use max distance point
-                target_x = player_x + dx * MAX_DEPTH
-                target_y = player_y + dy * MAX_DEPTH
+                target_x = player_x + dx * settings.MAX_DEPTH
+                target_y = player_y + dy * settings.MAX_DEPTH
                 light_points.append((target_x, target_y))
 
 
