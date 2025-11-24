@@ -31,19 +31,21 @@ class Game:
         ]
 
         self.settings_buttons = [
-            button.Button("<-", 30, 30, 50, 50, "MENU"),
+            button.Button("<-", 50, 30, 50, 50, "MENU"),
             button.Button("bla bal", 150, 100, 200, 50, "MAP_SELECTOR"),
             button.Button("bla", 170, 180, 160, 50, "SETTINGS")
         ]
 
         self.map_selector_buttons = [
-            button.Button("<-", 30, 30, 50, 50, "MENU"),
-            button.Button("Map 1", 50, 100, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 2", 260, 100, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 3", 50, 200, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 4", 260, 200, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 5", 50, 300, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR"),
+            button.Button("<-", 50, 30, 50, 50, "MENU"),
+            button.Button("Map 1", 50, 90, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 2", 260, 90, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 3", 50, 190, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 4", 260, 190, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 5", 50, 290, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 6", 260, 290, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 7", 50, 390, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 8", 260, 390, 100, 50, "MAP_SELECTOR"),
         ]
         
         # -- Initialise the physics engine
@@ -131,11 +133,21 @@ class Game:
         for btn in self.map_selector_buttons:
             btn.draw(self.screen, self.font, mouse_pos)
 
+        title_font = pygame.font.SysFont(None, 42)
+        title_surface = title_font.render("Map Selector", True, (255, 125, 125))
+        self.screen.blit(title_surface, (130, 40))
+
         self.maps_list = [map0, map1, map2, map3, map4, map5, map6, map7]
 
-        self.map_preview(map0, 180, 100)
-        self.map_preview(map1, 380, 100)
-        
+        self.map_preview(map0, 180, 90, scale = 5.5)
+        self.map_preview(map1, 380, 90, scale = 4.5)
+        self.map_preview(map2, 170, 195, scale = 7)
+        self.map_preview(map3, 380, 190, scale = 4)
+        self.map_preview(map4, 170, 290, scale = 5.5)
+        self.map_preview(map5, 380, 290, scale=4.5)
+        self.map_preview(map6, 170, 390, scale=3.35)
+        self.map_preview(map7, 380, 390, scale=2)
+
         pygame.display.flip()
 
     def start_game(self):
@@ -186,23 +198,25 @@ class Game:
             self.game_world.boxes_list
         )
 
-    def map_preview(self, map_obj, pos_x, pos_y, scale = 5):
-        tile_size = scale
+
+    def map_preview(self, map_obj, pos_x, pos_y, scale=5):
+        tile_size = scale 
+
         colors = {
-            0: (50 , 50, 50),  # Empty tile
-            1: (100, 100, 100),  # wall
-            2: (0, 255, 0),  # Start position
-            3: (255, 0, 0)  # Flag
+            0: (50, 50, 50),     # Empty tile
+            1: (100, 100, 100),  # Wall
+            2: (0, 255, 0),      # Start position
+            3: (255, 0, 0)       # Flag
         }
 
         for y, row in enumerate(map_obj.boxes):
             for x, box_type in enumerate(row):
                 color = colors.get(box_type, (200, 200, 200))
-                pygame.draw.rect(
-                    self.screen,
-                    color,
-                    pygame.Rect(pos_x + x * tile_size, pos_y + y * tile_size, tile_size, tile_size)
-                )
+                px = pos_x + x * tile_size
+                py = pos_y + y * tile_size
+                pygame.draw.rect(self.screen, color, pygame.Rect(px, py, tile_size, tile_size))
+
+
     pygame.quit()
 
         
