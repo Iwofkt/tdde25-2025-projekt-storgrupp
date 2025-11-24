@@ -7,6 +7,7 @@ from .input_handler import InputHandler
 from .collision_handler import CollisionHandler
 from ..maps import tilemaps as maps
 from game.entities.text_objects import button
+from game.entities.text_objects import text_object
 
 
 class Game:
@@ -39,7 +40,8 @@ class Game:
             button.Button("<-", 30, 30, 50, 50, "MENU"),
             button.Button("Map 1", 200, 100, 100, 50, "MAP_SELECTOR"),
             button.Button("Map 2", 200, 180, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 3", 200, 260, 100, 50, "MAP_SELECTOR")
+            button.Button("Map 3", 200, 260, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 4", 200, 340, 100, 50, "MAP_SELECTOR"),
         ]
         
         # -- Initialise the physics engine
@@ -87,6 +89,11 @@ class Game:
                     self.current_state = btn.action
         
         self.screen.fill((30, 30, 30))
+
+        title_font = pygame.font.SysFont(None, 42)
+        title_surface = title_font.render("Capture The Flag", True, (255, 125, 125))
+        self.screen.blit(title_surface, (130, 50))
+
         for btn in self.menu_buttons:
             btn.draw(self.screen, self.font, mouse_pos)
 
