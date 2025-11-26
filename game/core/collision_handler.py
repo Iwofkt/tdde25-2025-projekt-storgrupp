@@ -59,8 +59,8 @@ class CollisionHandler:
         bullet = bullet_shape.parent
         box = box_shape.parent
 
-        self.game_world.obj_hit(box, ((70,110), (40, 60), (40, 60)), (1, 2), 15)
-        self.game_world.obj_hit(box, ((240,255), (100, 110), (100, 110)), (1, 1), 5)
+        self.game_world.obj_hit(box, ((70,110), (40, 60), (40, 60)), (1, 4), 15)
+        self.game_world.obj_hit(box, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         self.safe_remove(box, self.game_world.boxes_list)
 
@@ -73,7 +73,8 @@ class CollisionHandler:
         bullet_shape, _ = self.get_bullet_and_other(arb)
         bullet = bullet_shape.parent
 
-        self.game_world.obj_hit(bullet, ((70,110), (70, 110), (70, 110)), (1, 1), 4)
+        self.game_world.obj_hit(bullet, ((10,20), (10, 20), (5, 10)), (1, 1), 4, 1)
+        self.game_world.obj_hit(bullet, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         return True
 

@@ -1,3 +1,4 @@
+import math
 import random
 
 from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles, raycasting
@@ -167,7 +168,7 @@ class GameWorld:
 
     # Create dust function
     def create_dust(self):
-        for i in range(self.current_map.width*self.current_map.height*10):
+        for i in range(self.current_map.width*self.current_map.height*5):
             color = random.randint(10, 35)
             particle_inst = particles.Particle(
                 self.space,
@@ -273,15 +274,15 @@ class GameWorld:
             self.space.remove(p.shape, p.body)
             self.particles_list.remove(p)
 
-    def obj_hit(self, tank, color, radius, amount):
+    def obj_hit(self, body, color, radius = (1, 1), amount = 5, time = 3):
         for i in range(amount):
             particle_inst = particles.Particle(
                 self.space,
                 (random.randint(color[0][0], color[0][1]), random.randint(color[1][0], color[1][1]), random.randint(color[2][0], color[2][1]), random.randint(110, 250)),
                 random.randint(radius[0], radius[1]),
-                tank.body.position,
-                velocity=(-tank.body.angle + random.uniform(-1.5, 1.5), 4),
-                life_time=10
+                body.body.position,
+                velocity=(-body.body.angle + random.uniform(-math.pi, math.pi), 4),
+                life_time= time
             )
             self.particles_list.append(particle_inst)
 
