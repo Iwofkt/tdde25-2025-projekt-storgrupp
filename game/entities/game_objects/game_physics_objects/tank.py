@@ -138,11 +138,18 @@ class Tank(GamePhysicsObject):
 
     def reset(self):
         """ Resets the tank to its start position and orientation """
-        self.body.position = self.start_position
-        self.body.angle = 0
-        self.body.velocity = pymunk.Vec2d.zero()
-        self.body.angular_velocity = 0
-        self.acceleration = 0
-        self.rotation = 0
-        self.flag = None
-        self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+        now = pygame.time.get_ticks()
+        ready = (now - self.last_respawn) > settings.RESPAWN_PROTECTION
+        if ready:
+            self.last_respawn = now
+            self.body.position = self.start_position
+            self.body.angle = 0
+            self.body.velocity = pymunk.Vec2d.zero()
+            self.body.angular_velocity = 0
+            self.acceleration = 0
+            self.rotation = 0
+            self.flag = None
+            self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+            return True
+        return False
+
