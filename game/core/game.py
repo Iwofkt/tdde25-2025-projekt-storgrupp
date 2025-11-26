@@ -182,11 +182,21 @@ class Game:
         for btn in self.map_selector_buttons:
             btn.draw(self.screen, self.font, mouse_pos)
 
+        title_font = pygame.font.SysFont(None, 42)
+        title_surface = title_font.render("Map Selector", True, (255, 125, 125))
+        self.screen.blit(title_surface, (130, 40))
+
         self.maps_list = [map0, map1, map2, map3, map4, map5, map6, map7]
 
-        self.map_preview(map0, 180, 100)
-        self.map_preview(map1, 380, 100)
-        
+        self.map_preview(map0, 180, 90, scale = 5.5)
+        self.map_preview(map1, 380, 90, scale = 4.5)
+        self.map_preview(map2, 170, 195, scale = 7)
+        self.map_preview(map3, 380, 190, scale = 4)
+        self.map_preview(map4, 170, 290, scale = 5.5)
+        self.map_preview(map5, 380, 290, scale=4.5)
+        self.map_preview(map6, 170, 390, scale=3.35)
+        self.map_preview(map7, 380, 390, scale=2)
+
         pygame.display.flip()
 
     def start_game(self):
@@ -228,6 +238,10 @@ class Game:
 
             self.renderer = Renderer(self.screen, self.current_map)
 
+        # -- Update ai
+        for ai in self.game_world.ai_list:
+            ai.decide()
+
         # -- Update Display
         self.renderer.render(
             self.game_world.game_objects_list,
@@ -237,13 +251,15 @@ class Game:
             self.game_world.boxes_list
         )
 
-    def map_preview(self, map_obj, pos_x, pos_y, scale = 5):
-        tile_size = scale
+
+    def map_preview(self, map_obj, pos_x, pos_y, scale=5):
+        tile_size = scale 
+
         colors = {
-            0: (50 , 50, 50),  # Empty tile
-            1: (100, 100, 100),  # wall
-            2: (0, 255, 0),  # Start position
-            3: (255, 0, 0)  # Flag
+            0: (50, 50, 50),     # Empty tile
+            1: (100, 100, 100),  # Wall
+            2: (0, 255, 0),      # Start position
+            3: (255, 0, 0)       # Flag
         }
 
         for y, row in enumerate(map_obj.boxes):

@@ -1,3 +1,6 @@
+import random
+from random import randint
+
 import pymunk
 from config.settings import COLLISION_TYPE
 
@@ -56,6 +59,8 @@ class CollisionHandler:
         bullet = bullet_shape.parent
         box = box_shape.parent
 
+        self.game_world.obj_hit(box, ((70,110), (40, 60), (40, 60)), (1, 4), 15)
+        self.game_world.obj_hit(box, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         self.safe_remove(box, self.game_world.boxes_list)
 
@@ -68,6 +73,8 @@ class CollisionHandler:
         bullet_shape, _ = self.get_bullet_and_other(arb)
         bullet = bullet_shape.parent
 
+        self.game_world.obj_hit(bullet, ((10,20), (10, 20), (5, 10)), (1, 1), 4, 1)
+        self.game_world.obj_hit(bullet, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         return True
 
@@ -81,8 +88,8 @@ class CollisionHandler:
         player = player_shape.parent
 
         self.safe_remove(bullet, self.game_world.game_objects_list)
-        self.safe_remove(player, self.game_world.game_objects_list)
-        self.safe_remove(player, self.game_world.tanks_list)
-
+        self.game_world.obj_hit(player, ((60,100), (0, 20), (0, 20)),(2, 4), 8)
+        if player.reset():
+            self.game_world.flag_inst.is_on_tank = False
         return True
 

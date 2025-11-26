@@ -1,3 +1,4 @@
+import math
 import random
 
 from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles, raycasting
@@ -6,6 +7,7 @@ from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
 from game.maps import tilemaps
+from ai import Ai
 
 
 class GameWorld:
@@ -19,6 +21,7 @@ class GameWorld:
         self.particles_list = []
         self.boxes_list = []
         self.static_barriers_list = []
+        self.ai_list = []
 
         self.flag_inst = None
         self.raycasting = None
@@ -91,6 +94,16 @@ class GameWorld:
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
 
+            if i == 1:
+                self.ai_list.append(
+                    Ai(
+                       tank_inst,
+                       self.game_objects_list,
+                       self.tanks_list, self.space,
+                       self.current_map
+                    )
+                )
+
 
     # Create flag function
     def create_flag(self):
@@ -139,9 +152,6 @@ class GameWorld:
             self.current_map.width, self.current_map.height, self.space
         ))
 
-        
-
-
     # Create text instance function
     def create_text(self):
         self.text_list.append(score.Score())
@@ -158,7 +168,7 @@ class GameWorld:
 
     # Create dust function
     def create_dust(self):
-        for i in range(self.current_map.width*self.current_map.height*10):
+        for i in range(self.current_map.width*self.current_map.height*5):
             color = random.randint(10, 35)
             particle_inst = particles.Particle(
                 self.space,
@@ -263,4 +273,16 @@ class GameWorld:
         for p in dead_particles:
             self.space.remove(p.shape, p.body)
             self.particles_list.remove(p)
+
+    def obj_hit(self, body, color, radius = (1, 1), amount = 5, time = 3):
+        for i in range(amount):
+            particle_inst = particles.Particle(
+                self.space,
+                (random.randint(color[0][0], color[0][1]), random.randint(color[1][0], color[1][1]), random.randint(color[2][0], color[2][1]), random.randint(110, 250)),
+                random.randint(radius[0], radius[1]),
+                body.body.position,
+                velocity=(-body.body.angle + random.uniform(-math.pi, math.pi), 4),
+                life_time= time
+            )
+            self.particles_list.append(particle_inst)
 

@@ -38,6 +38,7 @@ class Tank(GamePhysicsObject):
 
         self.shape.collision_type = settings.COLLISION_TYPE["player"]
         self.last_shot = 0
+        self.last_respawn = 0
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """
