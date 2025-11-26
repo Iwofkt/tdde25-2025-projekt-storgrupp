@@ -2,9 +2,9 @@ import pygame
 import pymunk
 import config.settings as settings
 from .game_world import GameWorld
-from .renderer import Renderer
-from .input_handler import InputHandler
-from .collision_handler import CollisionHandler
+from game.utils.renderer import Renderer
+from game.utils.input_handler import InputHandler
+from game.utils.collision_handler import CollisionHandler
 from ..maps import tilemaps as maps
 from game.entities.text_objects import button
 from game.entities.text_objects import input_field
@@ -52,7 +52,9 @@ class Game:
             button.Button("Map 3", 50, 200, 100, 50, "MAP_SELECTOR"),
             button.Button("Map 4", 260, 200, 100, 50, "MAP_SELECTOR"),
             button.Button("Map 5", 50, 300, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR")
+            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 7", 50, 400, 100, 50, "MAP_SELECTOR"),
+            button.Button("Map 8", 260, 400, 100, 50, "MAP_SELECTOR")
         ]
         
         # -- Initialise the physics engine
@@ -193,9 +195,9 @@ class Game:
         self.map_preview(map2, 170, 195, scale = 7)
         self.map_preview(map3, 380, 190, scale = 4)
         self.map_preview(map4, 170, 290, scale = 5.5)
-        self.map_preview(map5, 380, 290, scale=4.5)
-        self.map_preview(map6, 170, 390, scale=3.35)
-        self.map_preview(map7, 380, 390, scale=2)
+        self.map_preview(map5, 380, 290, scale = 4.5)
+        self.map_preview(map6, 170, 390, scale = 3.35)
+        self.map_preview(map7, 380, 390, scale = 2)
 
         pygame.display.flip()
 

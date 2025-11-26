@@ -5,10 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/documentation/todo.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/ai.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/ai.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/collision_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/collision_handler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/input_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/input_handler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/renderer.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/renderer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +59,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/game/utils" />
       <recent name="$PROJECT_DIR$/game/core" />
     </key>
   </component>
