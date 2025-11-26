@@ -6,8 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/maps/tilemaps.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/maps/tilemaps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/ai.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +53,11 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/game/core" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="tdde25-2025-projekt-storgrupp-4-01" />

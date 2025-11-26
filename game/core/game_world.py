@@ -7,7 +7,7 @@ from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
 from game.maps import tilemaps
-from ai import Ai
+from game.core.ai import Ai
 
 
 class GameWorld:
