@@ -93,7 +93,7 @@ class GameWorld:
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
 
-            if i != 0:
+            if i == 1:
                 self.ai_list.append(
                     Ai(
                        tank_inst,

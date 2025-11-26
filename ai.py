@@ -1,124 +1,191 @@
-""" This file contains function and classes for the Artificial Intelligence used in the game.
-"""
-
 import math
-from collections import defaultdict, deque
+from collections import deque
+from typing import Deque, Optional
 
-import pymunk
 from pymunk import Vec2d
 from game.entities import flag
 
-# NOTE: use only 'map0' during development!
 
-MIN_ANGLE_DIF = math.radians(3)   # 3 degrees, a bit more than we can turn each tick
-
-
-def angle_between_vectors(vec1, vec2):
-    """ Since Vec2d operates in a cartesian coordinate space we have to
-        convert the resulting vector to get the correct angle for our space.
-    """
-    vec = vec1 - vec2
-    vec = vec.perpendicular()
-    return vec.angle
+MIN_ANGLE_DIF = math.radians(3)
+SPRITE_OFFSET = math.pi / 2  # Justera efter sprite
 
 
-def periodic_difference_of_angles(angle1, angle2):
-    """ Compute the difference between two angles.
-    """
-    return (angle1 % (2 * math.pi)) - (angle2 % (2 * math.pi))
+def periodic_difference_of_angles(a: float, b: float) -> float:
+    """Return the minimal signed difference between angles a and b."""
+    diff = (a - b + math.pi) % (2 * math.pi) - math.pi
+    return diff
 
 
 class Ai:
-    """ A simple ai that finds the shortest path to the target using
-    a breadth first search. Also capable of shooting other tanks and or wooden
-    boxes. """
+    """
+    AI‑styrning för tank: navigering mot ett mål (flagga eller startposition).
+    """
 
-    def __init__(self, tank, game_objects_list, tanks_list, space, current_map):
+    def __init__(
+        self,
+        tank,
+        game_objects_list: list,
+        tanks_list: list,
+        space,
+        current_map,
+    ) -> None:
         self.tank = tank
         self.game_objects_list = game_objects_list
         self.tanks_list = tanks_list
         self.space = space
         self.current_map = current_map
-        self.flag = None
-        self.max_x = current_map.width - 1
-        self.max_y = current_map.height - 1
 
-        self.path = deque()
-        self.move_cycle = self.move_cycle_gen()
+        self.flag: Optional[flag.Flag] = None
+        self.max_x: int = current_map.width - 1
+        self.max_y: int = current_map.height - 1
+
+        self.path: Deque[Vec2d] = deque()
+        self.move_cycle = self._move_cycle_gen()
         self.update_grid_pos()
 
-    def update_grid_pos(self):
-        """ This should only be called in the beginning, or at the end of a move_cycle. """
-        self.grid_pos = self.get_tile_of_position(self.tank.body.position)
+    def update_grid_pos(self) -> None:
+        """Uppdatera grid‑position baserat på tankens nuvarande position."""
+        self.grid_pos: Vec2d = self.get_tile_of_position(self.tank.body.position)
 
-    def decide(self):
-        """ Main decision function that gets called on every tick of the game.
-        """
-        pass  # To be implemented
+    def decide(self) -> None:
+        """Kör nästa steg i rörelsecykeln."""
+        next(self.move_cycle)
 
-    def maybe_shoot(self):
-        """ Makes a raycast query in front of the tank. If another tank
-            or a wooden box is found, then we shoot.
-        """
-        pass  # To be implemented
+    def maybe_shoot(self) -> None:
+        """Placeholder för skjutlogik (implementera vid behov)."""
+        pass
 
-    def move_cycle_gen(self):
-        """ A generator that iteratively goes through all the required steps
-            to move to our goal.
-        """
+    def _move_cycle_gen(self):
+        """Generator för rörelse över tiles mot mål."""
         while True:
+            if not self.path or (self.tank.flag and (self.path and self.path[-1] != self.get_target_tile())):
+                self.path = self._find_shortest_path()
+            if not self.path:
+                yield
+                continue
+
+            next_coord = self.path.popleft()
+            target_pos = Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
+
+            # Huvudloop: gå mot nästa tile
+            while True:
+                tank_pos = self.tank.body.position
+                distance_to_target = (target_pos - tank_pos).length
+
+                if distance_to_target < 0.15:
+                    # Tile nådd
+                    if self.path:
+                        next_coord = self.path.popleft()
+                        target_pos = Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
+                        continue
+                    else:
+                        # Path klar — vänta
+                        break
+
+                # --- TURN TOWARD TARGET ---
+                direction_vec = target_pos - tank_pos
+                if direction_vec.length > 0.01:
+                    target_angle = direction_vec.angle
+                    current_angle = self.tank.body.angle + SPRITE_OFFSET
+                    angle_diff = periodic_difference_of_angles(target_angle, current_angle)
+
+                    if abs(angle_diff) > MIN_ANGLE_DIF:
+                        self.tank.stop_moving()
+                        # Vrid åt rätt håll
+                        if angle_diff > 0:
+                            self.tank.turn_right()
+                        else:
+                            self.tank.turn_left()
+
+                        # Vänta tills riktningen är nära målet
+                        while True:
+                            tank_pos = self.tank.body.position
+                            direction_vec = target_pos - tank_pos
+                            target_angle = direction_vec.angle
+                            current_angle = self.tank.body.angle + SPRITE_OFFSET
+                            angle_diff = periodic_difference_of_angles(target_angle, current_angle)
+
+                            if abs(angle_diff) <= MIN_ANGLE_DIF or direction_vec.length <= 0.01:
+                                break
+                            yield
+
+                        self.tank.stop_turning()
+
+                # --- MOVE FORWARD ---
+                self.tank.accelerate()
+                prev_distance = distance_to_target
+                while True:
+                    yield
+                    tank_pos = self.tank.body.position
+                    distance_to_target = (target_pos - tank_pos).length
+                    if distance_to_target < prev_distance:
+                        prev_distance = distance_to_target
+                    else:
+                        break
+
+            self.update_grid_pos()
             yield
 
-    def find_shortest_path(self):
-        """ A simple Breadth First Search using integer coordinates as our nodes.
-            Edges are calculated as we go, using an external function.
-        """
-        # To be implemented
-        shortest_path = []
-        return deque(shortest_path)
+    def _find_shortest_path(self) -> Deque[Vec2d]:
+        """Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål."""
+        start = self.grid_pos
+        target = self.get_target_tile()
+        queue: Deque[tuple[Vec2d, list[Vec2d]]] = deque([(start, [start])])
+        visited: set = set()
+        visited.add(start.int_tuple)
 
-    def get_target_tile(self):
-        """ Returns position of the flag if we don't have it. If we do have the flag,
-            return the position of our home base.
+        while queue:
+            current, path = queue.popleft()
+            if current == target:
+                return deque(path)
+            for neighbor in self.get_tile_neighbors(current):
+                if neighbor.int_tuple not in visited:
+                    visited.add(neighbor.int_tuple)
+                    queue.append((neighbor, path + [neighbor]))
+        # Om ingen väg — returnera bara nuvarande start
+        return deque([start])
+
+    def get_target_tile(self) -> Vec2d:
         """
-        if self.tank.flag is not None:
+        Returnerar tile‑koordinat för mål beroende på om tanken bär flagga.
+        Mål: start_position om med flagga, annars flaggans tile.
+        """
+        if self.tank.flag:
             x, y = self.tank.start_position
         else:
-            self.get_flag()  # Ensure that we have initialized it.
-            x, y = self.flag.x, self.flag.y
+            flag_obj = self._get_flag()
+            if flag_obj is None:
+                # Inget mål — återvänd current position
+                return self.grid_pos
+            x, y = flag_obj.x, flag_obj.y
         return Vec2d(int(x), int(y))
 
-    def get_flag(self):
-        """ This has to be called to get the flag, since we don't know
-            where it is when the Ai object is initialized.
-        """
+    def _get_flag(self) -> Optional[flag.Flag]:
+        """Hitta och cache-a referens till flag‑objektet i game_objects_list."""
         if self.flag is None:
-            # Find the flag in the game objects list
             for obj in self.game_objects_list:
                 if isinstance(obj, flag.Flag):
                     self.flag = obj
                     break
         return self.flag
 
-    def get_tile_of_position(self, position_vector):
-        """ Converts and returns the float position of our tank to an integer position. """
-        x, y = position_vector
-        return Vec2d(int(x), int(y))
+    def get_tile_of_position(self, position: Vec2d) -> Vec2d:
+        """Returnerar tile‑index (Vec2d) för en given position."""
+        return Vec2d(int(position.x), int(position.y))
 
-    def get_tile_neighbors(self, coord_vec):
-        """ Returns all bordering grid squares of the input coordinate.
-            A bordering square is only considered accessible if it is grass
-            or a wooden box.
-        """
-        pos = coord_vec
-        neighbors = [
-            pos + delta for delta in [
-                (0, 1), (1, 0), (0, -1), (-1, 0)
-            ]
-        ]
-        return filter(self.filter_tile_neighbors, neighbors)
+    def get_tile_neighbors(self, coord_vec: Vec2d) -> list[Vec2d]:
+        """Returnerar tillgängliga grannar (tiles) för given tile‑koordinat."""
+        deltas = [Vec2d(0, 1), Vec2d(1, 0), Vec2d(0, -1), Vec2d(-1, 0)]
+        neighbors: list[Vec2d] = []
+        for delta in deltas:
+            neighbor = coord_vec + delta
+            if self._filter_tile_neighbor(neighbor):
+                neighbors.append(neighbor)
+        return neighbors
 
-    def filter_tile_neighbors(self, coord):
-        """ Used to filter the tile to check if it is a neighbor of the tank.
-        """
-        return True
+    def _filter_tile_neighbor(self, coord: Vec2d) -> bool:
+        """Kontrollerar om tile ligger inom kartan och är gångbar (boxAt == 0)."""
+        x, y = int(coord.x), int(coord.y)
+        if 0 <= x <= self.max_x and 0 <= y <= self.max_y:
+            return self.current_map.boxAt(x, y) == 0
+        return False
