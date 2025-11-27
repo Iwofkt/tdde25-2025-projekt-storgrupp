@@ -7,7 +7,7 @@ from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
 from game.maps.map import Map
 from pymunk import Space
 from game.maps import tilemaps
-from ai import Ai
+from game.utils.ai import Ai
 
 
 class GameWorld:
@@ -94,15 +94,15 @@ class GameWorld:
             self.tanks_list.append(tank_inst)
             self.game_objects_list.append(tank_inst)
 
-            if i == 1:
-                self.ai_list.append(
-                    Ai(
-                       tank_inst,
-                       self.game_objects_list,
-                       self.tanks_list, self.space,
-                       self.current_map
-                    )
+            if not i == 0:
+                ai_inst = Ai(
+                    tank_inst,
+                    self.game_objects_list,
+                    self.tanks_list, self.space,
+                    self.current_map
                 )
+                self.ai_list.append(ai_inst)
+                tank_inst.ai = ai_inst
 
 
     # Create flag function

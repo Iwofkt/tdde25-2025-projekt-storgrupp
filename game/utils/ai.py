@@ -189,3 +189,11 @@ class Ai:
         if 0 <= x <= self.max_x and 0 <= y <= self.max_y:
             return self.current_map.boxAt(x, y) == 0
         return False
+
+    def reset(self):
+        """Reset AI after tank death or respawn."""
+        self.flag = None  # recache flag if needed
+        self.path.clear()  # clear old path
+        self.update_grid_pos()  # update position
+        self.move_cycle = self._move_cycle_gen()  # NEW generator
+
