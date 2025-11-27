@@ -1,6 +1,7 @@
 import math
 import random
 
+import config.settings as settings
 from game.entities import light_object, rectangle_light, circle_light, box, base, score, game_object, tank, highscore, flag, static_barrier, particles, raycasting
 from ..utils import image_loader
 from pygame import BLEND_RGB_ADD, BLEND_RGB_SUB
@@ -103,6 +104,9 @@ class GameWorld:
                 )
                 self.ai_list.append(ai_inst)
                 tank_inst.ai = ai_inst
+                tank_inst.TANK_ACCELERATION *= settings.AI_DIFFICULTY
+                tank_inst.max_speed *= settings.AI_DIFFICULTY
+                tank_inst.bullet_speed *= settings.AI_DIFFICULTY
 
 
     # Create flag function

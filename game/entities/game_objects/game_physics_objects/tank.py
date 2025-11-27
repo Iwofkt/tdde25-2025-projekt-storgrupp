@@ -34,6 +34,7 @@ class Tank(GamePhysicsObject):
         self.flag = None                      # This variable is used to access the flag object, if the current tank is carrying the flag
         self.max_speed = settings.TANK_NORMAL_MAX_SPEED          # Impose a maximum speed to the tank
         self.TANK_ACCELERATION = settings.TANK_ACCELERATION
+        self.bullet_speed = settings.BULLET_SPEED
         self.start_position = pymunk.Vec2d(x, y)        # Define the start position, which is also the position where the tank has to return with the flag
 
         self.shape.collision_type = settings.COLLISION_TYPE["player"]
@@ -133,6 +134,7 @@ class Tank(GamePhysicsObject):
                 bullet_position.y,
                 math.degrees(self.body.angle),
                 get_bullet(),
+                self.bullet_speed,
                 space)
             return bullet
 
