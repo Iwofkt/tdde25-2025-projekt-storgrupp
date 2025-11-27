@@ -95,14 +95,14 @@ class GameWorld:
             self.game_objects_list.append(tank_inst)
 
             if not i == 0:
-                self.ai_list.append(
-                    Ai(
-                       tank_inst,
-                       self.game_objects_list,
-                       self.tanks_list, self.space,
-                       self.current_map
-                    )
+                ai_inst = Ai(
+                    tank_inst,
+                    self.game_objects_list,
+                    self.tanks_list, self.space,
+                    self.current_map
                 )
+                self.ai_list.append(ai_inst)
+                tank_inst.ai = ai_inst
 
 
     # Create flag function

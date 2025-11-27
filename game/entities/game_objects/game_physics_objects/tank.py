@@ -1,7 +1,6 @@
 import pygame.time
 
 import config.settings as settings
-#from config.settings import SHOOT_DELAY, TANK_ACCELERATION, TANK_NORMAL_MAX_SPEED, COLLISION_TYPE
 from game.entities.game_objects.game_physics_objects.game_physics_object import GamePhysicsObject
 from game.entities.game_objects.game_physics_objects.bullet import Bullet
 from game.utils.image_loader import get_bullet
@@ -28,6 +27,7 @@ class Tank(GamePhysicsObject):
     def __init__(self, x, y, orientation, sprite, space):
         super().__init__(x, y, orientation, sprite, space, True)
         # Define variable used to apply motion to the tanks
+        self.ai = None
         self.acceleration = 0  # 1 forward, 0 for stand still, -1 for backwards
         self.rotation = 0  # 1 clockwise, 0 for no rotation, -1 counter clockwise
 
@@ -150,6 +150,8 @@ class Tank(GamePhysicsObject):
             self.rotation = 0
             self.flag = None
             self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+            if self.ai:
+                self.ai.reset()
             return True
         return False
 
