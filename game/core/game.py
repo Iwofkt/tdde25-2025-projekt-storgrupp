@@ -17,6 +17,8 @@ class Game:
         # ----- Initialisation ----- #
 
         # -- Initialise the display
+        self.map_list = [map0, map1, map2, map3, map4, map5, map6, map7]
+        self.current_map = None
         pygame.init()
         self.current_state = "MENU"
 
@@ -47,14 +49,14 @@ class Game:
         # -- Initialise the map selector buttons
         self.map_selector_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
-            button.Button("Map 1", 50, 100, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 2", 260, 100, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 3", 50, 200, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 4", 260, 200, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 5", 50, 300, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 6", 260, 300, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 7", 50, 400, 100, 50, "MAP_SELECTOR"),
-            button.Button("Map 8", 260, 400, 100, 50, "MAP_SELECTOR")
+            button.Button("Map 1", 50, 100, 100, 50, ["GAME", 0]),
+            button.Button("Map 2", 260, 100, 100, 50, ["GAME", 1]),
+            button.Button("Map 3", 50, 200, 100, 50, ["GAME", 2]),
+            button.Button("Map 4", 260, 200, 100, 50, ["GAME", 3]),
+            button.Button("Map 5", 50, 300, 100, 50, ["GAME", 4]),
+            button.Button("Map 6", 260, 300, 100, 50, ["GAME", 5]),
+            button.Button("Map 7", 50, 400, 100, 50, ["GAME", 6]),
+            button.Button("Map 8", 260, 400, 100, 50, ["GAME", 7])
         ]
         
         # -- Initialise the physics engine
@@ -177,8 +179,13 @@ class Game:
         mouse_pressed = pygame.mouse.get_pressed()
 
         for btn in self.map_selector_buttons:
+
             if btn.is_clicked(mouse_pos, mouse_pressed):
-                self.current_state = btn.action
+                if btn.action[0] == "GAME":
+                    self.current_map =  self.map_list[btn.action[1]]
+                    self.start_game()
+                else:
+                    self.current_state = btn.action
         
         self.screen.fill((30, 30, 30))
         for btn in self.map_selector_buttons:
@@ -187,8 +194,6 @@ class Game:
         title_font = pygame.font.SysFont(None, 42)
         title_surface = title_font.render("Map Selector", True, (255, 125, 125))
         self.screen.blit(title_surface, (130, 40))
-
-        self.maps_list = [map0, map1, map2, map3, map4, map5, map6, map7]
 
         self.map_preview(map0, 180, 90, scale = 5.5)
         self.map_preview(map1, 380, 90, scale = 4.5)
@@ -202,7 +207,8 @@ class Game:
         pygame.display.flip()
 
     def start_game(self):
-        self.current_map = maps.randomMap()
+        if not self.current_map:
+            self.current_map = maps.randomMap()
 
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
 

@@ -2,8 +2,7 @@ from game.maps.map import Map
 
 def randomMap():
     import random
-    maps = [map3, map4, map5]
-    """,map1, map2, map3, map4, map5, map6, map7, map3"""
+    maps = [map0 ,map1, map2, map3, map4, map5, map6, map7]
 
     return random.choice(maps)
 

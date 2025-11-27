@@ -1,7 +1,6 @@
 from game.utils import image_loader
 import pygame
 
-
 class Map:
     """
     An instance of Map is a blueprint for how the game map will look.
