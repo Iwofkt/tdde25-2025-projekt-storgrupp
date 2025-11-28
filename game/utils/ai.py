@@ -2,7 +2,7 @@ import math
 from collections import deque
 from typing import Deque, Optional
 
-from pymunk import Vec2d
+import pymunk
 from game.entities import flag
 
 
@@ -39,16 +39,17 @@ class Ai:
         self.max_x: int = current_map.width - 1
         self.max_y: int = current_map.height - 1
 
-        self.path: Deque[Vec2d] = deque()
+        self.path: Deque[pymunk.Vec2d] = deque()
         self.move_cycle = self._move_cycle_gen()
         self.update_grid_pos()
 
     def update_grid_pos(self) -> None:
         """Uppdatera grid‑position baserat på tankens nuvarande position."""
-        self.grid_pos: Vec2d = self.get_tile_of_position(self.tank.body.position)
+        self.grid_pos: pymunk.Vec2d = self.get_tile_of_position(self.tank.body.position)
 
     def decide(self) -> None:
         """Kör nästa steg i rörelsecykeln."""
+        self.maybe_shoot()
         next(self.move_cycle)
 
     def maybe_shoot(self) -> None:
@@ -65,7 +66,7 @@ class Ai:
                 continue
 
             next_coord = self.path.popleft()
-            target_pos = Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
+            target_pos = pymunk.Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
 
             # Huvudloop: gå mot nästa tile
             while True:
@@ -76,7 +77,7 @@ class Ai:
                     # Tile nådd
                     if self.path:
                         next_coord = self.path.popleft()
-                        target_pos = Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
+                        target_pos = pymunk.Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
                         continue
                     else:
                         # Path klar — vänta
@@ -126,11 +127,45 @@ class Ai:
             self.update_grid_pos()
             yield
 
-    def _find_shortest_path(self) -> Deque[Vec2d]:
+
+    def maybe_shoot(self):      # Not done yet
+        angle = self.tank.body.angle
+        tank_pos = self.tank.body.position
+        start_r = 0.6
+        map_diag = max(self.current_map.width, self.current_map.height)
+        end_r = map_diag * 2
+
+        # Kartesisk produkt grejs
+        start = pymunk.Vec2d(tank_pos.x + math.cos(angle) * start_r, tank_pos.y + math.sin(angle) * start_r)
+        end   = pymunk.Vec2d(tank_pos.x + math.cos(angle) * end_r,   tank_pos.y + math.sin(angle) * end_r)
+
+        # Start pos, end pos, small radius (0), dont use filter so set is to shapefilter
+        ray = self.space.segment_query_first(start, end, 0, pymunk.ShapeFilter())
+        if ray is None or not hasattr(ray, "shape"):
+            return
+
+        target_obj = getattr(ray.shape, "parent", None)
+        # Ignorera om inget finns eller sig själv
+        if target_obj is None or target_obj is self.tank:
+            return
+        
+        # Om träff är en tank i listan
+        is_tank = target_obj in self.tanks_list
+        is_destructible_box = False
+        
+        # Är target_obj en destruktiv box?
+        if getattr(target_obj, "destructible", False):
+            is_destructible_box = True
+
+        if is_tank or is_destructible_box:
+            self.tank.shoot(self.space)
+
+
+    def _find_shortest_path(self) -> Deque[pymunk.Vec2d]:
         """Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål."""
         start = self.grid_pos
         target = self.get_target_tile()
-        queue: Deque[tuple[Vec2d, list[Vec2d]]] = deque([(start, [start])])
+        queue: Deque[tuple[pymunk.Vec2d, list[pymunk.Vec2d]]] = deque([(start, [start])])
         visited: set = set()
         visited.add(start.int_tuple)
 
@@ -145,7 +180,7 @@ class Ai:
         # Om ingen väg — returnera bara nuvarande start
         return deque([start])
 
-    def get_target_tile(self) -> Vec2d:
+    def get_target_tile(self) -> pymunk.Vec2d:
         """
         Returnerar tile‑koordinat för mål beroende på om tanken bär flagga.
         Mål: start_position om med flagga, annars flaggans tile.
@@ -158,7 +193,7 @@ class Ai:
                 # Inget mål — återvänd current position
                 return self.grid_pos
             x, y = flag_obj.x, flag_obj.y
-        return Vec2d(int(x), int(y))
+        return pymunk.Vec2d(int(x), int(y))
 
     def _get_flag(self) -> Optional[flag.Flag]:
         """Hitta och cache-a referens till flag‑objektet i game_objects_list."""
@@ -169,21 +204,21 @@ class Ai:
                     break
         return self.flag
 
-    def get_tile_of_position(self, position: Vec2d) -> Vec2d:
-        """Returnerar tile‑index (Vec2d) för en given position."""
-        return Vec2d(int(position.x), int(position.y))
+    def get_tile_of_position(self, position: pymunk.Vec2d) -> pymunk.Vec2d:
+        """Returnerar tile‑index (pymunk.Vec2d) för en given position."""
+        return pymunk.Vec2d(int(position.x), int(position.y))
 
-    def get_tile_neighbors(self, coord_vec: Vec2d) -> list[Vec2d]:
+    def get_tile_neighbors(self, coord_vec: pymunk.Vec2d) -> list[pymunk.Vec2d]:
         """Returnerar tillgängliga grannar (tiles) för given tile‑koordinat."""
-        deltas = [Vec2d(0, 1), Vec2d(1, 0), Vec2d(0, -1), Vec2d(-1, 0)]
-        neighbors: list[Vec2d] = []
+        deltas = [pymunk.Vec2d(0, 1), pymunk.Vec2d(1, 0), pymunk.Vec2d(0, -1), pymunk.Vec2d(-1, 0)]
+        neighbors: list[pymunk.Vec2d] = []
         for delta in deltas:
             neighbor = coord_vec + delta
             if self._filter_tile_neighbor(neighbor):
                 neighbors.append(neighbor)
         return neighbors
 
-    def _filter_tile_neighbor(self, coord: Vec2d) -> bool:
+    def _filter_tile_neighbor(self, coord: pymunk.Vec2d) -> bool:
         """Kontrollerar om tile ligger inom kartan och är gångbar (boxAt == 0)."""
         x, y = int(coord.x), int(coord.y)
         if 0 <= x <= self.max_x and 0 <= y <= self.max_y:
