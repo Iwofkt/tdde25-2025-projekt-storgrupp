@@ -54,10 +54,6 @@ class Ai:
         self.maybe_shoot()
         next(self.move_cycle)
 
-    def maybe_shoot(self) -> None:
-        """Placeholder för skjutlogik (implementera vid behov)."""
-        pass
-
     def _move_cycle_gen(self):
         """Generator för rörelse över tiles mot mål."""
         while True:
