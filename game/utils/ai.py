@@ -52,10 +52,6 @@ class Ai:
         self.maybe_shoot()
         next(self.move_cycle)
 
-    def maybe_shoot(self) -> None:
-        """Placeholder för skjutlogik (implementera vid behov)."""
-        pass
-
     def _move_cycle_gen(self):
         """Generator för rörelse över tiles mot mål."""
         while True:
@@ -129,7 +125,7 @@ class Ai:
 
 
     def maybe_shoot(self):      # Not done yet
-        angle = self.tank.body.angle
+        angle = self.tank.body.angle + SPRITE_OFFSET
         tank_pos = self.tank.body.position
         start_r = 0.6
         map_diag = max(self.current_map.width, self.current_map.height)
@@ -158,7 +154,9 @@ class Ai:
             is_destructible_box = True
 
         if is_tank or is_destructible_box:
-            self.tank.shoot(self.space)
+            bullet = self.tank.shoot(self.space)
+            if bullet:
+                self.game_objects_list.append(bullet)
 
 
     def _find_shortest_path(self) -> Deque[pymunk.Vec2d]:

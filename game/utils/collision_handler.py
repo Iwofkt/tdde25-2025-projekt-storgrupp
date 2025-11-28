@@ -12,11 +12,12 @@ class CollisionHandler:
 
         # Map of what should happen when a bullet hits each type
         bullet_collision_map = {
-            COLLISION_TYPE["wooden_box"]: self.handle_bullet_hits_wood,
+            COLLISION_TYPE["wooden_box"]: self.handle_bullet_hits_breakable,
             COLLISION_TYPE["stone_box"]: self.handle_bullet_hits_solid,
             COLLISION_TYPE["metal_box"]: self.handle_bullet_hits_solid,
             COLLISION_TYPE["barrier"]: self.handle_bullet_hits_solid,
-            COLLISION_TYPE["player"]: self.handle_bullet_hits_player
+            COLLISION_TYPE["player"]: self.handle_bullet_hits_player,
+            COLLISION_TYPE["bullet"]: self.handle_bullet_hits_breakable
         }
 
         # Register handlers
@@ -50,19 +51,20 @@ class CollisionHandler:
             list_ref.remove(obj)
 
 
-    def handle_bullet_hits_wood(self, arb, space, data):
+    def handle_bullet_hits_breakable(self, arb, space, data):
         """
         Bullet destroys wooden box and itself.
         """
-        bullet_shape, box_shape = self.get_bullet_and_other(arb)
+        bullet_shape, break_shape = self.get_bullet_and_other(arb)
 
         bullet = bullet_shape.parent
-        box = box_shape.parent
+        breakable = break_shape.parent
 
-        self.game_world.obj_hit(box, ((70,110), (40, 60), (40, 60)), (1, 4), 15)
-        self.game_world.obj_hit(box, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
+        self.game_world.obj_hit(breakable, ((70,110), (40, 60), (40, 60)), (1, 4), 15)
+        self.game_world.obj_hit(breakable, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
-        self.safe_remove(box, self.game_world.boxes_list)
+        self.safe_remove(breakable, self.game_world.game_objects_list)
+        self.safe_remove(breakable, self.game_world.boxes_list)
 
         return True
 
