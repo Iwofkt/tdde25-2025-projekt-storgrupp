@@ -102,6 +102,7 @@ class GameWorld:
                     self.current_map,
                     self.boxes_list
                 )
+
                 self.ai_list.append(ai_inst)
                 tank_inst.ai = ai_inst
 
@@ -252,14 +253,14 @@ class GameWorld:
         for obj in self.game_objects_list:
             obj.post_update()
         
-        if self.get_player_tank().has_won():
-            return True  # Win condition met for player tank
-
+       
         for tank_inst in self.tanks_list:
             # Grab the flag if possible
             tank_inst.try_grab_flag(self.flag_inst)
             # Check for win condition
-        
+            if tank_inst.has_won():
+                return True  # Win condition met for player tank
+
         return False
 
     def get_player_tank(self):

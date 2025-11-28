@@ -160,7 +160,7 @@ class Ai:
         for boxes in self.boxes_list:
             if boxes.destructable:
                 is_destructible_box.append(boxes)
-        print(is_destructible_box)
+
         box = target_obj in is_destructible_box
 
         if is_tank or box:
