@@ -13,7 +13,7 @@ FOV = math.pi / 2
 CASTED_RAYS = 150
 MAX_DEPTH = 250 # Dynamic settings
 RESPAWN_PROTECTION = 2500
-AI_DIFFICULTY = 1.0 # Dynamic settings
+AI_DIFFICULTY: float = 1.0 # Dynamic settings
 
 COLLISION_TYPE = {
     "player": 1,
