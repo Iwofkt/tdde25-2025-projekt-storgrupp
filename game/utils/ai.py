@@ -28,12 +28,14 @@ class Ai:
         tanks_list: list,
         space,
         current_map,
+        boxes_list
     ) -> None:
         self.tank = tank
         self.game_objects_list = game_objects_list
         self.tanks_list = tanks_list
         self.space = space
         self.current_map = current_map
+        self.boxes_list = boxes_list
 
         self.flag: Optional[flag.Flag] = None
         self.max_x: int = current_map.width - 1
@@ -51,6 +53,10 @@ class Ai:
         """Kör nästa steg i rörelsecykeln."""
         self.maybe_shoot()
         next(self.move_cycle)
+
+    def maybe_shoot(self) -> None:
+        """Placeholder för skjutlogik (implementera vid behov)."""
+        pass
 
     def _move_cycle_gen(self):
         """Generator för rörelse över tiles mot mål."""
@@ -141,21 +147,27 @@ class Ai:
             return
 
         target_obj = getattr(ray.shape, "parent", None)
+        
         # Ignorera om inget finns eller sig själv
         if target_obj is None or target_obj is self.tank:
             return
         
-        # Om träff är en tank i listan
+        # Om ray träff är en tank i listan
         is_tank = target_obj in self.tanks_list
-        is_destructible_box = False
-        
-        # Är target_obj en destruktiv box?
-        if getattr(target_obj, "destructible", False):
-            is_destructible_box = True
 
-        if is_tank or is_destructible_box:
+        is_destructible_box = []
+       
+        for boxes in self.boxes_list:
+            if boxes.destructable:
+                is_destructible_box.append(boxes)
+        print(is_destructible_box)
+        box = target_obj in is_destructible_box
+
+        if is_tank or box:
             bullet = self.tank.shoot(self.space)
-            if bullet:
+            
+            # Om bullet faktiskt skjutis, lägg till i objects list
+            if bullet is not None:
                 self.game_objects_list.append(bullet)
 
 
@@ -220,7 +232,7 @@ class Ai:
         """Kontrollerar om tile ligger inom kartan och är gångbar (boxAt == 0)."""
         x, y = int(coord.x), int(coord.y)
         if 0 <= x <= self.max_x and 0 <= y <= self.max_y:
-            return self.current_map.boxAt(x, y) == 0
+            return self.current_map.boxAt(x, y) == 0 or self.current_map.boxAt(x, y) == 2
         return False
 
     def reset(self):
