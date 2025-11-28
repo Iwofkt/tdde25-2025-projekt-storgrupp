@@ -144,27 +144,16 @@ class Game:
                     if ai_difficulty_val is not None and ai_difficulty_val > 0:
                         settings.AI_DIFFICULTY = float(ai_difficulty_val)
 
-
-
-
-
-                    # If a game world already exists, update existing tanks so changes apply immediately
                     if hasattr(self, "game_world") and self.game_world is not None:
                         for t in self.game_world.tanks_list:
                             if t is None:
                                 continue
-                            # Player tank (no ai) uses base speed
                             if getattr(t, "ai", None) is None:
                                 t.max_speed = settings.TANK_NORMAL_MAX_SPEED
                                 t.TANK_ACCELERATION = settings.TANK_ACCELERATION
                             else:
-                                # AI tanks scale with AI_DIFFICULTY
                                 t.max_speed = settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
                                 t.TANK_ACCELERATION = settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
-
-
-
-
 
         self.screen.fill((30, 30, 30))
 
