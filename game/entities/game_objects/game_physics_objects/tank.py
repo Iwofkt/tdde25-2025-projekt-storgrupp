@@ -34,6 +34,7 @@ class Tank(GamePhysicsObject):
         self.flag = None                      # This variable is used to access the flag object, if the current tank is carrying the flag
         self.max_speed = settings.TANK_NORMAL_MAX_SPEED          # Impose a maximum speed to the tank
         self.TANK_ACCELERATION = settings.TANK_ACCELERATION
+        self.bullet_speed = settings.BULLET_SPEED
         self.start_position = pymunk.Vec2d(x, y)        # Define the start position, which is also the position where the tank has to return with the flag
 
         self.shape.collision_type = settings.COLLISION_TYPE["player"]
@@ -72,8 +73,9 @@ class Tank(GamePhysicsObject):
         """
 
         # Creates a vector in the direction we want accelerate / decelerate
+        # Use the per-instance acceleration so changes at runtime are respected
         acceleration_vector = pymunk.Vec2d(
-            0, settings.TANK_ACCELERATION * self.acceleration
+            0, self.TANK_ACCELERATION * self.acceleration
         ).rotated(self.body.angle)
         # Applies the vector to our velocity
         self.body.velocity += acceleration_vector
@@ -83,7 +85,8 @@ class Tank(GamePhysicsObject):
         self.body.velocity = pymunk.Vec2d(velocity, 0).rotated(self.body.velocity.angle)
 
         # Updates the rotation
-        self.body.angular_velocity += self.rotation * settings.TANK_ACCELERATION
+        # Use per-instance acceleration here as well (keeps behavior consistent)
+        self.body.angular_velocity += self.rotation * self.TANK_ACCELERATION
         self.body.angular_velocity = clamp(self.max_speed, self.body.angular_velocity)
 
     def post_update(self):
@@ -94,7 +97,17 @@ class Tank(GamePhysicsObject):
             self.flag.orientation = -math.degrees(self.body.angle)
         # Else ensure that the tank has its normal max speed
         else:
-            self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+            # Respect AI difficulty scaling for non-player tanks.
+            if getattr(self, "ai", None) is None:
+                # Player tank
+                self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+                self.TANK_ACCELERATION = settings.TANK_ACCELERATION
+                self.bullet_speed = settings.BULLET_SPEED
+            else:
+                # AI controlled tank should keep AI scaling
+                self.max_speed = settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
+                self.TANK_ACCELERATION = settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+                self.bullet_speed = settings.BULLET_SPEED * settings.AI_DIFFICULTY
 
     def try_grab_flag(self, flag):
         """
@@ -133,6 +146,7 @@ class Tank(GamePhysicsObject):
                 bullet_position.y,
                 math.degrees(self.body.angle),
                 get_bullet(),
+                self.bullet_speed,
                 space)
             return bullet
 
@@ -149,7 +163,15 @@ class Tank(GamePhysicsObject):
             self.acceleration = 0
             self.rotation = 0
             self.flag = None
-            self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+            # Reset speeds respecting AI scaling
+            if getattr(self, "ai", None) is None:
+                self.max_speed = settings.TANK_NORMAL_MAX_SPEED
+                self.TANK_ACCELERATION = settings.TANK_ACCELERATION
+                self.bullet_speed = settings.BULLET_SPEED
+            else:
+                self.max_speed = settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
+                self.TANK_ACCELERATION = settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+                self.bullet_speed = settings.BULLET_SPEED * settings.AI_DIFFICULTY
             if self.ai:
                 self.ai.reset()
             return True

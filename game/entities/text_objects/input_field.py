@@ -24,15 +24,18 @@ class InputField:
         # Font skapas vid första draw, när vi har en surface med font
         self.font = None
 
-    def handle_event(self, event):
-        """Hantera musklick och tangenttryckningar.
+    def handle_event(self, event, y_offset: int = 0):
+        """
+        Hantera musklick och tangenttryckningar.
 
         - Klick i rutan: togglar active.
         - När active: skriver/ta bort tecken.
         """
         if event.type == pygame.MOUSEBUTTONDOWN:
-            # Aktivera/deaktivera om man klickar i rutan
-            if self.rect.collidepoint(event.pos):
+            # Aktivera/deaktivera om man klickar i rutan.
+            # Vi använder en temporär rect som är förskjuten med y_offset
+            shifted = self.rect.move(0, y_offset)
+            if shifted.collidepoint(event.pos):
                 self.active = not self.active
             else:
                 self.active = False
@@ -47,7 +50,7 @@ class InputField:
                 # Tillåt alla "vanliga" tecken, men du kan begränsa mer här om du vill
                 self.text += event.unicode
 
-    def draw(self, surface, font):
+    def draw(self, surface, font, y_offset: int = 0):
         """Rita input-fältet.
 
         Fungerar likt Button.draw men visar texten/placeholdern.
@@ -55,19 +58,22 @@ class InputField:
         if self.font is None:
             self.font = font
 
+        # Rita med en förskjuten rect så att fältet kan scrollas vertikalt
+        draw_rect = self.rect.move(0, y_offset)
+
         # Fyllnad
         color = self.color_active if self.active else self.color_inactive
-        pygame.draw.rect(surface, color, self.rect)
+        pygame.draw.rect(surface, color, draw_rect)
 
         # Kant
-        pygame.draw.rect(surface, self.border_color, self.rect, 2)
+        pygame.draw.rect(surface, self.border_color, draw_rect, 2)
 
         # Text eller placeholder
         display_text = self.text if self.text else self.placeholder
         text_color = (0, 0, 0) if self.text else (120, 120, 120)
 
         text_surf = self.font.render(display_text, True, text_color)
-        text_rect = text_surf.get_rect(midleft=(self.rect.x + 5, self.rect.centery))
+        text_rect = text_surf.get_rect(midleft=(draw_rect.x + 5, draw_rect.centery))
         surface.blit(text_surf, text_rect)
 
     def get_raw_text(self) -> str:

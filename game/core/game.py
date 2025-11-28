@@ -40,10 +40,10 @@ class Game:
         ]
 
         self.settings_inputs = {
-            "FRAME_RATE": input_field.InputField(260, 120, 150, 40, text=str(settings.FRAME_RATE), placeholder="FPS"),
-            "BULLET_SPEED": input_field.InputField(260, 180, 150, 40, text=str(settings.BULLET_SPEED), placeholder="Bullet Speed"),
-            "TANK_MAX_SPEED": input_field.InputField(260, 240, 150, 40, text=str(settings.TANK_NORMAL_MAX_SPEED), placeholder="Tank Max Speed"),
-            "TANK_ACCELERATION": input_field.InputField(260, 300, 150, 40, text=str(settings.TANK_ACCELERATION), placeholder="Tank Acceleration")
+            "SHOOT_DELAY": input_field.InputField(260, 120, 150, 40, text=str(settings.SHOOT_DELAY), placeholder="Delay"),
+            "TANK_MAX_SPEED": input_field.InputField(260, 180, 150, 40, text=str(settings.TANK_NORMAL_MAX_SPEED), placeholder="Max Speed"),
+            "MAX_DEPTH": input_field.InputField(260, 240, 150, 40, text=str(settings.MAX_DEPTH), placeholder="Depth"),
+            "AI_DIFFICULTY": input_field.InputField(260, 300, 150, 40, text=str(settings.AI_DIFFICULTY), placeholder="AI Difficulty")
         }
 
         # -- Initialise the map selector buttons
@@ -129,19 +129,42 @@ class Game:
                 if btn.action == "MENU":
                     self.current_state = "MENU"
                 elif btn.action == "APPLY":
-                    frame_rate_val = self.settings_inputs["FRAME_RATE"].get_value()
-                    bullet_speed_val = self.settings_inputs["BULLET_SPEED"].get_value()
+                    shoot_delay_val = self.settings_inputs["SHOOT_DELAY"].get_value()
                     tank_max_speed_val = self.settings_inputs["TANK_MAX_SPEED"].get_value()
-                    tank_acceleration_val = self.settings_inputs["TANK_ACCELERATION"].get_value()
+                    max_depth_val = self.settings_inputs["MAX_DEPTH"].get_value()
+                    ai_difficulty_val = self.settings_inputs["AI_DIFFICULTY"].get_value()
 
-                    if frame_rate_val is not None and frame_rate_val > 0:
-                        settings.FRAME_RATE = int(frame_rate_val)
-                    if bullet_speed_val is not None and bullet_speed_val > 0:
-                        settings.BULLET_SPEED = int(bullet_speed_val)
+                    if shoot_delay_val is not None and shoot_delay_val > 0:
+                        settings.SHOOT_DELAY = int(shoot_delay_val)
+                    if max_depth_val is not None and max_depth_val > 0:
+                        settings.MAX_DEPTH = int(max_depth_val)
                     if tank_max_speed_val is not None and tank_max_speed_val > 0:
                         settings.TANK_NORMAL_MAX_SPEED = float(tank_max_speed_val)
-                    if tank_acceleration_val is not None and tank_acceleration_val > 0:
-                        settings.TANK_ACCELERATION = float(tank_acceleration_val)
+                        settings.TANK_ACCELERATION = settings.TANK_NORMAL_MAX_SPEED * 0.12
+                    if ai_difficulty_val is not None and ai_difficulty_val > 0:
+                        settings.AI_DIFFICULTY = float(ai_difficulty_val)
+
+
+
+
+
+                    # If a game world already exists, update existing tanks so changes apply immediately
+                    if hasattr(self, "game_world") and self.game_world is not None:
+                        for t in self.game_world.tanks_list:
+                            if t is None:
+                                continue
+                            # Player tank (no ai) uses base speed
+                            if getattr(t, "ai", None) is None:
+                                t.max_speed = settings.TANK_NORMAL_MAX_SPEED
+                                t.TANK_ACCELERATION = settings.TANK_ACCELERATION
+                            else:
+                                # AI tanks scale with AI_DIFFICULTY
+                                t.max_speed = settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
+                                t.TANK_ACCELERATION = settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+
+
+
+
 
         self.screen.fill((30, 30, 30))
 
@@ -151,20 +174,20 @@ class Game:
 
         # Labels för fälten
         label_font = pygame.font.SysFont(None, 28)
-        fr_label = label_font.render("Frame Rate (FPS):", True, (255, 255, 255))
-        bs_label = label_font.render("Bullet Speed:", True, (255, 255, 255))
+        sd_label = label_font.render("Shoot Delay:", True, (255, 255, 255))
         tms_label = label_font.render("Tank Max Speed:", True, (255, 255, 255))
-        ta_label = label_font.render("Tank Acceleration:", True, (255, 255, 255))
-        self.screen.blit(fr_label, (60, 130))
-        self.screen.blit(bs_label, (60, 190))
-        self.screen.blit(tms_label, (60, 250))
-        self.screen.blit(ta_label, (60, 310))
+        md_label = label_font.render("Max Depth:", True, (255, 255, 255))
+        ad_label = label_font.render("AI Difficulty:", True, (255, 255, 255))
+        self.screen.blit(sd_label, (60, 130))
+        self.screen.blit(tms_label, (60, 190))
+        self.screen.blit(md_label, (60, 250))
+        self.screen.blit(ad_label, (60, 310))
 
         # Rita input-fälten
-        self.settings_inputs["FRAME_RATE"].draw(self.screen, self.font)
-        self.settings_inputs["BULLET_SPEED"].draw(self.screen, self.font)
+        self.settings_inputs["SHOOT_DELAY"].draw(self.screen, self.font)
         self.settings_inputs["TANK_MAX_SPEED"].draw(self.screen, self.font)
-        self.settings_inputs["TANK_ACCELERATION"].draw(self.screen, self.font)
+        self.settings_inputs["MAX_DEPTH"].draw(self.screen, self.font)
+        self.settings_inputs["AI_DIFFICULTY"].draw(self.screen, self.font)
         
         # Rita knapparna
         for btn in self.settings_buttons:
