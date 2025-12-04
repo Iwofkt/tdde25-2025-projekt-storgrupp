@@ -23,7 +23,7 @@ class Game:
         self.current_state = "MENU"
 
         self.MENU_WIDTH, self.MENU_HEIGHT = 500, 450
-        self.screen = pygame.display.set_mode((self.MENU_WIDTH, self.MENU_HEIGHT))
+        self.screen = pygame.display.set_mode((self.MENU_WIDTH, self.MENU_HEIGHT), flags=pygame.SCALED|pygame.FULLSCREEN)
         self.font = pygame.font.SysFont(None, 36)
 
         # -- Initialise the buttons
@@ -222,7 +222,7 @@ class Game:
         if not self.current_map:
             self.current_map = maps.randomMap()
 
-        self.screen = pygame.display.set_mode(self.current_map.rect().size)
+        self.screen = pygame.display.set_mode(self.current_map.rect().size, flags=pygame.SCALED|pygame.FULLSCREEN)
 
         self.game_world = GameWorld(self.current_map, self.space)
         self.renderer = Renderer(self.screen, self.current_map)
@@ -254,7 +254,7 @@ class Game:
 
             self.current_map = self.game_world.current_map
 
-            self.screen = pygame.display.set_mode(self.current_map.rect().size)
+            self.screen = pygame.display.set_mode(self.current_map.rect().size, flags=pygame.SCALED|pygame.FULLSCREEN)
 
             self.renderer = Renderer(self.screen, self.current_map)
 

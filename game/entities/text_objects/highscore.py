@@ -9,7 +9,8 @@ class Highscore(TextObject):
 
     def update_score(self, points):
         """
-        Update the value of score, update text of the score and render it
+        Update the value of high score, update text of the high score
+        and render it
         """
         self.score += points
         self.text = f"High Score:{self.score}"

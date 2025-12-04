@@ -21,5 +21,6 @@ COLLISION_TYPE = {
     "wooden_box": 3,
     "stone_box": 4,
     "metal_box": 5,
-    "barrier": 6
+    "barrier": 6,
+    "raycast": 7
 }

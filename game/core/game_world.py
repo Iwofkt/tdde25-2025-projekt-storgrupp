@@ -29,41 +29,36 @@ class GameWorld:
         self.create_world()
 
     def create_world(self):
-        # -- Create the boxes
-        self.create_boxes()
+        """
+        Create instances of all objects that will exist
+        in the game world
+        """
+        self._create_boxes()
 
-        # -- Create the tanks
-        self.create_tanks()
+        self._create_tanks()
 
-        # -- Create the flag
-        self.create_flag()
+        self._create_flag()
 
-        # Create flag light
-        self.create_light()
+        self._create_base()
 
-        # -- Create the bases
-        self.create_base()
-
-        # -- Create the static barriers
-        self.create_static_barriers()
+        self._create_static_barriers()
 
         # -- Create text instance
-        self.create_text()
+        self._create_text()
 
-        # Add darkness to the whole map
-        self.create_darkness()
+        # Add a "base" darkness to the whole map
+        self._create_darkness()
 
-        #Create dust:
-        self.create_dust()
+        self._create_dust()
 
         #Create raycasting for the player
-        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.raycasting = raycasting.Raycasting(
+            self.current_map,
+            self.get_player_tank()
+        )
         self.lights_list.append(self.raycasting)
 
-    ### FUNCTIONS OUTSIDE CREATE WORLD LOOP ###
-
-    # Cretate boxes function
-    def create_boxes(self):
+    def _create_boxes(self):
         for x in range(0, self.current_map.width):
             for y in range(0, self.current_map.height):
                 # Get the type of boxes
@@ -78,9 +73,11 @@ class GameWorld:
 
                     self.boxes_list.append(box_inst)
 
-
-    # Cretate tanks function
-    def create_tanks(self):
+    def _create_tanks(self):
+        """
+        Create tanks with the first tank created being
+        a player tank and the rest being AI tanks.
+        """
         # Loop over the starting position
         for i in range(0, len(self.current_map.start_positions)):
             # Get the starting position of the tank "i"
@@ -110,70 +107,85 @@ class GameWorld:
                 tank_inst.max_speed *= settings.AI_DIFFICULTY
                 tank_inst.bullet_speed *= settings.AI_DIFFICULTY
 
-
-    # Create flag function
-    def create_flag(self):
+    def _create_flag(self):
         self.flag_inst = flag.Flag(
             self.current_map.flag_position[0],
             self.current_map.flag_position[1]
         )
         self.game_objects_list.append(self.flag_inst)
 
-
-    # Create light function
-    def create_light(self):
+        # Create a light for the flag
         flag_light = circle_light.CircleLight(
             (self.flag_inst.x, self.flag_inst.y),
             (70, 25, 25), 55, BLEND_RGB_ADD)
         self.lights_list.append(flag_light)
+
+        #Make the light follow the position of the flag
         self.flag_inst.follow = flag_light
 
-
-    # Create base function
-    def create_base(self):
+    def _create_base(self):
         for i in range(0, len(self.current_map.start_positions)):
-            pos = self.current_map.start_positions[i]
+            pos: list[int] = self.current_map.start_positions[i]
             base_inst = base.Base(pos[0], pos[1], image_loader.get_bases()[i])
             self.game_objects_list.append(base_inst)
 
-            # Create base light
-            base_light = circle_light.CircleLight(pos, (45, 45, 45), 85, BLEND_RGB_ADD)
+            # Create a base light
+            base_light = circle_light.CircleLight(
+                (pos[0], pos[1]),
+                (45, 45, 45),
+                85,
+                BLEND_RGB_ADD
+            )
             self.lights_list.append(base_light)
 
-
-    # Create boundaries function
-    def create_static_barriers(self):
+    def _create_static_barriers(self):
         # left barrier
-        self.static_barriers_list.append(static_barrier.StaticBarrier(0, 0, 0, self.current_map.height, self.space))
+        self.static_barriers_list.append(
+            static_barrier.StaticBarrier(
+                0,
+                0,
+                0,
+                self.current_map.height,
+                self.space
+            )
+        )
         # right barrier
-        self.static_barriers_list.append(static_barrier.StaticBarrier(
-            self.current_map.width, 0,
-            self.current_map.width, self.current_map.height, self.space
-        ))
+        self.static_barriers_list.append(
+            static_barrier.StaticBarrier(
+                self.current_map.width,
+                0,
+                self.current_map.width,
+                self.current_map.height,
+                self.space
+            )
+        )
         # top barrier
-        self.static_barriers_list.append(static_barrier.StaticBarrier(0, 0, self.current_map.width, 0, self.space))
+        self.static_barriers_list.append(
+            static_barrier.StaticBarrier(
+                0,
+                0,
+                self.current_map.width,
+                0,
+                self.space
+            )
+        )
         # bottom barrier
         self.static_barriers_list.append(static_barrier.StaticBarrier(
             0, self.current_map.height,
             self.current_map.width, self.current_map.height, self.space
         ))
 
-    # Create text instance function
-    def create_text(self):
+    def _create_text(self):
         self.text_list.append(score.Score())
         self.text_list.append(highscore.Highscore())
 
-
-    # Add darkness function
-    def create_darkness(self):
+    def _create_darkness(self):
         darkness = rectangle_light.RectangleLight(
             (0, 0), (70, 70, 70), self.current_map.rect().size, BLEND_RGB_SUB
         )
         self.lights_list.append(darkness)
 
-
-    # Create dust function
-    def create_dust(self):
+    def _create_dust(self):
         for i in range(self.current_map.width*self.current_map.height*5):
             color = random.randint(10, 35)
             particle_inst = particles.Particle(
@@ -190,54 +202,66 @@ class GameWorld:
             particle_inst.rand_velocity()
             self.particles_list.append(particle_inst)
 
-
     def reset_map(self):
-        # Reset all boxes
-        for obj in self.boxes_list:
-                self.space.remove(obj.shape, obj.body)
-        self.boxes_list = []
 
-        # Reset all players
-        for obj in self.tanks_list:
-                self.space.remove(obj.shape, obj.body)
-        self.tanks_list: list[tank.Tank] = []
+        """
+        Removes all objects necessary to restart the game
+        and then recreates them on a new random map.
+        """
 
-        # Reset all particles
-        for part in self.particles_list:
-                self.space.remove(part.shape, part.body)
-        self.particles_list = []
+        #Remove all objects
+        self._object_remove()
 
-        self.game_objects_list: list[game_object.GameObject] = []
-        self.lights_list: list[light_object.Light] = []
-
-        for barrier in self.static_barriers_list:
-            self.space.remove(barrier.shape)
-        self.static_barriers_list = []
-        
-
+        #Set a new random map
         self.current_map = tilemaps.randomMap()
 
         # Reset flag
-        self.create_flag()
+        self._create_flag()
 
         # Reset tanks
-        self.create_tanks()
+        self._create_tanks()
 
         # Reset map
-        self.create_boxes()
-        self.create_base()
-        self.create_static_barriers()
+        self._create_boxes()
+        self._create_base()
+        self._create_static_barriers()
 
-        # Reset darkness, light
-        self.create_darkness()
-        self.create_dust()
-        self.create_light()
+        # Reset darkness and dust
+        self._create_darkness()
+        self._create_dust()
 
         self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
         self.lights_list.append(self.raycasting)
 
+    def _object_remove(self):
+        """
+        Removes boxes, tanks, particles
+        """
+        for obj in self.boxes_list:
+            self.space.remove(obj.shape, obj.body)
+        self.boxes_list.clear()
 
-    # -- Update physics
+        # Reset all players
+        for obj in self.tanks_list:
+            self.space.remove(obj.shape, obj.body)
+        self.tanks_list.clear()
+
+        # Reset all particles
+        for part in self.particles_list:
+            self.space.remove(part.shape, part.body)
+        self.particles_list.clear()
+
+
+
+        for barrier in self.static_barriers_list:
+            self.space.remove(barrier.shape)
+        self.static_barriers_list.clear()
+
+        self.game_objects_list.clear()
+        self.lights_list.clear()
+        self.ai_list.clear()
+
+
     def update_physics(self, skip_update):
         if skip_update == 0:
             # Loop over all the game objects and update their speed in function
@@ -256,8 +280,7 @@ class GameWorld:
     def post_update(self):
         for obj in self.game_objects_list:
             obj.post_update()
-        
-       
+
         for tank_inst in self.tanks_list:
             # Grab the flag if possible
             tank_inst.try_grab_flag(self.flag_inst)
@@ -283,6 +306,9 @@ class GameWorld:
             self.particles_list.remove(p)
 
     def obj_hit(self, body, color, radius = (1, 1), amount = 5, time = 3):
+        """
+        Used to create particles at collisions between objects
+        """
         for i in range(amount):
             particle_inst = particles.Particle(
                 self.space,
