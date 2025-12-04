@@ -232,7 +232,7 @@ class GameWorld:
         self._create_darkness()
         self._create_dust()
 
-        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank())
+        self.raycasting = raycasting.Raycasting(self.current_map, self.get_player_tank(), self.space)
         self.lights_list.append(self.raycasting)
 
     def _object_remove(self):

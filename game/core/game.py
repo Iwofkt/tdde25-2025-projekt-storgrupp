@@ -246,8 +246,9 @@ class Game:
         # Post-update and check win condition
         if self.game_world.post_update():
             # Update the score by 1, when win
-            self.game_world.text_list[0].update_score(1)
-            self.game_world.text_list[1].update_score(1)
+            if self.game_world.get_player_tank().flag:
+                self.game_world.text_list[0].update_score(1)
+                self.game_world.text_list[1].update_score(1)
 
             # Reset the map
             self.game_world.reset_map()
