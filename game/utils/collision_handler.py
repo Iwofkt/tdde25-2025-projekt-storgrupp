@@ -28,6 +28,13 @@ class CollisionHandler:
             )
             ch.pre_solve = handler
 
+        ray_ch = self.space.add_collision_handler(
+            COLLISION_TYPE["player"],
+            COLLISION_TYPE["raycast"]
+        )
+        ray_ch.pre_solve = self.handle_ray_hits_player
+        ray_ch.separate = self.handle_ray_player_separate
+
     @staticmethod
     def get_bullet_and_other(arb):
         """
@@ -37,6 +44,16 @@ class CollisionHandler:
         if a.collision_type == COLLISION_TYPE["bullet"]:
             return a, b
         return b, a
+
+    @staticmethod
+    def get_player(arb):
+        """
+        Return (player_shape, ray_shape).
+        """
+        a, b = arb.shapes
+        if a.collision_type == COLLISION_TYPE["player"]:
+            return a
+        return b
 
     def safe_remove(self, obj, list_ref=None):
         """Remove an object from pymunk + game list."""
@@ -94,4 +111,33 @@ class CollisionHandler:
         if player.reset():
             self.game_world.flag_inst.is_on_tank = False
         return True
+
+    def handle_ray_hits_player(self, arb, space, data):
+
+        player_shape = self.get_player(arb)
+
+        player = player_shape.parent
+
+        if not player == self.game_world.get_player_tank():
+            print("Making true")
+            player.show = True
+
+        return True
+
+    def handle_ray_player_separate(self, arb, space, data):
+        """
+        Called when raycast stops colliding with a player
+        """
+        player_shape = self.get_player(arb)
+
+        player = player_shape.parent
+
+        if player != self.game_world.get_player_tank():
+            print("Making false")
+            player.show = False
+
+        return True
+
+
+
 
