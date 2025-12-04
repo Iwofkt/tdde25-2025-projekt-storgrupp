@@ -9,18 +9,22 @@ import pymunk
 
 
 def clamp(min_max, value):
-    """ Convenient helper function to bound a value to a specific interval. """
+    """
+    Convenient helper function to bound a value to a specific interval.
+    """
     return min(max(-min_max, value), min_max)
 
 
 class Tank(GamePhysicsObject):
-    """ Extends GamePhysicsObject and handles aspects which are specific to our tanks. """
+    """
+    Extends GamePhysicsObject and handles aspects which are specific to our tanks.
+    """
 
     # Constant values for the tank, acessed like: Tank.ACCELERATION
     # You can add more constants here if needed later
     #FLAG_MAX_SPEED = settings.TANK_NORMAL_MAX_SPEED * 0.5
 
-    @staticmethod #????
+    @staticmethod
     def get_flag_max_speed():
         return settings.TANK_NORMAL_MAX_SPEED * 0.5
 
@@ -36,6 +40,7 @@ class Tank(GamePhysicsObject):
         self.TANK_ACCELERATION = settings.TANK_ACCELERATION
         self.bullet_speed = settings.BULLET_SPEED
         self.start_position = pymunk.Vec2d(x, y)        # Define the start position, which is also the position where the tank has to return with the flag
+        self.show = True
 
         self.shape.collision_type = settings.COLLISION_TYPE["player"]
         self.last_shot = 0
@@ -149,6 +154,7 @@ class Tank(GamePhysicsObject):
                 self.bullet_speed,
                 space)
             return bullet
+        return None
 
     def reset(self):
         """ Resets the tank to its start position and orientation """

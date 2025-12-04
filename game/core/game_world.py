@@ -106,6 +106,7 @@ class GameWorld:
                 tank_inst.TANK_ACCELERATION *= settings.AI_DIFFICULTY
                 tank_inst.max_speed *= settings.AI_DIFFICULTY
                 tank_inst.bullet_speed *= settings.AI_DIFFICULTY
+                tank_inst.show = False
 
     def _create_flag(self):
         self.flag_inst = flag.Flag(
@@ -181,7 +182,7 @@ class GameWorld:
 
     def _create_darkness(self):
         darkness = rectangle_light.RectangleLight(
-            (0, 0), (70, 70, 70), self.current_map.rect().size, BLEND_RGB_SUB
+            (0, 0), (80, 80, 80), self.current_map.rect().size, BLEND_RGB_SUB
         )
         self.lights_list.append(darkness)
 

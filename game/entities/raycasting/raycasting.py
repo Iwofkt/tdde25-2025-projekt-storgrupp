@@ -1,6 +1,4 @@
-# packages
 import pygame
-import pymunk
 from pygame import BLEND_RGB_ADD
 
 import config.settings as settings
@@ -84,3 +82,5 @@ class Raycasting():
 
         # blend it onto the screen
         screen.blit(self.surface, (0, 0), special_flags=BLEND_RGB_ADD)
+
+        self.shape.collision_type = settings.COLLISION_TYPE["player"]

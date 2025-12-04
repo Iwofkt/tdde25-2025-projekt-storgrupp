@@ -28,12 +28,16 @@ class Renderer:
     # -- Update Display
 
     # Display the background on the screen
-    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list):
+    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list, tanks_list):
         self.screen.blit(self.background, (0, 0))
 
         # Update the display of the game objects on the screen
         for obj in game_objects:
-            obj.update_screen(self.screen)
+            if obj in tanks_list:
+                if obj.show:
+                    obj.update_screen(self.screen)
+            else:
+                obj.update_screen(self.screen)
         
         # Update the display of the particles on the screen
         for particle in particle_list:

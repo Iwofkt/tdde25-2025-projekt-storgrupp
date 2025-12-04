@@ -6,10 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/highscore.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/highscore.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/utils/renderer.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/renderer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
