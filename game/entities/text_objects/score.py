@@ -15,3 +15,8 @@ class Score(TextObject):
         self.score += points
         self.text = f"Score:{self.score}"
         self.update_text(self.text)
+
+    def reset_score(self):
+        self.score = 0
+        self.text = f"Score:{self.score}"
+        self.update_text(self.text)

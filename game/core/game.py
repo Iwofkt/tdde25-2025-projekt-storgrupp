@@ -249,7 +249,8 @@ class Game:
             if self.game_world.get_player_tank().flag:
                 self.game_world.text_list[0].update_score(1)
                 self.game_world.text_list[1].update_score(1)
-
+            else:
+                self.game_world.text_list[0].reset_score()
             # Reset the map
             self.game_world.reset_map()
 
