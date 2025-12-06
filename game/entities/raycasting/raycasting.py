@@ -219,10 +219,3 @@ class Raycasting():
                 except Exception as e:
                     # print(f"Error drawing collision shape: {e}")
                     pass
-
-    def cleanup(self):
-        """Clean up physics objects when done"""
-        if self.shape and self.shape in self.space.shapes:
-            self.space.remove(self.shape)
-        if self.body and self.body in self.space.bodies:
-            self.space.remove(self.body)

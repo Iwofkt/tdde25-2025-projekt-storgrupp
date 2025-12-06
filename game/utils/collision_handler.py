@@ -119,7 +119,6 @@ class CollisionHandler:
         player = player_shape.parent
 
         if not player == self.game_world.get_player_tank():
-            print("Making true")
             player.show = True
 
         return True
@@ -133,7 +132,6 @@ class CollisionHandler:
         player = player_shape.parent
 
         if player != self.game_world.get_player_tank():
-            print("Making false")
             player.show = False
 
         return True

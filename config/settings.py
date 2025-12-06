@@ -1,19 +1,21 @@
-# -- Imports
 import math
 
-# -- Constants
+# Dynamic settings
+SHOOT_DELAY: int = 300
+TANK_NORMAL_MAX_SPEED: float = 3.0
+MAX_DEPTH = 250
+AI_DIFFICULTY: float = 1.0
 
-FRAME_RATE: int = 50
-TILE_SIZE: int = 40
+# Constants
+MENU_WIDTH: int = 500 # in pixels
+MENU_HEIGH: int = 450 # in pixels
+FRAME_RATE: int = 50 # frames per second
+TILE_SIZE: int = 40 # pixels per tile
 BULLET_SPEED: int = 12
-SHOOT_DELAY: int = 300 # Dynamic settings
-TANK_NORMAL_MAX_SPEED: float = 3.0 # Dynamic settings
 TANK_ACCELERATION: float = TANK_NORMAL_MAX_SPEED * 0.12 
-FOV = math.pi / 2
-CASTED_RAYS = 150
-MAX_DEPTH = 250 # Dynamic settings
-RESPAWN_PROTECTION = 2500
-AI_DIFFICULTY: float = 1.0 # Dynamic settings
+FOV: float = math.pi / 2
+CASTED_RAYS: int = 150
+RESPAWN_PROTECTION: int = 2500 # time in milliseconds
 
 COLLISION_TYPE = {
     "player": 1,
