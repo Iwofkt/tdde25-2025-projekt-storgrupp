@@ -5,26 +5,34 @@ import random
 from pygame import BLEND_RGB_ADD
 
 import config.settings as settings
-#from config.settings import TILE_SIZE  # assuming TILE_SIZE is defined elsewhere
+from typing import Tuple
 
 
-def no_damping(body, gravity, damping, dt):
-    """Apply gravity but ignore damping completely."""
+def no_damping(
+    body: pymunk.Body, gravity: pymunk.Vec2d, damping: float, dt: float
+) -> None:
+    """Apply gravity while ignoring damping (used for particles)."""
     pymunk.Body.update_velocity(body, gravity, 1.0, dt)
 
 
 class Particle:
+    """Lightweight particle with a physical body and a small render surface.
+
+    Positions/velocities are stored in physics units (tiles). Render uses
+    `settings.TILE_SIZE` to convert to pixels.
+    """
+
     def __init__(
         self,
-        space,
-        color: tuple[int, int, int, int],
+        space: pymunk.Space,
+        color: Tuple[int, int, int, int],
         radius: int,
-        position: tuple[int, int],
+        position: Tuple[int, int],
         life_time: int = 0,
-        spawn_area: tuple[int, int] = (0, 0),
-        mass=0.00001,
-        velocity: tuple[int, int] = (0, 0),
-    ):
+        spawn_area: Tuple[int, int] = (0, 0),
+        mass: float = 0.00001,
+        velocity: Tuple[float, float] = (0, 0),
+    ) -> None:
         self.color = color
         self.blend_mode = BLEND_RGB_ADD
 
@@ -52,7 +60,7 @@ class Particle:
         self.life_time = life_time
         self.age = 0
 
-    def _create_surface(self):
+    def _create_surface(self) -> pygame.Surface:
         """Create a visible circle surface with alpha transparency."""
         size = int((self.radius * settings.TILE_SIZE) * 2)
         surf = pygame.Surface((size, size), pygame.SRCALPHA)
@@ -60,32 +68,36 @@ class Particle:
         pygame.draw.circle(surf, self.color, center, size // 2)
         return surf
 
-    def _get_blit_position(self):
+    def _get_blit_position(self) -> Tuple[float, float]:
         """Convert pymunk coords (in tiles) to screen coords (in pixels)."""
         return (
-            self.body.position.x * settings.TILE_SIZE - self.surface.get_width() / 2,
-            self.body.position.y * settings.TILE_SIZE - self.surface.get_height() / 2,
+            self.body.position.x * settings.TILE_SIZE
+            - self.surface.get_width() / 2,
+            self.body.position.y * settings.TILE_SIZE
+            - self.surface.get_height() / 2,
         )
 
-    def rand_velocity(self):
+    def rand_velocity(self) -> None:
         """Assign a small random velocity to the particle."""
         angle = random.uniform(0, math.pi * 2)
         speed = random.uniform(0, 0.5)  # tile units per second
         self.set_velocity(angle, speed)
 
-    def set_velocity(self, angle, speed):
+    def set_velocity(self, angle: float, speed: float) -> None:
         self.body.velocity = pymunk.Vec2d(0, speed).rotated(angle)
 
-    def update_screen(self, screen):
+    def update_screen(self, screen: pygame.Surface) -> None:
         """Draw the particle on the given screen surface."""
         blit_pos = self._get_blit_position()
         screen.blit(self.surface, blit_pos, special_flags=self.blend_mode)
 
-    def update(self, dt):
-        """Update particle logic. Return True if the particle should be destroyed."""
+    def update(self, dt: float) -> bool:
+        """Update particle logic.
+
+        Returns True if the particle should be destroyed.
+        """
         if self.life_time > 0:
             self.age += dt
             if self.age >= self.life_time:
                 return True  # kill particle
         return False
-

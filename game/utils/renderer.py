@@ -1,62 +1,68 @@
 import pygame
+from typing import Any, Iterable, List
+
 from game.utils import image_loader
 
 
 class Renderer:
-    def __init__(self, screen, current_map):
+    """Responsible for drawing the game world to the screen.
+
+    The renderer caches a background surface (the tiled grass) for the
+    current map to avoid rebuilding it each frame.
+    """
+
+    def __init__(self, screen: Any, current_map: Any) -> None:
         self.screen = screen
         self.current_map = current_map
-        self.background = self.create_background()
+        self.background = self._create_background()
 
-    # -- Generate the background
-    def create_background(self):
+    def _create_background(self) -> pygame.Surface:
+        """Build and return a background Surface tiled with the grass image."""
         background = pygame.Surface(self.screen.get_size())
 
-        #   Copy the grass tile all over the level area
-        for x in range(0, self.current_map.width):
-            for y in range(0, self.current_map.height):
-                # The call to the function "blit" will copy the image
-                # contained in "images.grass" into the "background"
-                # image at the coordinates given as the second argument
+        for x in range(self.current_map.width):
+            for y in range(self.current_map.height):
                 background.blit(
                     image_loader.get_grass(),
-                    (x * image_loader.TILE_SIZE, y * image_loader.TILE_SIZE)
+                    (x * image_loader.TILE_SIZE, y * image_loader.TILE_SIZE),
                 )
 
         return background
 
-    # -- Update Display
+    def render(
+        self,
+        game_objects: Iterable[Any],
+        lights_list: Iterable[Any],
+        text_list: Iterable[Any],
+        particle_list: Iterable[Any],
+        boxes_list: Iterable[Any],
+        tanks_list: List[Any],
+    ) -> None:
+        """Draw the entire scene to the screen.
 
-    # Display the background on the screen
-    def render(self, game_objects, lights_list, text_list, particle_list, boxes_list, tanks_list):
+        The order of drawing is: background, game objects, particles, boxes,
+        lights, text, and finally flip the display buffer.
+        """
         self.screen.blit(self.background, (0, 0))
 
-        # Update the display of the game objects on the screen
+        # Draw game objects; tanks respect their `show` flag
         for obj in game_objects:
             if obj in tanks_list:
-                if obj.show:
+                if getattr(obj, "show", True):
                     obj.update_screen(self.screen)
             else:
                 obj.update_screen(self.screen)
-        
-        # Update the display of the particles on the screen
+
         for particle in particle_list:
             particle.update_screen(self.screen)
 
-        # Update the display of the boxes on the screen
         for box in boxes_list:
             box.update_screen(self.screen)
 
-        # Update the display of the lights on the screen
         for light in lights_list:
             light.update_screen(self.screen)
 
-        # Update the display of the text on the screen
         for text in text_list:
             text.update_screen(self.screen)
 
-        
-
-
-        # Redisplay the entire screen (see double buffer technique)
         pygame.display.flip()

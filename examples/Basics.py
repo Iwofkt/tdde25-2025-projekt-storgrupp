@@ -39,8 +39,9 @@ while running:
     screen.fill((0, 0, 0))
 
     # Draw the ball
-    pygame.draw.circle(screen, (255, 0, 0),
-                       (int(ball_body.position.x), int(ball_body.position.y)), 20)
+    pygame.draw.circle(
+        screen, (255, 0, 0), (int(ball_body.position.x), int(ball_body.position.y)), 20
+    )
 
     # Display timing info
     info = [
@@ -50,7 +51,7 @@ while running:
         f"Physics timestep: {dt:.4f} seconds",
         f"Total physics time simulated: {total_physics_time:.2f} seconds",
         f"Ball Y position: {ball_body.position.y:.1f}",
-        "Note: Physics runs at fixed 60Hz, graphics at variable FPS"
+        "Note: Physics runs at fixed 60Hz, graphics at variable FPS",
     ]
 
     for i, line in enumerate(info):

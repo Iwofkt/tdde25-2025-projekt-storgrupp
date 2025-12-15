@@ -1,14 +1,21 @@
-import random
-from random import randint
-
 import pymunk
+from typing import Any, Optional
+
 from config.settings import COLLISION_TYPE
 
 
 class CollisionHandler:
-    def __init__(self, space: pymunk.Space, game_world):
+    """Register and handle collision callbacks for the game physics.
+
+    The handler wires pymunk collision callbacks to game-specific logic
+    (bullets hitting boxes, players, etc.) and provides small helpers
+    to safely remove objects from the physics space and game lists.
+    """
+
+    def __init__(self, space: pymunk.Space, game_world, sound_player) -> None:
         self.space = space
         self.game_world = game_world
+        self.sound_player = sound_player
 
         # Map of what should happen when a bullet hits each type
         bullet_collision_map = {
@@ -17,28 +24,26 @@ class CollisionHandler:
             COLLISION_TYPE["metal_box"]: self.handle_bullet_hits_solid,
             COLLISION_TYPE["barrier"]: self.handle_bullet_hits_solid,
             COLLISION_TYPE["player"]: self.handle_bullet_hits_player,
-            COLLISION_TYPE["bullet"]: self.handle_bullet_hits_breakable
+            COLLISION_TYPE["bullet"]: self.handle_bullet_hits_breakable,
         }
 
         # Register handlers
         for target_type, handler in bullet_collision_map.items():
-            ch = self.space.add_collision_handler(
-                COLLISION_TYPE["bullet"],
-                target_type
-            )
+            ch = self.space.add_collision_handler(COLLISION_TYPE["bullet"], target_type)
             ch.pre_solve = handler
 
         ray_ch = self.space.add_collision_handler(
-            COLLISION_TYPE["player"],
-            COLLISION_TYPE["raycast"]
+            COLLISION_TYPE["player"], COLLISION_TYPE["raycast"]
         )
         ray_ch.pre_solve = self.handle_ray_hits_player
         ray_ch.separate = self.handle_ray_player_separate
 
     @staticmethod
-    def get_bullet_and_other(arb):
-        """
-        Return (bullet_shape, other_shape).
+    def get_bullet_and_other(arb: Any) -> Any:
+        """Return (bullet_shape, other_shape) from an arbiter.
+
+        Args:
+            arb: The pymunk arbiter passed into collision callbacks.
         """
         a, b = arb.shapes
         if a.collision_type == COLLISION_TYPE["bullet"]:
@@ -46,27 +51,30 @@ class CollisionHandler:
         return b, a
 
     @staticmethod
-    def get_player(arb):
-        """
-        Return (player_shape, ray_shape).
+    def get_player(arb: Any) -> Any:
+        """Return the player shape from an arbiter.
+
+        Args:
+            arb: The pymunk arbiter passed into collision callbacks.
         """
         a, b = arb.shapes
         if a.collision_type == COLLISION_TYPE["player"]:
             return a
         return b
 
-    def safe_remove(self, obj, list_ref=None):
-        """Remove an object from pymunk + game list."""
-        # Remove physics body & shape from space
+    def safe_remove(self, obj: Any, list_ref: Optional[list] = None) -> None:
+        """Remove an object from the pymunk `space` and optionally from a list.
+
+        The removal is best-effort and ignores exceptions (useful during
+        teardown when objects may already be removed).
+        """
         try:
             self.space.remove(obj.shape, obj.shape.body)
         except Exception:
             pass
 
-        # Remove visual list if provided
         if list_ref and obj in list_ref:
             list_ref.remove(obj)
-
 
     def handle_bullet_hits_breakable(self, arb, space, data):
         """
@@ -77,7 +85,7 @@ class CollisionHandler:
         bullet = bullet_shape.parent
         breakable = break_shape.parent
 
-        self.game_world.obj_hit(breakable, ((70,110), (40, 60), (40, 60)), (1, 4), 15)
+        self.game_world.obj_hit(breakable, ((70, 110), (40, 60), (40, 60)), (1, 4), 15)
         self.game_world.obj_hit(breakable, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         self.safe_remove(breakable, self.game_world.game_objects_list)
@@ -92,9 +100,10 @@ class CollisionHandler:
         bullet_shape, _ = self.get_bullet_and_other(arb)
         bullet = bullet_shape.parent
 
-        self.game_world.obj_hit(bullet, ((10,20), (10, 20), (5, 10)), (1, 1), 4, 1)
+        self.game_world.obj_hit(bullet, ((10, 20), (10, 20), (5, 10)), (1, 1), 4, 1)
         self.game_world.obj_hit(bullet, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
+        self.sound_player.play("metal_hit.mp3")
         return True
 
     def handle_bullet_hits_player(self, arb, space, data):
@@ -107,9 +116,10 @@ class CollisionHandler:
         player = player_shape.parent
 
         self.safe_remove(bullet, self.game_world.game_objects_list)
-        self.game_world.obj_hit(player, ((60,100), (0, 20), (0, 20)),(2, 4), 8)
+        self.game_world.obj_hit(player, ((60, 100), (0, 20), (0, 20)), (2, 4), 8)
         if player.reset():
             self.game_world.flag_inst.is_on_tank = False
+        self.sound_player.play("death.mp3")
         return True
 
     def handle_ray_hits_player(self, arb, space, data):
@@ -135,7 +145,3 @@ class CollisionHandler:
             player.show = False
 
         return True
-
-
-
-

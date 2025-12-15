@@ -28,7 +28,7 @@ class Ai:
         tanks_list: list,
         space,
         current_map,
-        boxes_list
+        boxes_list,
     ) -> None:
         self.tank = tank
         self.game_objects_list = game_objects_list
@@ -57,7 +57,10 @@ class Ai:
     def _move_cycle_gen(self):
         """Generator för rörelse över tiles mot mål."""
         while True:
-            if not self.path or (self.tank.flag and (self.path and self.path[-1] != self.get_target_tile())):
+            if not self.path or (
+                self.tank.flag
+                and (self.path and self.path[-1] != self.get_target_tile())
+            ):
                 self.path = self._find_shortest_path()
             if not self.path:
                 yield
@@ -75,7 +78,9 @@ class Ai:
                     # Tile nådd
                     if self.path:
                         next_coord = self.path.popleft()
-                        target_pos = pymunk.Vec2d(next_coord.x + 0.5, next_coord.y + 0.5)
+                        target_pos = pymunk.Vec2d(
+                            next_coord.x + 0.5, next_coord.y + 0.5
+                        )
                         continue
                     else:
                         # Path klar — vänta
@@ -86,7 +91,9 @@ class Ai:
                 if direction_vec.length > 0.01:
                     target_angle = direction_vec.angle
                     current_angle = self.tank.body.angle + SPRITE_OFFSET
-                    angle_diff = periodic_difference_of_angles(target_angle, current_angle)
+                    angle_diff = periodic_difference_of_angles(
+                        target_angle, current_angle
+                    )
 
                     if abs(angle_diff) > MIN_ANGLE_DIF:
                         self.tank.stop_moving()
@@ -102,9 +109,14 @@ class Ai:
                             direction_vec = target_pos - tank_pos
                             target_angle = direction_vec.angle
                             current_angle = self.tank.body.angle + SPRITE_OFFSET
-                            angle_diff = periodic_difference_of_angles(target_angle, current_angle)
+                            angle_diff = periodic_difference_of_angles(
+                                target_angle, current_angle
+                            )
 
-                            if abs(angle_diff) <= MIN_ANGLE_DIF or direction_vec.length <= 0.01:
+                            if (
+                                abs(angle_diff) <= MIN_ANGLE_DIF
+                                or direction_vec.length <= 0.01
+                            ):
                                 break
                             yield
 
@@ -125,8 +137,7 @@ class Ai:
             self.update_grid_pos()
             yield
 
-
-    def maybe_shoot(self):      # Not done yet
+    def maybe_shoot(self):  # Not done yet
         angle = self.tank.body.angle + SPRITE_OFFSET
         tank_pos = self.tank.body.position
         start_r = 0.6
@@ -134,8 +145,13 @@ class Ai:
         end_r = map_diag * 2
 
         # Kartesisk produkt grejs
-        start = pymunk.Vec2d(tank_pos.x + math.cos(angle) * start_r, tank_pos.y + math.sin(angle) * start_r)
-        end   = pymunk.Vec2d(tank_pos.x + math.cos(angle) * end_r,   tank_pos.y + math.sin(angle) * end_r)
+        start = pymunk.Vec2d(
+            tank_pos.x + math.cos(angle) * start_r,
+            tank_pos.y + math.sin(angle) * start_r,
+        )
+        end = pymunk.Vec2d(
+            tank_pos.x + math.cos(angle) * end_r, tank_pos.y + math.sin(angle) * end_r
+        )
 
         # Start pos, end pos, small radius (0), dont use filter so set is to shapefilter
         ray = self.space.segment_query_first(start, end, 0, pymunk.ShapeFilter())
@@ -143,16 +159,16 @@ class Ai:
             return
 
         target_obj = getattr(ray.shape, "parent", None)
-        
+
         # Ignorera om inget finns eller sig själv
         if target_obj is None or target_obj is self.tank:
             return
-        
+
         # Om ray träff är en tank i listan
         is_tank = target_obj in self.tanks_list
 
         is_destructible_box = []
-       
+
         for boxes in self.boxes_list:
             if boxes.destructable:
                 is_destructible_box.append(boxes)
@@ -161,17 +177,18 @@ class Ai:
 
         if is_tank or box:
             bullet = self.tank.shoot(self.space)
-            
+
             # Om bullet faktiskt skjutis, lägg till i objects list
             if bullet is not None:
                 self.game_objects_list.append(bullet)
-
 
     def _find_shortest_path(self) -> Deque[pymunk.Vec2d]:
         """Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål."""
         start = self.grid_pos
         target = self.get_target_tile()
-        queue: Deque[tuple[pymunk.Vec2d, list[pymunk.Vec2d]]] = deque([(start, [start])])
+        queue: Deque[tuple[pymunk.Vec2d, list[pymunk.Vec2d]]] = deque(
+            [(start, [start])]
+        )
         visited: set = set()
         visited.add(start.int_tuple)
 
@@ -216,7 +233,12 @@ class Ai:
 
     def get_tile_neighbors(self, coord_vec: pymunk.Vec2d) -> list[pymunk.Vec2d]:
         """Returnerar tillgängliga grannar (tiles) för given tile‑koordinat."""
-        deltas = [pymunk.Vec2d(0, 1), pymunk.Vec2d(1, 0), pymunk.Vec2d(0, -1), pymunk.Vec2d(-1, 0)]
+        deltas = [
+            pymunk.Vec2d(0, 1),
+            pymunk.Vec2d(1, 0),
+            pymunk.Vec2d(0, -1),
+            pymunk.Vec2d(-1, 0),
+        ]
         neighbors: list[pymunk.Vec2d] = []
         for delta in deltas:
             neighbor = coord_vec + delta
@@ -228,7 +250,9 @@ class Ai:
         """Kontrollerar om tile ligger inom kartan och är gångbar (boxAt == 0)."""
         x, y = int(coord.x), int(coord.y)
         if 0 <= x <= self.max_x and 0 <= y <= self.max_y:
-            return self.current_map.boxAt(x, y) == 0 or self.current_map.boxAt(x, y) == 2
+            return (
+                self.current_map.boxAt(x, y) == 0 or self.current_map.boxAt(x, y) == 2
+            )
         return False
 
     def reset(self):
@@ -237,4 +261,3 @@ class Ai:
         self.path.clear()  # clear old path
         self.update_grid_pos()  # update position
         self.move_cycle = self._move_cycle_gen()  # NEW generator
-

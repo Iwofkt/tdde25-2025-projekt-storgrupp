@@ -1,13 +1,20 @@
 from game.utils import image_loader
 import pygame
 
+
 class Map:
     """
     An instance of Map is a blueprint for how the game map will look.
     """
 
-    def __init__(self, width: int, height: int, boxes: list[list[int]],
-                 start_positions: list[list[int]], flag_position: list[int]):
+    def __init__(
+        self,
+        width: int,
+        height: int,
+        boxes: list[list[int]],
+        start_positions: list[list[int]],
+        flag_position: list[int],
+    ):
         """
         Takes as argument the size of the map (width, height), an array
         with the boxes type, the start position of tanks (start_positions)
@@ -24,13 +31,13 @@ class Map:
             0,
             0,
             image_loader.TILE_SIZE * self.width,
-            image_loader.TILE_SIZE * self.height
-            )
+            image_loader.TILE_SIZE * self.height,
+        )
 
     def boxAt(self, x, y):
-        """ Return the type of the box at coordinates (x, y). """
+        """Return the type of the box at coordinates (x, y)."""
         return self.boxes[y][x]
 
     def reset(self):
-        """ Reset any map-specific state if needed. """
+        """Reset any map-specific state if needed."""
         pass

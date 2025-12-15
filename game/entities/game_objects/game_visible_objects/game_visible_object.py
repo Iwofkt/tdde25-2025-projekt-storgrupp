@@ -1,27 +1,34 @@
 from game.entities.game_objects.game_object import GameObject
-
 import pymunk
 from game.utils import image_loader
+from typing import Union
+import pygame
 
-def physics_to_display(x):
-    """ This function is used to convert coordinates in the physic engine into the display coordinates """
+
+def physics_to_display(
+    x: Union[float, pymunk.Vec2d]
+) -> Union[float, pymunk.Vec2d]:
+    """Convert physics coordinates to display coordinates (pixels)."""
     return x * image_loader.TILE_SIZE
 
 
 class GameVisibleObject(GameObject):
-    """ This class extends GameObject for object that are visible on screen but have no physical representation (bases and flag) """
+    """Base for visible-only objects (no physical body).
 
-    def __init__(self, x, y, sprite):
-        """ It takes argument the coordinates (x,y) and the sprite. """
-        self.x = x
-        self.y = y
-        self.orientation = 0
+    Examples: flags, background bases.
+    """
+
+    def __init__(self, x: float, y: float, sprite: pygame.Surface) -> None:
+        """Create a visible object located at (x, y) in physics coords."""
+        self.x: float = x
+        self.y: float = y
+        self.orientation: float = 0.0
         super().__init__(sprite)
 
-    def screen_position(self):
-        """ Overwrite from GameObject """
+    def screen_position(self) -> pymunk.Vec2d:
+        """Return the display position for rendering."""
         return physics_to_display(pymunk.Vec2d(self.x, self.y))
 
-    def screen_orientation(self):
-        """ Overwrite from GameObject """
+    def screen_orientation(self) -> float:
+        """Return rotation for rendering (degrees)."""
         return self.orientation

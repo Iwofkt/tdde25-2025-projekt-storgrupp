@@ -5,8 +5,8 @@ import math
 import pymunk
 
 
-class Raycasting():
-    """ Implements raycasting fog of war with proper collision detection """
+class Raycasting:
+    """Implements raycasting fog of war with proper collision detection"""
 
     def __init__(self, current_map, player_tank, space):
         # store map and player
@@ -26,7 +26,9 @@ class Raycasting():
         self.map_boxes = current_map.boxes
 
         # create a surface
-        self.surface = pygame.Surface((self.screen_width, self.screen_height), pygame.SRCALPHA)
+        self.surface = pygame.Surface(
+            (self.screen_width, self.screen_height), pygame.SRCALPHA
+        )
 
         # Create a pymunk body and add it to space FIRST
         self.body = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
@@ -115,7 +117,7 @@ class Raycasting():
         vertices = [
             (0, 0),  # Tip at player position
             (-half_width, max_depth_tiles),  # Left corner
-            (half_width, max_depth_tiles)  # Right corner
+            (half_width, max_depth_tiles),  # Right corner
         ]
 
         try:
@@ -133,7 +135,7 @@ class Raycasting():
             self.shape.collision_type = settings.COLLISION_TYPE["raycast"]
             self.shape.data = {"owner": self.owner}
             self.space.add(self.shape)
-            print(f"Created circle shape as last resort")
+            print("Created circle shape as last resort")
 
     # raycasting light and shadow system
     def update_screen(self, screen):
@@ -195,14 +197,16 @@ class Raycasting():
         # draw light cone polygon (player position already in pixels)
         if light_points:
             self.surface.fill((0, 0, 0, 0))
-            pygame.draw.polygon(self.surface, (30, 25, 25), [(player_x, player_y)] + light_points)
+            pygame.draw.polygon(
+                self.surface, (30, 25, 25), [(player_x, player_y)] + light_points
+            )
 
         # blend it onto the screen
         screen.blit(self.surface, (0, 0), special_flags=BLEND_RGB_ADD)
 
         # Optional: draw the collision shape outline for debugging
         if False:  # Set to True to enable debug drawing
-            if self.shape and hasattr(self.shape, 'get_vertices'):
+            if self.shape and hasattr(self.shape, "get_vertices"):
                 try:
                     # Get vertices in world coordinates
                     vertices_world = []
@@ -210,12 +214,15 @@ class Raycasting():
                         # Convert from body-local to world coordinates
                         world_v = v.rotated(self.body.angle) + self.body.position
                         # Convert to pixel coordinates for drawing
-                        pixel_v = (world_v.x * self.tile_size, world_v.y * self.tile_size)
+                        pixel_v = (
+                            world_v.x * self.tile_size,
+                            world_v.y * self.tile_size,
+                        )
                         vertices_world.append(pixel_v)
 
                     # Draw the collision polygon outline
                     if len(vertices_world) >= 3:
                         pygame.draw.polygon(screen, (255, 0, 0), vertices_world, 1)
-                except Exception as e:
+                except Exception:
                     # print(f"Error drawing collision shape: {e}")
                     pass

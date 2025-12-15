@@ -36,8 +36,11 @@ def handle_collision(arbiter, space, data):
     shape_a, shape_b = arbiter.shapes
 
     # Check if this is a ball-ground collision
-    if (shape_a.collision_type == BALL_TYPE and shape_b.collision_type == GROUND_TYPE) or \
-            (shape_a.collision_type == GROUND_TYPE and shape_b.collision_type == BALL_TYPE):
+    if (
+        shape_a.collision_type == BALL_TYPE and shape_b.collision_type == GROUND_TYPE
+    ) or (
+        shape_a.collision_type == GROUND_TYPE and shape_b.collision_type == BALL_TYPE
+    ):
         print("Ball hit the ground!")
         print(f"Ball position: {ball_body.position}")
         print(f"Impact force: {arbiter.total_ke}")

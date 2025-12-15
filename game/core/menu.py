@@ -1,39 +1,59 @@
 import pygame
+from typing import Any
 
 from config import settings
-from game.entities.text_objects import button
-from game.entities.text_objects import input_field
-
+from game.entities.text_objects import button, input_field
 
 
 class Menu:
-    def __init__(self):
+    """UI state for menus, containing buttons and input fields.
+
+    The `Menu` object is a lightweight container used by `Game` to render
+    and handle input in menu-like states (main menu, settings, map selector).
+    """
+
+    def __init__(self) -> None:
         self.font = pygame.font.SysFont(None, 36)
 
-        # -- Initialise the buttons
+        # Initialise the main menu buttons
         self.menu_buttons = [
             button.Button("Play", 187, 150, 126, 50, "GAME"),
             button.Button("Map Selector", 150, 230, 200, 50, "MAP_SELECTOR"),
-            button.Button("Settings", 170, 310, 160, 50, "SETTINGS")
+            button.Button("Settings", 170, 310, 160, 50, "SETTINGS"),
         ]
 
-        # -- Initialise the settings buttons and input fields
+        # Settings buttons and input fields
         self.settings_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
-            button.Button("Apply", 200, 370, 100, 50, "APPLY")
+            button.Button("Apply", 200, 370, 100, 50, "APPLY"),
         ]
 
-        self.settings_inputs = {
-            "SHOOT_DELAY": input_field.InputField(260, 120, 150, 40, text=str(settings.SHOOT_DELAY),
-                                                  placeholder="Delay"),
-            "TANK_MAX_SPEED": input_field.InputField(260, 180, 150, 40, text=str(settings.TANK_NORMAL_MAX_SPEED),
-                                                     placeholder="Max Speed"),
-            "MAX_DEPTH": input_field.InputField(260, 240, 150, 40, text=str(settings.MAX_DEPTH), placeholder="Depth"),
-            "AI_DIFFICULTY": input_field.InputField(260, 300, 150, 40, text=str(settings.AI_DIFFICULTY),
-                                                    placeholder="AI Difficulty")
+        self.settings_inputs: dict[str, Any] = {
+            "SHOOT_DELAY": input_field.InputField(
+                260, 120, 150, 40, text=str(settings.SHOOT_DELAY), placeholder="Delay"
+            ),
+            "TANK_MAX_SPEED": input_field.InputField(
+                260,
+                180,
+                150,
+                40,
+                text=str(settings.TANK_NORMAL_MAX_SPEED),
+                placeholder="Max Speed",
+            ),
+            "MAX_DEPTH": input_field.InputField(
+                260, 240, 150, 40, text=str(settings.MAX_DEPTH), placeholder="Depth"
+            ),
+            "AI_DIFFICULTY": input_field.InputField(
+                260,
+                300,
+                150,
+                40,
+                text=str(settings.AI_DIFFICULTY),
+                placeholder="AI Difficulty",
+            ),
         }
 
-        # -- Initialise the map selector buttons
+        # Map selector buttons
         self.map_selector_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
             button.Button("Map 1", 50, 100, 100, 50, ["GAME", 0]),
@@ -43,5 +63,94 @@ class Menu:
             button.Button("Map 5", 50, 300, 100, 50, ["GAME", 4]),
             button.Button("Map 6", 260, 300, 100, 50, ["GAME", 5]),
             button.Button("Map 7", 50, 400, 100, 50, ["GAME", 6]),
-            button.Button("Map 8", 260, 400, 100, 50, ["GAME", 7])
+            button.Button("Map 8", 260, 400, 100, 50, ["GAME", 7]),
         ]
+
+    # --- Main menu helpers
+    def draw_main_menu(self, screen: Any) -> None:
+        """Draw the main menu (title and main buttons)."""
+        from game.utils.helpers import render_text
+
+        render_text(screen, "Capture The Flag", 42, (130, 50), (255, 125, 125))
+        for btn in self.menu_buttons:
+            btn.draw(screen, self.font, pygame.mouse.get_pos())
+
+    def detect_main_action(self, mouse_pos, mouse_pressed):
+        """Return the action of a clicked main-menu button, or None."""
+        for btn in self.menu_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                return btn.action
+        return None
+
+    # --- Settings helpers
+    def process_settings_events(self, events) -> None:
+        """Forward pygame events to the settings input fields."""
+        for event in events:
+            for field in self.settings_inputs.values():
+                field.handle_event(event)
+
+    def detect_settings_action(self, mouse_pos, mouse_pressed):
+        for btn in self.settings_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                return btn.action
+        return None
+
+    def draw_settings(self, screen: Any) -> None:
+        from game.utils.helpers import render_text
+
+        render_text(screen, "Settings", 42, (190, 40), (255, 255, 255))
+
+        label_font = pygame.font.SysFont(None, 28)
+        sd_label = label_font.render("Shoot Delay:", True, (255, 255, 255))
+        tms_label = label_font.render("Tank Max Speed:", True, (255, 255, 255))
+        md_label = label_font.render("Max Depth:", True, (255, 255, 255))
+        ad_label = label_font.render("AI Difficulty:", True, (255, 255, 255))
+        screen.blit(sd_label, (60, 130))
+        screen.blit(tms_label, (60, 190))
+        screen.blit(md_label, (60, 250))
+        screen.blit(ad_label, (60, 310))
+
+        for key in ("SHOOT_DELAY", "TANK_MAX_SPEED", "MAX_DEPTH", "AI_DIFFICULTY"):
+            self.settings_inputs[key].draw(screen, self.font)
+
+        for btn in self.settings_buttons:
+            btn.draw(screen, self.font, pygame.mouse.get_pos())
+
+    # --- Map selector helpers
+    def draw_map_selector(self, screen: Any) -> None:
+        from game.utils.helpers import render_text
+
+        render_text(screen, "Map Selector", 42, (130, 40), (255, 125, 125))
+        for btn in self.map_selector_buttons:
+            btn.draw(screen, self.font, pygame.mouse.get_pos())
+
+    def detect_map_action(self, mouse_pos, mouse_pressed):
+        for btn in self.map_selector_buttons:
+            if btn.is_clicked(mouse_pos, mouse_pressed):
+                return btn.action
+        return None
+
+    def map_preview(self, screen: Any, map_obj, pos_x, pos_y, scale=5) -> None:
+        """Draw a small preview of a `map_obj` at the given screen position."""
+        tile_size = scale
+
+        colors = {
+            0: (50, 50, 50),
+            1: (100, 100, 100),
+            2: (0, 255, 0),
+            3: (255, 0, 0),
+        }
+
+        for y, row in enumerate(map_obj.boxes):
+            for x, box_type in enumerate(row):
+                color = colors.get(box_type, (200, 200, 200))
+                pygame.draw.rect(
+                    screen,
+                    color,
+                    pygame.Rect(
+                        pos_x + x * tile_size,
+                        pos_y + y * tile_size,
+                        tile_size,
+                        tile_size,
+                    ),
+                )

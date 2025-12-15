@@ -1,30 +1,41 @@
 import pygame
+from typing import Optional, Union
 
 
 class InputField:
-    """En enkel text-input inspirerad av Button-klassen.
+    """Simple text input field.
 
-    Skillnader mot Button:
-    - Visar och redigerar text som användaren skriver in.
-    - Har ett "active"-läge när man klickat i den.
-    - Har hjälpfunktioner för att läsa ut värdet.
+    Differences from Button:
+    - Shows editable text; has an active mode when clicked.
+    - Helper functions to read the value as int/float.
     """
 
-    def __init__(self, x, y, width, height, text="", placeholder="", is_float=False):
+    def __init__(
+        self,
+        x: int,
+        y: int,
+        width: int,
+        height: int,
+        text: str = "",
+        placeholder: str = "",
+        is_float: bool = False,
+    ) -> None:
         self.rect = pygame.Rect(x, y, width, height)
         self.text: str = text
         self.placeholder: str = placeholder
-        self.is_float = is_float
+        self.is_float: bool = is_float
 
         self.active: bool = False
         self.color_inactive = (255, 255, 255)
         self.color_active = (200, 200, 200)
         self.border_color = (0, 0, 0)
 
-        # Font skapas vid första draw, när vi har en surface med font
-        self.font = None
+        # Font created on first draw when a surface/font exists
+        self.font: Optional[pygame.font.Font] = None
 
-    def handle_event(self, event, y_offset: int = 0):
+    def handle_event(
+        self, event: pygame.event.Event, y_offset: int = 0
+    ) -> None:
         """
         Hantera musklick och tangenttryckningar.
 
@@ -47,10 +58,15 @@ class InputField:
             elif event.key == pygame.K_BACKSPACE:
                 self.text = self.text[:-1]
             else:
-                # Tillåt alla "vanliga" tecken, men du kan begränsa mer här om du vill
+                # Allow most printable characters. Can restrict further here.
                 self.text += event.unicode
 
-    def draw(self, surface, font, y_offset: int = 0):
+    def draw(
+        self,
+        surface: pygame.Surface,
+        font: pygame.font.Font,
+        y_offset: int = 0,
+    ) -> None:
         """Rita input-fältet.
 
         Fungerar likt Button.draw men visar texten/placeholdern.
@@ -73,16 +89,18 @@ class InputField:
         text_color = (0, 0, 0) if self.text else (120, 120, 120)
 
         text_surf = self.font.render(display_text, True, text_color)
-        text_rect = text_surf.get_rect(midleft=(draw_rect.x + 5, draw_rect.centery))
+        text_rect = text_surf.get_rect(
+            midleft=(draw_rect.x + 5, draw_rect.centery)
+        )
         surface.blit(text_surf, text_rect)
 
     def get_raw_text(self) -> str:
         return self.text.strip()
 
-    def get_value(self):
-        """Försök tolka texten som int eller float om is_float=True.
+    def get_value(self) -> Optional[Union[int, float]]:
+        """Try to parse content as `int` or `float`.
 
-        Returnerar None om fältet är tomt eller om konvertering misslyckas.
+        Returns `None` if empty or conversion fails.
         """
         txt = self.get_raw_text()
         if not txt:

@@ -7,25 +7,34 @@ from game.utils.input_handler import InputHandler
 from game.utils.collision_handler import CollisionHandler
 from ..maps import tilemaps as maps
 from .menu import Menu
-from config import settings
-
 from game.maps.tilemaps import map0, map1, map2, map3, map4, map5, map6, map7
+from ..utils.sound_player import SoundPlayer
 
 
 class Game:
-    def __init__(self):
+    """Main game application controller.
+
+    Responsible for managing the high-level game state, initializing
+    subsystems (renderer, physics space, menu) and routing between menu
+    and gameplay loops.
+    """
+
+    def __init__(self) -> None:
 
         # ----- Initialisation ----- #
         pygame.init()
 
         self.map_list = [map0, map1, map2, map3, map4, map5, map6, map7]
-        self.current_map = None
+        self.current_map = maps.randomMap()
 
         # Default game state is menu
         self.current_state = "MENU"
 
         # -- Initialise the display
-        self.screen = pygame.display.set_mode((settings.MENU_WIDTH, settings.MENU_HEIGH), flags=pygame.SCALED|pygame.FULLSCREEN)
+        self.screen = pygame.display.set_mode(
+            (settings.MENU_WIDTH, settings.MENU_HEIGH),
+            flags=(pygame.SCALED | pygame.FULLSCREEN),
+        )
 
         # -- Initialise the physics engine
         self.space = pymunk.Space()
@@ -33,12 +42,11 @@ class Game:
         self.space.damping = 0.1  # Adds friction to the ground for all objects
 
         # -- Initialize the game components
-        self.game_world = None # Dependent on map selection when initializing
-        self.renderer = None # Dependent on map selection when initializing
+        self.game_world = None  # Dependent on map selection when initializing
+        self.renderer = None  # Dependent on map selection when initializing
 
-        # Dependent on game world
-        self.input_handler = InputHandler(self.space, None)
-        self.collision_handler = CollisionHandler(self.space, None)
+        self.sound_player = SoundPlayer()
+        self.input_handler = InputHandler(self.space)
 
         # -- Initialize the menu components
         self.menu = Menu()
@@ -46,6 +54,8 @@ class Game:
         # -- Initialise the clock
         self.clock = pygame.time.Clock()
         self.skip_update = 0
+
+    # note: text rendering helper moved to `game.utils.helpers.render_text`
 
     # ----- Main Loop -----#
     def run(self):
@@ -66,101 +76,52 @@ class Game:
             # Control the game frame rate
             self.clock.tick(settings.FRAME_RATE)
 
+        # Clean up pygame when the main loop exits
+        pygame.quit()
+
     def run_menu(self):
         self.input_handler.handle_menu()
 
-        # Get mouse position
         mouse_pos = pygame.mouse.get_pos()
         mouse_pressed = pygame.mouse.get_pressed()
 
-        for btn in self.menu.menu_buttons:
-            if btn.is_clicked(mouse_pos, mouse_pressed):
-                if btn.action == "GAME":
-                    self.start_game()
-                else:
-                    self.current_state = btn.action
+        action = self.menu.detect_main_action(mouse_pos, mouse_pressed)
+        if action:
+            self.current_state = action
 
         self.screen.fill((30, 30, 30))
-
-        #create a title
-        title_font = pygame.font.SysFont(None, 42)
-        title_surface = title_font.render("Capture The Flag", True, (255, 125, 125))
-        self.screen.blit(title_surface, (130, 50))
-
-        for btn in self.menu.menu_buttons:
-            btn.draw(self.screen, self.menu.font, mouse_pos)
-
-        #Update display surface to screen
+        self.menu.draw_main_menu(self.screen)
         pygame.display.flip()
 
     def run_settings(self):
         events = pygame.event.get()
-        for event in events:
-            self.input_handler.handle_menu()
-            for field in self.menu.settings_inputs.values():
-                field.handle_event(event)
+        # Let menu inputs process field events first
+        self.menu.process_settings_events(events)
 
         mouse_pos = pygame.mouse.get_pos()
         mouse_pressed = pygame.mouse.get_pressed()
 
-        for btn in self.menu.settings_buttons:
-            if btn.is_clicked(mouse_pos, mouse_pressed):
-                if btn.action == "MENU":
-                    self.current_state = "MENU"
-                elif btn.action == "APPLY":
-                    shoot_delay_val = self.menu.settings_inputs["SHOOT_DELAY"].get_value()
-                    tank_max_speed_val = self.menu.settings_inputs["TANK_MAX_SPEED"].get_value()
-                    max_depth_val = self.menu.settings_inputs["MAX_DEPTH"].get_value()
-                    ai_difficulty_val = self.menu.settings_inputs["AI_DIFFICULTY"].get_value()
+        action = self.menu.detect_settings_action(mouse_pos, mouse_pressed)
+        if action == "MENU":
+            self.current_state = "MENU"
+        elif action == "APPLY":
+            shoot_delay_val = self.menu.settings_inputs["SHOOT_DELAY"].get_value()
+            tank_max_speed_val = self.menu.settings_inputs["TANK_MAX_SPEED"].get_value()
+            max_depth_val = self.menu.settings_inputs["MAX_DEPTH"].get_value()
+            ai_difficulty_val = self.menu.settings_inputs["AI_DIFFICULTY"].get_value()
 
-                    if shoot_delay_val is not None and shoot_delay_val > 0:
-                        settings.SHOOT_DELAY = int(shoot_delay_val)
-                    if max_depth_val is not None and max_depth_val > 0:
-                        settings.MAX_DEPTH = int(max_depth_val)
-                    if tank_max_speed_val is not None and tank_max_speed_val > 0:
-                        settings.TANK_NORMAL_MAX_SPEED = float(tank_max_speed_val)
-                        settings.TANK_ACCELERATION = settings.TANK_NORMAL_MAX_SPEED * 0.12
-                    if ai_difficulty_val is not None and ai_difficulty_val > 0:
-                        settings.AI_DIFFICULTY = float(ai_difficulty_val)
-
-                    if hasattr(self, "game_world") and self.game_world is not None:
-                        for t in self.game_world.tanks_list:
-                            if t is None:
-                                continue
-                            if getattr(t, "ai", None) is None:
-                                t.max_speed = settings.TANK_NORMAL_MAX_SPEED
-                                t.TANK_ACCELERATION = settings.TANK_ACCELERATION
-                            else:
-                                t.max_speed = settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
-                                t.TANK_ACCELERATION = settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+            if shoot_delay_val is not None and shoot_delay_val > 0:
+                settings.SHOOT_DELAY = int(shoot_delay_val)
+            if max_depth_val is not None and max_depth_val > 0:
+                settings.MAX_DEPTH = int(max_depth_val)
+            if tank_max_speed_val is not None and tank_max_speed_val > 0:
+                settings.TANK_NORMAL_MAX_SPEED = float(tank_max_speed_val)
+                settings.TANK_ACCELERATION = settings.TANK_NORMAL_MAX_SPEED * 0.12
+            if ai_difficulty_val is not None and ai_difficulty_val > 0:
+                settings.AI_DIFFICULTY = float(ai_difficulty_val)
 
         self.screen.fill((30, 30, 30))
-
-        title_font = pygame.font.SysFont(None, 42)
-        title_surface = title_font.render("Settings", True, (255, 255, 255))
-        self.screen.blit(title_surface, (190, 40))
-
-        # Labels för fälten
-        label_font = pygame.font.SysFont(None, 28)
-        sd_label = label_font.render("Shoot Delay:", True, (255, 255, 255))
-        tms_label = label_font.render("Tank Max Speed:", True, (255, 255, 255))
-        md_label = label_font.render("Max Depth:", True, (255, 255, 255))
-        ad_label = label_font.render("AI Difficulty:", True, (255, 255, 255))
-        self.screen.blit(sd_label, (60, 130))
-        self.screen.blit(tms_label, (60, 190))
-        self.screen.blit(md_label, (60, 250))
-        self.screen.blit(ad_label, (60, 310))
-
-        # Rita input-fälten
-        self.menu.settings_inputs["SHOOT_DELAY"].draw(self.screen, self.menu.font)
-        self.menu.settings_inputs["TANK_MAX_SPEED"].draw(self.screen, self.menu.font)
-        self.menu.settings_inputs["MAX_DEPTH"].draw(self.screen, self.menu.font)
-        self.menu.settings_inputs["AI_DIFFICULTY"].draw(self.screen, self.menu.font)
-        
-        # Rita knapparna
-        for btn in self.menu.settings_buttons:
-            btn.draw(self.screen, self.menu.font, mouse_pos)
-
+        self.menu.draw_settings(self.screen)
         pygame.display.flip()
 
     def run_map_selector(self):
@@ -169,52 +130,49 @@ class Game:
         mouse_pos = pygame.mouse.get_pos()
         mouse_pressed = pygame.mouse.get_pressed()
 
-        for btn in self.menu.map_selector_buttons:
+        # get the action the mouse is executing
+        action = self.menu.detect_map_action(mouse_pos, mouse_pressed)
 
-            if btn.is_clicked(mouse_pos, mouse_pressed):
-                if btn.action[0] == "GAME":
-                    self.current_map =  self.map_list[btn.action[1]]
-                    self.start_game()
-                else:
-                    self.current_state = btn.action
-        
+        #if the action is to click a map set current map to the chosen map
+        # and start the game else set the current state to the action
+        # (used to go back to menu)
+        if action:
+            if action[0] == "GAME":
+                self.current_map = self.map_list[action[1]]
+                self.current_state = "GAME"
+            else:
+                self.current_state = action
+
         self.screen.fill((30, 30, 30))
-        for btn in self.menu.map_selector_buttons:
-            btn.draw(self.screen, self.menu.font, mouse_pos)
+        self.menu.draw_map_selector(self.screen)
 
-        title_font = pygame.font.SysFont(None, 42)
-        title_surface = title_font.render("Map Selector", True, (255, 125, 125))
-        self.screen.blit(title_surface, (130, 40))
-
-        self.map_preview(map0, 180, 90, scale = 5.5)
-        self.map_preview(map1, 380, 90, scale = 4.5)
-        self.map_preview(map2, 170, 195, scale = 7)
-        self.map_preview(map3, 380, 190, scale = 4)
-        self.map_preview(map4, 170, 290, scale = 5.5)
-        self.map_preview(map5, 380, 290, scale = 4.5)
-        self.map_preview(map6, 170, 390, scale = 3.35)
-        self.map_preview(map7, 380, 390, scale = 2)
+        # Draw map previews
+        self.menu.map_preview(self.screen, map0, 180, 100, scale=5.5)
+        self.menu.map_preview(self.screen, map1, 380, 100, scale=4.5)
+        self.menu.map_preview(self.screen, map2, 170, 206, scale=7)
+        self.menu.map_preview(self.screen, map3, 380, 200, scale=4)
+        self.menu.map_preview(self.screen, map4, 170, 300, scale=5.5)
+        self.menu.map_preview(self.screen, map5, 380, 300, scale=4.5)
+        self.menu.map_preview(self.screen, map6, 170, 400, scale=3.35)
+        self.menu.map_preview(self.screen, map7, 380, 400, scale=2)
 
         pygame.display.flip()
 
-    def start_game(self):
-        if not self.current_map:
-            self.current_map = maps.randomMap()
-
-        self.screen = pygame.display.set_mode(self.current_map.rect().size, flags=pygame.SCALED|pygame.FULLSCREEN)
-
-        self.game_world = GameWorld(self.current_map, self.space)
-        self.renderer = Renderer(self.screen, self.current_map)
-
-        self.input_handler.game_world = self.game_world
-        self.collision_handler.game_world = self.game_world
-
-        self.current_state = "GAME"
-
-
     def run_game(self):
-        player_tank = self.game_world.get_player_tank()
-        self.input_handler.handle_game(player_tank)
+        # Initialize game if it hasn't been set up yet
+        if not hasattr(self, 'game_world') or self.game_world is None:
+            # make the screen fit the current map
+            self.screen = pygame.display.set_mode(
+                self.current_map.rect().size,
+                flags=(pygame.SCALED | pygame.FULLSCREEN),
+            )
+
+            self.game_world = GameWorld(self.current_map, self.space, self.sound_player)
+            self.renderer = Renderer(self.screen, self.current_map)
+
+            collision_handler = CollisionHandler(self.space, self.game_world, self.sound_player)
+
+        self.input_handler.handle_game(self.game_world)
 
         # -- Update physics
         self.skip_update = self.game_world.update_physics(self.skip_update)
@@ -226,16 +184,18 @@ class Game:
         if self.game_world.post_update():
             # Update the score by 1, when win
             if self.game_world.get_player_tank().flag:
-                self.game_world.text_list[0].update_score(1)
-                self.game_world.text_list[1].update_score(1)
+                self.game_world.update_scores()
             else:
-                self.game_world.text_list[0].reset_score()
-            # Reset the mapa
+                self.game_world.reset_score()
+            # Reset the map
             self.game_world.reset_map()
 
             self.current_map = self.game_world.current_map
 
-            self.screen = pygame.display.set_mode(self.current_map.rect().size, flags=pygame.SCALED|pygame.FULLSCREEN)
+            self.screen = pygame.display.set_mode(
+                self.current_map.rect().size,
+                flags=(pygame.SCALED | pygame.FULLSCREEN),
+            )
 
             self.renderer = Renderer(self.screen, self.current_map)
 
@@ -250,29 +210,5 @@ class Game:
             self.game_world.text_list,
             self.game_world.particles_list,
             self.game_world.boxes_list,
-            self.game_world.tanks_list
+            self.game_world.tanks_list,
         )
-
-
-    def map_preview(self, map_obj, pos_x, pos_y, scale=5):
-        tile_size = scale 
-
-        colors = {
-            0: (50, 50, 50),     # Empty tile
-            1: (100, 100, 100),  # Wall
-            2: (0, 255, 0),      # Start position
-            3: (255, 0, 0)       # Flag
-        }
-
-        for y, row in enumerate(map_obj.boxes):
-            for x, box_type in enumerate(row):
-                color = colors.get(box_type, (200, 200, 200))
-                pygame.draw.rect(
-                    self.screen,
-                    color,
-                    pygame.Rect(pos_x + x * tile_size, pos_y + y * tile_size, tile_size, tile_size)
-                )
-
-    pygame.quit()
-
-        

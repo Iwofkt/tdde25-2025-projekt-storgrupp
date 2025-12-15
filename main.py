@@ -1,7 +1,7 @@
 from game.core.game import Game
 
 
-def main():    
+def main():
     game = Game()
     game.run()
 
