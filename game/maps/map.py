@@ -1,3 +1,4 @@
+import settings
 from game.utils import image_loader
 import pygame
 
@@ -30,8 +31,8 @@ class Map:
         return pygame.Rect(
             0,
             0,
-            image_loader.TILE_SIZE * self.width,
-            image_loader.TILE_SIZE * self.height,
+            settings.TILE_SIZE * self.width,
+            settings.TILE_SIZE * self.height,
         )
 
     def boxAt(self, x, y):

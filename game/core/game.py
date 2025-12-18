@@ -1,13 +1,17 @@
 import pygame
 import pymunk
-import config.settings as settings
+from pygame.transform import scale
+
+import settings as settings
 from .game_world import GameWorld
-from game.utils.renderer import Renderer
-from game.utils.input_handler import InputHandler
-from game.utils.collision_handler import CollisionHandler
-from ..maps import tilemaps as maps
+
+from game import (
+    CollisionHandler,
+    InputHandler,
+    Renderer,
+    tilemaps,
+)
 from .menu import Menu
-from game.maps.tilemaps import map0, map1, map2, map3, map4, map5, map6, map7
 from ..utils.sound_player import SoundPlayer
 
 
@@ -24,8 +28,8 @@ class Game:
         # ----- Initialisation ----- #
         pygame.init()
 
-        self.map_list = [map0, map1, map2, map3, map4, map5, map6, map7]
-        self.current_map = maps.randomMap()
+        self.map_list = tilemaps.get_map_list()
+        self.current_map = tilemaps.randomMap()
 
         # Default game state is menu
         self.current_state = "MENU"
@@ -147,14 +151,14 @@ class Game:
         self.menu.draw_map_selector(self.screen)
 
         # Draw map previews
-        self.menu.map_preview(self.screen, map0, 180, 100, scale=5.5)
-        self.menu.map_preview(self.screen, map1, 380, 100, scale=4.5)
-        self.menu.map_preview(self.screen, map2, 170, 206, scale=7)
-        self.menu.map_preview(self.screen, map3, 380, 200, scale=4)
-        self.menu.map_preview(self.screen, map4, 170, 300, scale=5.5)
-        self.menu.map_preview(self.screen, map5, 380, 300, scale=4.5)
-        self.menu.map_preview(self.screen, map6, 170, 400, scale=3.35)
-        self.menu.map_preview(self.screen, map7, 380, 400, scale=2)
+        for i, map in enumerate(self.map_list):
+            self.menu.map_preview(
+                self.screen,
+                map,
+                180 + (i % 2) * 200,
+                50 * (i + 2 - i % 2),
+                scale = 50/map.width
+            )
 
         pygame.display.flip()
 
@@ -170,7 +174,7 @@ class Game:
             self.game_world = GameWorld(self.current_map, self.space, self.sound_player)
             self.renderer = Renderer(self.screen, self.current_map)
 
-            collision_handler = CollisionHandler(self.space, self.game_world, self.sound_player)
+            CollisionHandler(self.space, self.game_world, self.sound_player)
 
         self.input_handler.handle_game(self.game_world)
 
@@ -182,22 +186,27 @@ class Game:
 
         # Post-update and check win condition
         if self.game_world.post_update():
+
             # Update the score by 1, when win
             if self.game_world.get_player_tank().flag:
                 self.game_world.update_scores()
+
+            #if someone else wins, reset the score
             else:
                 self.game_world.reset_score()
             # Reset the map
             self.game_world.reset_map()
 
+            # With world reset we get new map
             self.current_map = self.game_world.current_map
 
+            #Update screen size to the new map
             self.screen = pygame.display.set_mode(
                 self.current_map.rect().size,
                 flags=(pygame.SCALED | pygame.FULLSCREEN),
             )
 
-            self.renderer = Renderer(self.screen, self.current_map)
+            self.renderer.current_map = self.current_map
 
         # -- Update ai
         for ai in self.game_world.ai_list:

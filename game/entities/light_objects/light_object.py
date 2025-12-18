@@ -1,6 +1,6 @@
 import pygame
 from pygame import BLEND_RGB_ADD
-from config.settings import TILE_SIZE
+from settings import TILE_SIZE
 from typing import Tuple
 
 

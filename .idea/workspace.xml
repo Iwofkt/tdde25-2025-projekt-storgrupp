@@ -5,78 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/documentation/filestruct.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/game/utils/sound_player.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/sounds/theme.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/tdde25-2025-projekt-storgrupp-4-01.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tdde25-2025-projekt-storgrupp-4-01.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Examples/Basics.py" beforeDir="false" afterPath="$PROJECT_DIR$/examples/Basics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Examples/Bouncing_balls.py" beforeDir="false" afterPath="$PROJECT_DIR$/examples/Bouncing_balls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Examples/Collisions.py" beforeDir="false" afterPath="$PROJECT_DIR$/examples/Collisions.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Examples/breakout.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base.kra" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base.kra" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_blue.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_blue.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_gray.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_gray.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_orange.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_orange.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_red.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_red.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_white.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_white.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/base_yellow.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/base_yellow.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/bullet.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/bullet.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/explosion.kra" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/explosion.kra" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/explosion.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/explosion.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/flag.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/flag.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/grass.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/grass.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/metalbox.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/metalbox.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/rockbox.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/rockbox.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank.kra" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank.kra" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_blue.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_blue.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_gray.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_gray.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_orange.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_orange.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_red.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_red.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_white.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_white.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/tank_yellow.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/tank_yellow.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/data/woodbox.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/sprites/woodbox.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ctfREADME.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/.obsidian/app.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/.obsidian/appearance.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/.obsidian/core-plugins.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/.obsidian/workspace.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/Implementations.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/Understanding the files.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/revision.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/todo.md" beforeDir="false" afterPath="$PROJECT_DIR$/documentation/todo.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/documentation/tutorial_implementation.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/menu.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/menu.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_object.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/game_physics_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/game_physics_object.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/base.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/flag.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/flag.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/game_visible_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/game_visible_object.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/light_objects/circle_light.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/light_objects/circle_light.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/light_objects/light_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/light_objects/light_object.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/light_objects/rectangle_light.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/light_objects/rectangle_light.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/particles.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/particles.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/examples/raycasting_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/entities/static_barrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/static_barrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/button.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/button.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/highscore.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/highscore.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/input_field.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/input_field.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/score.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/score.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/text_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/text_objects/text_object.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/button.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/button.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/input_field.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/input_field.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/maps/map.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/maps/map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/maps/tilemaps.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/maps/tilemaps.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/utils/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/ai.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/utils/collision_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/collision_handler.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/utils/image_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/image_loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/input_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/input_handler.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/utils/renderer.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/renderer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/game/utils/sound_player.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/sound_player.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,37 +62,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.Basics.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Bouncing_balls.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Collisions.executor&quot;: &quot;Run&quot;,
-    &quot;Python.breakout.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ctf.executor&quot;: &quot;Run&quot;,
-    &quot;Python.highscore.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;/home/simon/.local/share/JetBrains/PyCharmCE2025.2/Shell Script/shellcheck&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/simon/Developer/School/compare/tdde25-2025-projekt-storgrupp-4-01&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.ctf.executor": "Run",
+    "Python.game.executor": "Run",
+    "Python.highscore.executor": "Run",
+    "Python.image_loader.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.map.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHELLCHECK.PATH": "/home/simon/.local/share/JetBrains/PyCharmCE2025.2/Shell Script/shellcheck",
+    "git-widget-placeholder": "dev",
+    "last_opened_file_path": "/Users/simon/Developer/Linköping/TDDE25/tdde25-2025-projekt-storgrupp-4-01/assets/sounds",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/assets/sounds" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/examples" />
-      <recent name="$PROJECT_DIR$/assets" />
+      <recent name="$PROJECT_DIR$/game/entities" />
       <recent name="$PROJECT_DIR$" />
-      <recent name="$PROJECT_DIR$/game" />
-      <recent name="$PROJECT_DIR$/game/utils" />
     </key>
   </component>
   <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
-      <module name="tdde25-2025-projekt-storgrupp-4-01" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -144,10 +98,22 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.10 (tdde25-2025-projekt-storgrupp-4-01)" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
+      <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <EXTENSION ID="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </EXTENSION>
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -161,7 +127,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-ce3d9afa04ac-ba05f1cad1b1-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-242.20224.347" />
+        <option value="bundled-python-sdk-dfff61a61320-9cdd278e9d02-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-251.25410.159" />
       </set>
     </attachedChunks>
   </component>

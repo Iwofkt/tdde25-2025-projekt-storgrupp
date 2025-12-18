@@ -2,7 +2,7 @@ from game.entities.game_objects.game_physics_objects.game_physics_object import 
     GamePhysicsObject,
 )
 from game.utils import image_loader
-from config.settings import COLLISION_TYPE
+from settings import COLLISION_TYPE
 import pygame
 import pymunk
 from typing import Optional

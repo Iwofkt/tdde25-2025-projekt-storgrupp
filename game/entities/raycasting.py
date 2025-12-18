@@ -1,12 +1,14 @@
 import pygame
 from pygame import BLEND_RGB_ADD
-import config.settings as settings
+import settings as settings
 import math
 import pymunk
 
 
 class Raycasting:
-    """Implements raycasting fog of war with proper collision detection"""
+    """
+    Implements raycasting fog of war with proper collision detection
+    """
 
     def __init__(self, current_map, player_tank, space):
         # store map and player
@@ -43,7 +45,9 @@ class Raycasting:
         self.owner = player_tank
 
     def create_cone_shape(self, light_points, player_tile_x, player_tile_y):
-        """Create a polygon shape that matches the light cone"""
+        """
+        Create a polygon shape that matches the light cone
+        """
 
         # Remove old shape if it exists
         if self.shape and self.shape in self.space.shapes:
@@ -83,24 +87,15 @@ class Raycasting:
         # Add the light points to create the cone
         vertices.extend(relative_points)
 
-        # Try to create the polygon
-        try:
-            # Create the polygon shape
-            self.shape = pymunk.Poly(self.body, vertices)
-            self.shape.sensor = True  # Make it a sensor
-            self.shape.collision_type = settings.COLLISION_TYPE["raycast"]
-            self.shape.data = {"owner": self.owner}  # Store owner reference
 
-            # Add to space - body is already in space
-            self.space.add(self.shape)
+        # Create the polygon shape
+        self.shape = pymunk.Poly(self.body, vertices)
+        self.shape.sensor = True  # Make it a sensor
+        self.shape.collision_type = settings.COLLISION_TYPE["raycast"]
+        self.shape.data = {"owner": self.owner}  # Store owner reference
 
-            # Debug
-            # print(f"Created cone shape with {len(vertices)} vertices, angle: {math.degrees(current_angle)}°")
-
-        except Exception as e:
-            print(f"Failed to create cone shape: {e}")
-            # Fallback to a pre-rotated triangle
-            self.create_fallback_shape()
+        # Add to space - body is already in space
+        self.space.add(self.shape)
 
     def create_fallback_shape(self):
         """Create a simple triangle shape as fallback"""

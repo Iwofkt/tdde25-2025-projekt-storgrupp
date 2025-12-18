@@ -2,7 +2,7 @@ from game.entities.game_objects.game_visible_objects.game_visible_object import 
     GameVisibleObject,
 )
 from game.utils import image_loader
-from config.settings import TILE_SIZE
+from settings import TILE_SIZE
 from typing import Any
 
 

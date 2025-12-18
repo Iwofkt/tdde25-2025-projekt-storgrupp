@@ -46,7 +46,9 @@ class Ai:
         self.update_grid_pos()
 
     def update_grid_pos(self) -> None:
-        """Uppdatera grid‑position baserat på tankens nuvarande position."""
+        """
+        Uppdatera grid‑position baserat på tankens nuvarande position.
+        """
         self.grid_pos: pymunk.Vec2d = self.get_tile_of_position(self.tank.body.position)
 
     def decide(self) -> None:
@@ -183,8 +185,10 @@ class Ai:
                 self.game_objects_list.append(bullet)
 
     def _find_shortest_path(self) -> Deque[pymunk.Vec2d]:
-        """Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål."""
-        start = self.grid_pos
+        """
+        Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål.
+        """
+        start = self.grid_posa
         target = self.get_target_tile()
         queue: Deque[tuple[pymunk.Vec2d, list[pymunk.Vec2d]]] = deque(
             [(start, [start])]

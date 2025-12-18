@@ -1,6 +1,5 @@
 import pymunk
-from config.settings import COLLISION_TYPE
-from typing import Tuple
+from settings import COLLISION_TYPE
 
 
 class StaticBarrier:

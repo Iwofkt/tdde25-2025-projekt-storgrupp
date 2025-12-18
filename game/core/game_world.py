@@ -8,7 +8,7 @@ import math
 import random
 from typing import Any
 
-import config.settings as settings
+import settings as settings
 from game.entities import (
     light_object,
     rectangle_light,
@@ -56,6 +56,8 @@ class GameWorld:
         self.flag_inst: Any = None
         self.raycasting: Any = None
         self.create_world()
+
+        self.sound_player.play_theme("theme.mp3")
 
     def create_world(self):
         """

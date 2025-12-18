@@ -14,7 +14,7 @@ class SoundPlayer:
         for i in range(8):
             self.channels.append(pygame.mixer.Channel(i))
 
-    def play(self, sound_name: str, volume: float = 1.0) -> bool:
+    def play(self, sound_name: str, volume: float = 0.6) -> bool:
         """
         Play a sound by filename. Looks in assets/sounds/
 
@@ -46,6 +46,17 @@ class SoundPlayer:
                 return True
 
         # If all channels are busy, use the first one (it will interrupt)
-        self.channels[0].play(sound)
-        self.channels[0].set_volume(volume)
+        self.channels[1].play(sound)
+        self.channels[1].set_volume(volume)
         return True
+
+    def play_theme(self, sound_name: str, volume: float = 0.5):
+        if sound_name in self.sounds:
+            sound = self.sounds[sound_name]
+        else:
+            sound_path = os.path.join(self.base_path, sound_name)
+            sound = pygame.mixer.Sound(sound_path)
+            self.sounds[sound_name] = sound # Cache
+
+        self.channels[0].play(sound, loops=-1)
+        self.channels[0].set_volume(volume)

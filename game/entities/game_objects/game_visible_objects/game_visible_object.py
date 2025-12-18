@@ -1,3 +1,4 @@
+import settings
 from game.entities.game_objects.game_object import GameObject
 import pymunk
 from game.utils import image_loader
@@ -9,7 +10,7 @@ def physics_to_display(
     x: Union[float, pymunk.Vec2d]
 ) -> Union[float, pymunk.Vec2d]:
     """Convert physics coordinates to display coordinates (pixels)."""
-    return x * image_loader.TILE_SIZE
+    return x * settings.TILE_SIZE
 
 
 class GameVisibleObject(GameObject):

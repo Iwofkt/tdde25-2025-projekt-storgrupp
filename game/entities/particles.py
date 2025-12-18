@@ -4,7 +4,7 @@ import pymunk
 import random
 from pygame import BLEND_RGB_ADD
 
-import config.settings as settings
+import settings as settings
 from typing import Tuple
 
 

@@ -5,8 +5,6 @@ Graphics assets for the game - LAZY LOADING VERSION
 import pygame
 import os
 from typing import List
-from config.settings import TILE_SIZE
-
 
 # Go up 2 levels from game/utils/ to get to project root
 main_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

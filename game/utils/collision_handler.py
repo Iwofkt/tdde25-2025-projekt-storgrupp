@@ -1,7 +1,7 @@
 import pymunk
 from typing import Any, Optional
 
-from config.settings import COLLISION_TYPE
+from settings import COLLISION_TYPE
 
 
 class CollisionHandler:
@@ -19,12 +19,12 @@ class CollisionHandler:
 
         # Map of what should happen when a bullet hits each type
         bullet_collision_map = {
-            COLLISION_TYPE["wooden_box"]: self.handle_bullet_hits_breakable,
-            COLLISION_TYPE["stone_box"]: self.handle_bullet_hits_solid,
-            COLLISION_TYPE["metal_box"]: self.handle_bullet_hits_solid,
-            COLLISION_TYPE["barrier"]: self.handle_bullet_hits_solid,
+            COLLISION_TYPE["wooden_box"]: self.handle_bullet_hits_wood,
+            COLLISION_TYPE["stone_box"]: self.handle_bullet_hits_stone,
+            COLLISION_TYPE["metal_box"]: self.handle_bullet_hits_metal,
+            COLLISION_TYPE["barrier"]: self.handle_bullet_hits_stone,
             COLLISION_TYPE["player"]: self.handle_bullet_hits_player,
-            COLLISION_TYPE["bullet"]: self.handle_bullet_hits_breakable,
+            COLLISION_TYPE["bullet"]: self.handle_bullet_hits_bullet,
         }
 
         # Register handlers
@@ -76,7 +76,23 @@ class CollisionHandler:
         if list_ref and obj in list_ref:
             list_ref.remove(obj)
 
-    def handle_bullet_hits_breakable(self, arb, space, data):
+    def handle_bullet_hits_bullet(self, arb, space, data):
+        """
+        Bullet destroys wooden box and itself.
+        """
+        bullet_shape, break_shape = self.get_bullet_and_other(arb)
+
+        bullet = bullet_shape.parent
+        breakable = break_shape.parent
+
+        self.game_world.obj_hit(breakable, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
+        self.safe_remove(bullet, self.game_world.game_objects_list)
+        self.safe_remove(breakable, self.game_world.game_objects_list)
+        self.safe_remove(breakable, self.game_world.boxes_list)
+
+        return True
+
+    def handle_bullet_hits_wood(self, arb, space, data):
         """
         Bullet destroys wooden box and itself.
         """
@@ -93,7 +109,7 @@ class CollisionHandler:
 
         return True
 
-    def handle_bullet_hits_solid(self, arb, space, data):
+    def handle_bullet_hits_metal(self, arb, space, data):
         """
         Bullet is destroyed.
         """
@@ -104,6 +120,19 @@ class CollisionHandler:
         self.game_world.obj_hit(bullet, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
         self.safe_remove(bullet, self.game_world.game_objects_list)
         self.sound_player.play("metal_hit.mp3")
+        return True
+
+    def handle_bullet_hits_stone(self, arb, space, data):
+        """
+        Bullet is destroyed.
+        """
+        bullet_shape, _ = self.get_bullet_and_other(arb)
+        bullet = bullet_shape.parent
+
+        self.game_world.obj_hit(bullet, ((10, 20), (10, 20), (5, 10)), (1, 1), 4, 1)
+        self.game_world.obj_hit(bullet, ((10, 200), (10, 200), (0, 0)), (1, 1), 5, 1)
+        self.safe_remove(bullet, self.game_world.game_objects_list)
+        self.sound_player.play("stone_hit.mp3")
         return True
 
     def handle_bullet_hits_player(self, arb, space, data):

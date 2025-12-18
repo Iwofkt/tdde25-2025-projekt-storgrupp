@@ -1,6 +1,7 @@
 import pygame
 from typing import Any, Iterable, List
 
+import settings
 from game.utils import image_loader
 
 
@@ -24,7 +25,7 @@ class Renderer:
             for y in range(self.current_map.height):
                 background.blit(
                     image_loader.get_grass(),
-                    (x * image_loader.TILE_SIZE, y * image_loader.TILE_SIZE),
+                    (x * settings.TILE_SIZE, y * settings.TILE_SIZE),
                 )
 
         return background

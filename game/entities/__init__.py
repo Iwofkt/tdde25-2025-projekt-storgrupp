@@ -14,7 +14,7 @@ from game.entities.game_objects.game_visible_objects import (
     base,
     flag,
 )
-from game.entities.raycasting import raycasting
+from game.entities import raycasting
 
 # Define what's available when someone imports from entities
 __all__ = [
@@ -25,7 +25,6 @@ __all__ = [
     "game_physics_object",
     "bullet",
     "light_object",
-    "rectangle_light",
     "circle_light",
     "text_object",
     "score",

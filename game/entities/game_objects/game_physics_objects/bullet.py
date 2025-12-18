@@ -1,5 +1,5 @@
 import pymunk
-import config.settings as settings
+import settings as settings
 from typing import Optional
 
 from game.entities.game_objects.game_physics_objects.game_physics_object import (

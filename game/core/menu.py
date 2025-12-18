@@ -1,8 +1,8 @@
 import pygame
 from typing import Any
 
-from config import settings
-from game.entities.text_objects import button, input_field
+import settings
+from game.entities import button, input_field
 
 
 class Menu:

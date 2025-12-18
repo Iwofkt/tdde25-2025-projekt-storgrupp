@@ -1,3 +1,4 @@
+import settings
 from game.entities.game_objects.game_object import GameObject
 from game.utils import image_loader
 import pymunk
@@ -15,7 +16,7 @@ def physics_to_display(
 
     Supports both scalar and Vec2d inputs.
     """
-    return x * image_loader.TILE_SIZE
+    return x * settings.TILE_SIZE
 
 
 class GamePhysicsObject(GameObject):
@@ -46,8 +47,8 @@ class GamePhysicsObject(GameObject):
 
         # Half dimensions of the object converted from screen coordinates
         # to physics coordinates
-        half_width = 0.5 * self.sprite.get_width() / image_loader.TILE_SIZE
-        half_height = 0.5 * self.sprite.get_height() / image_loader.TILE_SIZE
+        half_width = 0.5 * self.sprite.get_width() / settings.TILE_SIZE
+        half_height = 0.5 * self.sprite.get_height() / settings.TILE_SIZE
 
         # Physical objects have a rectangular shape; the points correspond
         # to the corners of that rectangle.
