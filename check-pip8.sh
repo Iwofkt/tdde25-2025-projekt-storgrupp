@@ -1,1 +1,1 @@
-find -name '*.py' -not -path "./ctf-env/*" -exec pycodestyle --ignore=E501 {} \;
+find -name '*.py' -not -path "./.venv*" -exec pycodestyle --ignore=E501 {} \;

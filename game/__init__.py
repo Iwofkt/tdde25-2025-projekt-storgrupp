@@ -1,7 +1,7 @@
 from .utils.collision_handler import CollisionHandler
 from .utils.input_handler import InputHandler
 from .utils.renderer import Renderer
-from .maps import (map, tilemaps)
+from .maps import tilemaps
 
 from .entities import (
     static_barrier,
@@ -18,6 +18,7 @@ from .entities import (
 )
 
 __all__ = [
+    "tilemaps",
     "CollisionHandler",
     "InputHandler",
     "Renderer",

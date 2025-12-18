@@ -60,8 +60,7 @@ class Ai:
         """Generator för rörelse över tiles mot mål."""
         while True:
             if not self.path or (
-                self.tank.flag
-                and (self.path and self.path[-1] != self.get_target_tile())
+                self.tank.flag and (self.path and self.path[-1] != self.get_target_tile())
             ):
                 self.path = self._find_shortest_path()
             if not self.path:
@@ -115,10 +114,7 @@ class Ai:
                                 target_angle, current_angle
                             )
 
-                            if (
-                                abs(angle_diff) <= MIN_ANGLE_DIF
-                                or direction_vec.length <= 0.01
-                            ):
+                            if abs(angle_diff) <= MIN_ANGLE_DIF or direction_vec.length <= 0.01:
                                 break
                             yield
 
@@ -188,7 +184,7 @@ class Ai:
         """
         Bredd‑först‑sökning för att hitta kortast väg i tile‑grid från nuvarande till mål.
         """
-        start = self.grid_posa
+        start = self.grid_pos
         target = self.get_target_tile()
         queue: Deque[tuple[pymunk.Vec2d, list[pymunk.Vec2d]]] = deque(
             [(start, [start])]

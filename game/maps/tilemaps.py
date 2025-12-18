@@ -205,5 +205,6 @@ map7 = Map(
     [13.5, 13.5],
 )
 
+
 def get_map_list():
     return [map0, map1, map2, map3, map4, map5, map6, map7]

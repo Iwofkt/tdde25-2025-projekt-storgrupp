@@ -106,6 +106,7 @@ class CollisionHandler:
         self.safe_remove(bullet, self.game_world.game_objects_list)
         self.safe_remove(breakable, self.game_world.game_objects_list)
         self.safe_remove(breakable, self.game_world.boxes_list)
+        self.sound_player.play("wood_hit.mp3")
 
         return True
 

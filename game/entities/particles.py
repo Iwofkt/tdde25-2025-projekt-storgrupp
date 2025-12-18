@@ -71,10 +71,8 @@ class Particle:
     def _get_blit_position(self) -> Tuple[float, float]:
         """Convert pymunk coords (in tiles) to screen coords (in pixels)."""
         return (
-            self.body.position.x * settings.TILE_SIZE
-            - self.surface.get_width() / 2,
-            self.body.position.y * settings.TILE_SIZE
-            - self.surface.get_height() / 2,
+            self.body.position.x * settings.TILE_SIZE - self.surface.get_width() / 2,
+            self.body.position.y * settings.TILE_SIZE - self.surface.get_height() / 2,
         )
 
     def rand_velocity(self) -> None:

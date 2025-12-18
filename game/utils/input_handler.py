@@ -1,5 +1,5 @@
 import pygame
-from typing import Any, Dict, Optional
+from typing import Dict
 from pygame.locals import (
     K_UP,
     K_DOWN,
@@ -15,7 +15,6 @@ from pygame.locals import (
     K_s,
     K_d,
 )
-
 
 
 class InputHandler:

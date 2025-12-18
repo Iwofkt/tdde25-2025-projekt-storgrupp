@@ -126,13 +126,13 @@ class Tank(GamePhysicsObject):
             else:
                 # AI scaling applied
                 self.max_speed = (
-                        settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
+                    settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
                 )
                 self.TANK_ACCELERATION = (
-                        settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+                    settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
                 )
                 self.bullet_speed = (
-                        settings.BULLET_SPEED * settings.AI_DIFFICULTY
+                    settings.BULLET_SPEED * settings.AI_DIFFICULTY
                 )
 
     def try_grab_flag(self, flag) -> None:
@@ -153,8 +153,7 @@ class Tank(GamePhysicsObject):
         start position.
         """
         return (
-            self.flag is not None
-            and (self.start_position - self.body.position).length < 0.2
+            self.flag is not None and (self.start_position - self.body.position).length < 0.2
         )
 
     def shoot(self, space: pymunk.Space) -> Optional[Bullet]:
@@ -207,13 +206,13 @@ class Tank(GamePhysicsObject):
                 self.bullet_speed = settings.BULLET_SPEED
             else:
                 self.max_speed = (
-                        settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
+                    settings.TANK_NORMAL_MAX_SPEED * settings.AI_DIFFICULTY
                 )
                 self.TANK_ACCELERATION = (
-                        settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
+                    settings.TANK_ACCELERATION * settings.AI_DIFFICULTY
                 )
                 self.bullet_speed = (
-                        settings.BULLET_SPEED * settings.AI_DIFFICULTY
+                    settings.BULLET_SPEED * settings.AI_DIFFICULTY
                 )
             if self.ai:
                 self.ai.reset()

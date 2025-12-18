@@ -1,8 +1,7 @@
 import pygame
 import pymunk
-from pygame.transform import scale
 
-import settings as settings
+import settings
 from .game_world import GameWorld
 
 from game import (
@@ -137,7 +136,7 @@ class Game:
         # get the action the mouse is executing
         action = self.menu.detect_map_action(mouse_pos, mouse_pressed)
 
-        #if the action is to click a map set current map to the chosen map
+        # If the action is to click a map set current map to the chosen map
         # and start the game else set the current state to the action
         # (used to go back to menu)
         if action:
@@ -157,7 +156,7 @@ class Game:
                 map,
                 180 + (i % 2) * 200,
                 50 * (i + 2 - i % 2),
-                scale = 50/map.width
+                scale=50 / map.width
             )
 
         pygame.display.flip()
@@ -191,7 +190,7 @@ class Game:
             if self.game_world.get_player_tank().flag:
                 self.game_world.update_scores()
 
-            #if someone else wins, reset the score
+            # If someone else wins, reset the score
             else:
                 self.game_world.reset_score()
             # Reset the map
@@ -200,7 +199,7 @@ class Game:
             # With world reset we get new map
             self.current_map = self.game_world.current_map
 
-            #Update screen size to the new map
+            # Update screen size to the new map
             self.screen = pygame.display.set_mode(
                 self.current_map.rect().size,
                 flags=(pygame.SCALED | pygame.FULLSCREEN),

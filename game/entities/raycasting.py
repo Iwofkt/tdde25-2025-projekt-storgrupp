@@ -87,7 +87,6 @@ class Raycasting:
         # Add the light points to create the cone
         vertices.extend(relative_points)
 
-
         # Create the polygon shape
         self.shape = pymunk.Poly(self.body, vertices)
         self.shape.sensor = True  # Make it a sensor

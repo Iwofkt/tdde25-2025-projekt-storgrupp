@@ -1,6 +1,5 @@
 import pygame
 import os
-from typing import Optional
 
 
 class SoundPlayer:
@@ -56,7 +55,7 @@ class SoundPlayer:
         else:
             sound_path = os.path.join(self.base_path, sound_name)
             sound = pygame.mixer.Sound(sound_path)
-            self.sounds[sound_name] = sound # Cache
+            self.sounds[sound_name] = sound  # Cache
 
         self.channels[0].play(sound, loops=-1)
         self.channels[0].set_volume(volume)
