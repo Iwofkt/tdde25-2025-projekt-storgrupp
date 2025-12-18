@@ -13,7 +13,7 @@ class SoundPlayer:
         for i in range(8):
             self.channels.append(pygame.mixer.Channel(i))
 
-    def play(self, sound_name: str, volume: float = 0.6) -> bool:
+    def play(self, sound_name: str, volume: float = 0.4) -> bool:
         """
         Play a sound by filename. Looks in assets/sounds/
 
@@ -49,7 +49,7 @@ class SoundPlayer:
         self.channels[1].set_volume(volume)
         return True
 
-    def play_theme(self, sound_name: str, volume: float = 0.5):
+    def play_theme(self, sound_name: str, volume: float = 0.8):
         if sound_name in self.sounds:
             sound = self.sounds[sound_name]
         else:

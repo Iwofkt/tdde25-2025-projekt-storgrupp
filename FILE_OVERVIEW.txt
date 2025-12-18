@@ -1,0 +1,422 @@
+FILE OVERVIEW (generated)
+Date: 2025-12-15
+Scope: All project files EXCEPT: .git/*, ctf-env/*, */__pycache__/*, .gitignore, README.md, check-pip8.sh
+
+How the program starts (main call chain)
+- main.py
+  - imports `Game` from `game.core.game`
+  - creates `Game()` and calls `game.run()`
+
+- game/core/game.py (class `Game`)
+  - owns the main loop and high-level states: MENU / SETTINGS / MAP_SELECTOR / GAME
+  - initializes pygame window + physics space + input + sound + menu
+  - in GAME state it creates:
+    - `GameWorld(current_map, space, sound_player)` from `game/core/game_world.py`
+    - `Renderer(screen, current_map)` from `game/utils/renderer.py`
+    - `CollisionHandler(space, game_world, sound_player)` from `game/utils/collision_handler.py`
+  - each frame:
+    - `InputHandler.handle_*` processes pygame events and controls player tank
+    - `GameWorld.update_physics()` updates entities (tank movement, particles)
+    - `space.step()` advances pymunk physics
+    - `GameWorld.post_update()` handles flag pickup + win condition
+    - AI tanks: `Ai.decide()` called for each AI
+    - `Renderer.render(...)` draws everything (map background, objects, lights, UI text)
+
+Notes about “how main calls them” wording
+- Some modules are reached directly from `main.py` (only `Game`).
+- Most modules are reached indirectly via imports and object creation inside `Game` and `GameWorld`.
+
+================================================================================
+
+.idea/
+
+- .idea/inspectionProfiles/profiles_settings.xml
+  - JetBrains/IDEA project configuration (inspection profile settings).
+  - Not used by the runtime program.
+
+- .idea/misc.xml
+  - IDE project metadata.
+  - Not used by the runtime program.
+
+- .idea/tdde25-2025-projekt-storgrupp-4-01.iml
+  - IDEA module file.
+  - Not used by the runtime program.
+
+- .idea/vcs.xml
+  - IDE VCS mapping.
+  - Not used by the runtime program.
+
+- .idea/workspace.xml
+  - IDE workspace state (local).
+  - Not used by the runtime program.
+
+================================================================================
+
+__pycache__/
+
+NOTE: You asked to exclude pycache, but the filtered list still contained these files at repo-root.
+They are compiled bytecode artifacts and never imported directly.
+
+- __pycache__/ai.cpython-311.pyc
+  - Compiled bytecode cache.
+  - Not used directly by the program.
+
+- __pycache__/gameobjects.cpython-311.pyc
+  - Compiled bytecode cache.
+  - Not used directly by the program.
+
+- __pycache__/images.cpython-311.pyc
+  - Compiled bytecode cache.
+  - Not used directly by the program.
+
+- __pycache__/main.cpython-311.pyc
+  - Compiled bytecode cache.
+  - Not used directly by the program.
+
+- __pycache__/maps.cpython-311.pyc
+  - Compiled bytecode cache.
+  - Not used directly by the program.
+
+================================================================================
+
+assets/
+
+- assets/__init__.py
+  - Marks `assets` as a Python package (empty).
+  - Not imported by the runtime logic.
+
+assets/sounds/
+
+- assets/sounds/death.mp3
+  - Sound effect played when a tank is killed (via `SoundPlayer.play()` in `tank.reset()` collision flow).
+  - Reached from `Game` → `SoundPlayer` → `CollisionHandler.handle_bullet_hits_player()`.
+
+- assets/sounds/gunshot.mp3
+  - Sound effect for shooting.
+  - Reached from `Game` → `InputHandler` → `Tank.shoot()` → `SoundPlayer.play()`.
+
+- assets/sounds/metal_hit.mp3
+  - Sound effect for bullet impacting solid objects.
+  - Reached from `CollisionHandler.handle_bullet_hits_solid()`.
+
+assets/sprites/
+
+- assets/sprites/base.kra
+  - Krita source file for base sprite.
+  - Not used at runtime.
+
+- assets/sprites/base_blue.png
+- assets/sprites/base_gray.png
+- assets/sprites/base_orange.png
+- assets/sprites/base_red.png
+- assets/sprites/base_white.png
+- assets/sprites/base_yellow.png
+  - Base image variants used for team/player bases.
+  - Loaded lazily via `game/utils/image_loader.py:get_bases()` and used when `GameWorld` creates `Base` objects.
+
+- assets/sprites/bullet.png
+  - Bullet sprite.
+  - Loaded via `image_loader.get_bullet()` and used by `Tank.shoot()` to create `Bullet`.
+
+- assets/sprites/explosion.kra
+  - Krita source file for explosion sprite.
+  - Not used at runtime.
+
+- assets/sprites/explosion.png
+  - Explosion sprite (currently loaded by `image_loader.get_explosion()`, but not obviously used in the core flow).
+  - Potentially for future particle/explosion effects.
+
+- assets/sprites/flag.png
+  - Flag icon.
+  - Loaded via `image_loader.get_flag()`; used by `game/entities/game_objects/game_visible_objects/flag.py:Flag`.
+
+- assets/sprites/grass.png
+  - Grass tile sprite.
+  - Loaded via `image_loader.get_grass()`; used by `Renderer` to build background.
+
+- assets/sprites/metalbox.png
+- assets/sprites/rockbox.png
+- assets/sprites/woodbox.png
+  - Box sprites.
+  - Loaded via `image_loader.get_*box()`; used by `Box` objects created by `GameWorld._create_boxes()`.
+
+- assets/sprites/tank.kra
+  - Krita source file for tank sprite.
+  - Not used at runtime.
+
+- assets/sprites/tank_blue.png
+- assets/sprites/tank_gray.png
+- assets/sprites/tank_orange.png
+- assets/sprites/tank_red.png
+- assets/sprites/tank_white.png
+- assets/sprites/tank_yellow.png
+  - Tank sprite variants.
+  - Loaded via `image_loader.get_tanks()`; used by `GameWorld._create_tanks()`.
+
+================================================================================
+
+config/
+
+- config/__init__.py
+  - Marks `config` as a package (empty).
+  - Indirectly used because modules import `config.settings`.
+
+- config/settings.py
+  - Global constants and runtime-tunable settings.
+  - Imported by many modules (`Game`, `GameWorld`, raycasting, tank, etc.).
+  - Some values are edited at runtime by the Settings menu in `Game.run_settings()`.
+
+================================================================================
+
+documentation/
+
+- documentation/filestruct.md
+  - Human-written overview of the folder structure.
+  - Not used at runtime.
+
+- documentation/todo.md
+  - Project TODO notes.
+  - Not used at runtime.
+
+================================================================================
+
+examples/
+
+- examples/Basics.py
+  - Standalone pygame+pymunk demo showing fixed-timestep stepping and a falling ball.
+  - Not imported by main program.
+
+- examples/Bouncing_balls.py
+  - Standalone pymunk bouncing balls demo.
+  - Not imported by main program.
+
+- examples/Collisions.py
+  - Standalone collision handler demo for pymunk.
+  - Not imported by main program.
+
+- examples/raycasting_test.py
+  - Standalone raycasting shadows demonstration (not using the main game architecture).
+  - Not imported by main program.
+
+================================================================================
+
+game/
+
+- game/__init__.py
+  - Marks `game` as a package (empty).
+  - Enables `from game.core.game import Game` etc.
+
+
+game/core/
+
+- game/core/__init__.py
+  - Marks `game.core` as a package (empty).
+
+- game/core/game.py
+  - High-level application controller (`Game`).
+  - Called directly by `main.py`.
+  - Creates and orchestrates the `Menu`, `GameWorld`, `Renderer`, `InputHandler`, `CollisionHandler`, and AI updates.
+
+- game/core/game_world.py
+  - `GameWorld` builds and owns all entities in the current map:
+    tanks, boxes, bases, flag, lights, text UI, particles, barriers, raycasting cone.
+  - Created by `Game.run_game()`.
+  - Called each frame via `update_physics()` and `post_update()`.
+
+- game/core/menu.py
+  - Menu-layer UI: buttons + input fields; draws menus and detects actions.
+  - Created by `Game.__init__`, called by `Game.run_menu()`, `Game.run_settings()`, `Game.run_map_selector()`.
+
+================================================================================
+
+game/data/
+
+- game/data/highscore.txt
+  - Persistent storage for the highscore.
+  - Read/written by `game/entities/text_objects/highscore.py:Highscore`.
+
+================================================================================
+
+game/entities/
+
+- game/entities/__init__.py
+  - Convenience re-exports (`__all__`) so `from game.entities import tank, box, ...` works.
+  - Used by `GameWorld` to import many entity modules.
+
+- game/entities/particles.py
+  - Particle system used for dust and impact effects.
+  - Called by `GameWorld._create_dust()` and `GameWorld.obj_hit()`.
+
+- game/entities/static_barrier.py
+  - Defines `StaticBarrier` (pymunk segment walls) that bound the map.
+  - Created by `GameWorld._create_static_barriers()`.
+
+
+game/entities/raycasting/
+
+- game/entities/raycasting/raycasting.py
+  - `Raycasting` draws the fog-of-war cone and creates a matching sensor shape in pymunk.
+  - Added to `GameWorld.lights_list` so `Renderer` calls `Raycasting.update_screen()` every frame.
+  - Also interacts with `CollisionHandler` via collision type `raycast` to reveal AI tanks.
+
+
+game/entities/game_objects/
+
+- game/entities/game_objects/__init__.py
+  - Package marker (empty).
+
+- game/entities/game_objects/game_object.py
+  - Base class `GameObject` with shared sprite rendering logic.
+  - Subclassed by visible objects and physics objects.
+
+
+game/entities/game_objects/game_physics_objects/
+
+- game/entities/game_objects/game_physics_objects/__init__.py
+  - Package marker (empty).
+
+- game/entities/game_objects/game_physics_objects/game_physics_object.py
+  - Base class combining `GameObject` with a pymunk body/shape.
+  - Used by `Tank`, `Box`, `Bullet`.
+
+- game/entities/game_objects/game_physics_objects/tank.py
+  - Implements `Tank`: movement, rotation, shooting cooldown, flag pickup logic, and respawn protection.
+  - Created by `GameWorld._create_tanks()`.
+  - Controlled by `InputHandler` (player) and `Ai` (CPU tanks).
+
+- game/entities/game_objects/game_physics_objects/bullet.py
+  - Bullet projectile; moves at fixed speed along its orientation.
+  - Created by `Tank.shoot()` then added to world via `GameWorld.add_bullet()`.
+  - Collisions handled by `CollisionHandler`.
+
+- game/entities/game_objects/game_physics_objects/box.py
+  - Box (rock/wood/metal) with collision types and destructible behaviour.
+  - Created by `GameWorld._create_boxes()`.
+
+
+game/entities/game_objects/game_visible_objects/
+
+- game/entities/game_objects/game_visible_objects/__init__.py
+  - Package marker (empty).
+
+- game/entities/game_objects/game_visible_objects/game_visible_object.py
+  - Base for visible-only objects (no physics body), storing x/y/orientation.
+  - Used by `Flag` and `Base`.
+
+- game/entities/game_objects/game_visible_objects/flag.py
+  - Flag object; can follow the carrying tank and move its linked light.
+  - Created by `GameWorld._create_flag()`.
+
+- game/entities/game_objects/game_visible_objects/base.py
+  - Base tile/marker for spawn points.
+  - Created by `GameWorld._create_base()`.
+
+================================================================================
+
+game/entities/light_objects/
+
+- game/entities/light_objects/__init__.py
+  - Package marker (empty).
+
+- game/entities/light_objects/light_object.py
+  - Base `Light` class with an off-screen surface and a blend mode.
+  - Used for ambient darkness, flag lights, base lights.
+
+- game/entities/light_objects/circle_light.py
+  - `CircleLight` draws a soft radial gradient.
+  - Created by `GameWorld` for bases and flag.
+
+- game/entities/light_objects/rectangle_light.py
+  - `RectangleLight` draws a filled rectangle (used for base darkness overlay).
+  - Created by `GameWorld._create_darkness()`.
+
+================================================================================
+
+game/entities/text_objects/
+
+- game/entities/text_objects/__init__.py
+  - Package marker (empty).
+
+- game/entities/text_objects/text_object.py
+  - Base text UI element with updateable rendered surface.
+  - Used by Score/Highscore.
+
+- game/entities/text_objects/score.py
+  - Tracks and renders current run score; updated when player wins.
+  - Created by `GameWorld._create_text()`, updated via `GameWorld.update_scores()` / `reset_score()`.
+
+- game/entities/text_objects/highscore.py
+  - Tracks and renders persistent highscore; reads/writes `game/data/highscore.txt`.
+  - Created by `GameWorld._create_text()`, updated when score changes.
+
+- game/entities/text_objects/button.py
+  - UI button drawable + click detection.
+  - Used by `Menu` (main menu, settings, map selector).
+
+- game/entities/text_objects/input_field.py
+  - UI input field for numeric settings.
+  - Used by `Menu` settings screen; values applied to `config.settings` in `Game.run_settings()`.
+
+================================================================================
+
+game/maps/
+
+- game/maps/__init__.py
+  - Package marker (empty).
+
+- game/maps/map.py
+  - `Map` data class: size, tile layout, spawn positions, and flag position.
+  - Used throughout `GameWorld` and `Renderer`.
+
+- game/maps/tilemaps.py
+  - Defines several `Map` instances (map0..map7) and `randomMap()`.
+  - `Game` chooses a starting map and `GameWorld.reset_map()` picks a new random one.
+
+================================================================================
+
+game/utils/
+
+- game/utils/__init__.py
+  - Package marker (empty).
+
+- game/utils/helpers.py
+  - Small helper(s), currently `render_text()` used by Menu screens.
+
+- game/utils/image_loader.py
+  - Lazy loads sprites from `assets/sprites` (grass, tanks, boxes, etc.).
+  - Used by `Renderer`, `GameWorld`, and various entities.
+
+- game/utils/sound_player.py
+  - Wraps pygame.mixer with caching and multi-channel playback.
+  - Created in `Game.__init__`, used by `Tank` and `CollisionHandler`.
+
+- game/utils/input_handler.py
+  - Converts pygame events into player tank controls and shooting.
+  - Created by `Game.__init__`, called each frame by `Game.run_*` methods.
+
+- game/utils/renderer.py
+  - Draws the world each frame; builds tiled grass background once per map.
+  - Created by `Game.run_game()`.
+
+- game/utils/collision_handler.py
+  - Registers pymunk collision callbacks for bullets and raycasting.
+  - Created in `Game.run_game()`; modifies world lists and triggers particles/sounds.
+
+- game/utils/ai.py
+  - AI logic for non-player tanks: BFS pathfinding on tile grid + aiming/shooting.
+  - AI instances created in `GameWorld._create_tanks()` for all tanks except player.
+
+================================================================================
+
+Top-level files
+
+- main.py
+  - Program entrypoint; starts `Game`.
+
+- requirements.txt
+  - Python dependencies list for pygame/pymunk/pycodestyle.
+  - Not imported at runtime.
+
+- setup.sh
+  - Shell script to create/activate a virtualenv and install deps.
+  - Not imported at runtime.

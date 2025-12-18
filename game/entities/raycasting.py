@@ -11,7 +11,6 @@ class Raycasting:
     """
 
     def __init__(self, current_map, player_tank, space):
-        # store map and player
         self.current_map = current_map
         self.player_tank = player_tank
         self.space = space
@@ -38,7 +37,6 @@ class Raycasting:
         self.body.angle = player_tank.body.angle  # Set initial angle
         self.space.add(self.body)
 
-        # We'll create the shape dynamically in update_screen
         self.shape = None
 
         # Store owner for collision filtering
@@ -60,7 +58,6 @@ class Raycasting:
         # Get current body angle
         current_angle = self.body.angle
 
-        # Convert light points from pixels to tile coordinates, relative to player
         relative_points = []
         for px, py in light_points:
             # Convert from pixels to tile coordinates
@@ -199,7 +196,7 @@ class Raycasting:
         screen.blit(self.surface, (0, 0), special_flags=BLEND_RGB_ADD)
 
         # Optional: draw the collision shape outline for debugging
-        if False:  # Set to True to enable debug drawing
+        if True:  # Set to True to enable debug drawing
             if self.shape and hasattr(self.shape, "get_vertices"):
                 try:
                     # Get vertices in world coordinates
