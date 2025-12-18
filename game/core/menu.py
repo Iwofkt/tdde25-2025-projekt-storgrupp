@@ -6,7 +6,8 @@ from game.entities import button, input_field
 
 
 class Menu:
-    """UI state for menus, containing buttons and input fields.
+    """
+    UI state for menus, containing buttons and input fields.
 
     The `Menu` object is a lightweight container used by `Game` to render
     and handle input in menu-like states (main menu, settings, map selector).
@@ -15,6 +16,7 @@ class Menu:
     def __init__(self) -> None:
         self.font = pygame.font.SysFont(None, 36)
 
+        # -- MAIN MENU INIT -- #
         # Initialise the main menu buttons
         self.menu_buttons = [
             button.Button("Play", 187, 150, 126, 50, "GAME"),
@@ -22,6 +24,7 @@ class Menu:
             button.Button("Settings", 170, 310, 160, 50, "SETTINGS"),
         ]
 
+        # --SETTINGS INIT -- #
         # Settings buttons and input fields
         self.settings_buttons = [
             button.Button("<-", 30, 30, 50, 50, "MENU"),
@@ -52,6 +55,8 @@ class Menu:
                 placeholder="AI Difficulty",
             ),
         }
+
+        # -- MAP SELECTOR INIT -- #
 
         # Map selector buttons
         self.map_selector_buttons = [

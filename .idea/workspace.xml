@@ -5,34 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e55ca18-af5a-4baf-b541-a8d67e5b2355" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/assets/sounds/theme.mp3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/tdde25-2025-projekt-storgrupp-4-01.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tdde25-2025-projekt-storgrupp-4-01.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/core/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/core/game_world.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/game_world.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game/core/menu.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/core/menu.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/box.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/bullet.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/game_physics_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/game_physics_object.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_physics_objects/tank.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/flag.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/flag.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/game_visible_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/game_objects/game_visible_objects/game_visible_object.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/light_objects/light_object.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/light_objects/light_object.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/particles.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/particles.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/raycasting/raycasting.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/raycasting.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/static_barrier.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/static_barrier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/button.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/button.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/entities/text_objects/input_field.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/entities/input_field.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/maps/map.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/maps/map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/maps/tilemaps.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/maps/tilemaps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/ai.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/collision_handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/collision_handler.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/image_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/image_loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/renderer.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/renderer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game/utils/sound_player.py" beforeDir="false" afterPath="$PROJECT_DIR$/game/utils/sound_player.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
