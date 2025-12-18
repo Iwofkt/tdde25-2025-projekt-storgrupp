@@ -19,9 +19,9 @@ class Menu:
         # -- MAIN MENU INIT -- #
         # Initialise the main menu buttons
         self.menu_buttons = [
-            button.Button("Play", 187, 150, 126, 50, "GAME"),
-            button.Button("Map Selector", 150, 230, 200, 50, "MAP_SELECTOR"),
-            button.Button("Settings", 170, 310, 160, 50, "SETTINGS"),
+            button.Button("Play", 187, 170, 126, 50, "GAME"),
+            button.Button("Map Selector", 150, 250, 200, 50, "MAP_SELECTOR"),
+            button.Button("Settings", 170, 330, 160, 50, "SETTINGS"),
         ]
 
         # --SETTINGS INIT -- #
@@ -76,7 +76,8 @@ class Menu:
         """Draw the main menu (title and main buttons)."""
         from game.utils.helpers import render_text
 
-        render_text(screen, "Capture The Flag", 42, (130, 50), (255, 125, 125))
+        render_text(screen, "SIB", 50, (220, 65), (255, 125, 125))
+        render_text(screen, "Capture The Flag Edition", 30, (130, 110), (255, 255, 255))
         for btn in self.menu_buttons:
             btn.draw(screen, self.font, pygame.mouse.get_pos())
 
@@ -125,7 +126,7 @@ class Menu:
     def draw_map_selector(self, screen: Any) -> None:
         from game.utils.helpers import render_text
 
-        render_text(screen, "Map Selector", 42, (130, 40), (255, 125, 125))
+        render_text(screen, "Map Selector", 42, (155, 40), (255, 255, 255))
         for btn in self.map_selector_buttons:
             btn.draw(screen, self.font, pygame.mouse.get_pos())
 
