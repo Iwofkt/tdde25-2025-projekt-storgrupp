@@ -3,6 +3,7 @@ from typing import Any
 
 import settings
 from game.entities import button, input_field
+from game.utils import image_loader
 
 
 class Menu:
@@ -15,6 +16,9 @@ class Menu:
 
     def __init__(self) -> None:
         self.font = pygame.font.SysFont(None, 36)
+
+        # Load menu background
+        self.background = image_loader.get_menu_background()
 
         # -- MAIN MENU INIT -- #
         # Initialise the main menu buttons
@@ -67,17 +71,21 @@ class Menu:
             button.Button("Map 4", 260, 200, 100, 50, ["GAME", 3]),
             button.Button("Map 5", 50, 300, 100, 50, ["GAME", 4]),
             button.Button("Map 6", 260, 300, 100, 50, ["GAME", 5]),
-            button.Button("Map 7", 50, 400, 100, 50, ["GAME", 6]),
-            button.Button("Map 8", 260, 400, 100, 50, ["GAME", 7]),
+            button.Button("Map 7", 50, 395, 100, 50, ["GAME", 6]),
+            button.Button("Map 8", 260, 395, 100, 50, ["GAME", 7]),
         ]
 
     # --- Main menu helpers
     def draw_main_menu(self, screen: Any) -> None:
         """Draw the main menu (title and main buttons)."""
+        # draw background stretched to the screen size if available
+        if getattr(self, "background", None) is not None:
+            bg = pygame.transform.scale(self.background, screen.get_size())
+            screen.blit(bg, (0, 0))
         from game.utils.helpers import render_text
 
-        render_text(screen, "SIB", 50, (220, 65), (255, 125, 125))
-        render_text(screen, "Capture The Flag Edition", 30, (130, 110), (255, 255, 255))
+        render_text(screen, "SIB", 50, (220, 85), (255, 125, 125))
+        render_text(screen, "Capture The Flag Edition", 30, (130, 125), (255, 255, 255))
         for btn in self.menu_buttons:
             btn.draw(screen, self.font, pygame.mouse.get_pos())
 
@@ -104,6 +112,11 @@ class Menu:
     def draw_settings(self, screen: Any) -> None:
         from game.utils.helpers import render_text
 
+        # draw background stretched to the screen size if available
+        if getattr(self, "background", None) is not None:
+            bg = pygame.transform.scale(self.background, screen.get_size())
+            screen.blit(bg, (0, 0))
+
         render_text(screen, "Settings", 42, (190, 40), (255, 255, 255))
 
         label_font = pygame.font.SysFont(None, 28)
@@ -126,6 +139,11 @@ class Menu:
     def draw_map_selector(self, screen: Any) -> None:
         from game.utils.helpers import render_text
 
+        # draw background stretched to the screen size if available
+        if getattr(self, "background", None) is not None:
+            bg = pygame.transform.scale(self.background, screen.get_size())
+            screen.blit(bg, (0, 0))
+
         render_text(screen, "Map Selector", 42, (155, 40), (255, 255, 255))
         for btn in self.map_selector_buttons:
             btn.draw(screen, self.font, pygame.mouse.get_pos())
@@ -141,10 +159,10 @@ class Menu:
         tile_size = scale
 
         colors = {
-            0: (50, 50, 50),
-            1: (100, 100, 100),
-            2: (0, 255, 0),
-            3: (255, 0, 0),
+            0: (30, 30, 30),
+            1: (87, 89, 91),
+            2: (152, 79, 9),
+            3: (180, 180, 180),
         }
 
         for y, row in enumerate(map_obj.boxes):

@@ -40,6 +40,7 @@ _flag = None
 _bullet = None
 _tanks = None
 _bases = None
+_menu_background = None
 
 
 # Getter functions that load images on first use
@@ -120,3 +121,11 @@ def get_bases() -> List[pygame.Surface]:
             load_image("base_gray.png"),
         ]
     return _bases
+
+
+def get_menu_background() -> pygame.Surface:
+    global _menu_background
+    
+    if _menu_background is None:
+        _menu_background = load_image("menu_background.png")
+    return _menu_background

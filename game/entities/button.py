@@ -25,7 +25,7 @@ class Button:
         if self.rect.collidepoint(mouse_pos):
             color = (125, 125, 125)
         else:
-            color = (255, 255, 255)
+            color = (200, 200, 200)
 
         pygame.draw.rect(surface, color, self.rect)
 
