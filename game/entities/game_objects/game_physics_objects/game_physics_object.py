@@ -1,40 +1,65 @@
+import settings
 from game.entities.game_objects.game_object import GameObject
 from game.utils import image_loader
 import pymunk
 import math
 import pygame
+from typing import Union
 
 DEBUG = False  # Change this to set it in debug mode
 
 
-def physics_to_display(x):
-    """ This function is used to convert coordinates in the physic engine into the display coordinates """
-    return x * image_loader.TILE_SIZE
+def physics_to_display(
+    x: Union[float, pymunk.Vec2d]
+) -> Union[float, pymunk.Vec2d]:
+    """Convert physics engine coordinates to display coordinates (pixels).
+
+    Supports both scalar and Vec2d inputs.
+    """
+    return x * settings.TILE_SIZE
+
 
 class GamePhysicsObject(GameObject):
-    """ This class extends GameObject and it is used for objects which have a
-        physical shape (such as tanks and boxes). This class handle the physical
-        interaction of the objects.
+    """Base class for objects that have a physical body in the physics engine.
+
+    Examples: tanks, boxes.
     """
 
-    def __init__(self, x, y, orientation, sprite, space, movable):
-        """ Takes as parameters the starting coordinate (x,y), the orientation, the sprite (aka the image
-            representing the object), the physic engine object (space) and whether the object can be
-            moved (movable).
+    def __init__(
+        self,
+        x: float,
+        y: float,
+        orientation: float,
+        sprite: pygame.Surface,
+        space: pymunk.Space,
+        movable: bool,
+    ) -> None:
+        """Create a physics object.
+
+        Args:
+            x, y: initial position in physics coordinates.
+            orientation: rotation in degrees.
+            sprite: visual surface to render.
+            space: pymunk.Space to attach the body/shape to.
+            movable: whether the body is dynamic or static.
         """
         super().__init__(sprite)
 
-        # Half dimensions of the object converted from screen coordinates to physic coordinates
-        half_width = 0.5 * self.sprite.get_width() / image_loader.TILE_SIZE
-        half_height = 0.5 * self.sprite.get_height() / image_loader.TILE_SIZE
+        # Half dimensions of the object converted from screen coordinates
+        # to physics coordinates
+        half_width = 0.5 * self.sprite.get_width() / settings.TILE_SIZE
+        half_height = 0.5 * self.sprite.get_height() / settings.TILE_SIZE
 
-        # Physical objects have a rectangular shape, the points correspond to the corners of that shape.
-        points = [[-half_width, -half_height],
-                  [-half_width, half_height],
-                  [half_width, half_height],
-                  [half_width, -half_height]]
+        # Physical objects have a rectangular shape; the points correspond
+        # to the corners of that rectangle.
+        points = [
+            [-half_width, -half_height],
+            [-half_width, half_height],
+            [half_width, half_height],
+            [half_width, -half_height],
+        ]
         self.points = points
-        # Create a body (which is the physical representation of this game object in the physic engine)
+        # Create a body (the physical representation in the physics engine)
         if movable:
             # Create a movable object with some mass and moments
             # (considering the game is a top view game, with no gravity,
@@ -43,29 +68,36 @@ class GamePhysicsObject(GameObject):
             moment = pymunk.moment_for_poly(mass, points)
             self.body = pymunk.Body(mass, moment)
         else:
-            self.body = pymunk.Body(body_type=pymunk.Body.STATIC)  # Create a non movable (static) object
+            self.body = pymunk.Body(
+                body_type=pymunk.Body.STATIC
+            )  # Create a non movable (static) object
 
         self.body.position = x, y
-        self.body.angle = math.radians(orientation)       # orientation is provided in degress, but pymunk expects radians.
-        self.shape = pymunk.Poly(self.body, points)  # Create a polygon shape using the corner of the rectangle
+        self.body.angle = math.radians(
+            orientation
+        )  # orientation is provided in degress, but pymunk expects radians.
+        self.shape = pymunk.Poly(
+            self.body, points
+        )  # Create a polygon shape using the corner of the rectangle
         self.shape.parent = self
 
-        # Set some value for friction and elasticity, which defines interraction in case of a colision
+        # Set friction and elasticity values; these define interaction during
+        # collisions (left commented out by default).
         # self.shape.friction = 0.5
         # self.shape.elasticity = 0.1
 
         # Add the object to the physic engine
         space.add(self.body, self.shape)
 
-    def screen_position(self):
-        """ Converts the body's position in the physics engine to screen coordinates. """
+    def screen_position(self) -> pymunk.Vec2d:
+        """Return the display position (pixels) for the object's body."""
         return physics_to_display(self.body.position)
 
-    def screen_orientation(self):
-        """ Angles are reversed from the engine to the display. """
+    def screen_orientation(self) -> float:
+        """Return rotation for rendering (degrees)."""
         return -math.degrees(self.body.angle)
 
-    def update_screen(self, screen):
+    def update_screen(self, screen: pygame.Surface) -> None:
         super().update_screen(screen)
         # debug draw
         if DEBUG:
@@ -73,4 +105,5 @@ class GamePhysicsObject(GameObject):
 
             ps = [physics_to_display(p) for p in ps]
             ps += [ps[0]]
-            pygame.draw.lines(screen, pygame.color.THECOLORS["red"], False, ps, 1)
+            color = pygame.color.THECOLORS["red"]
+            pygame.draw.lines(screen, color, False, ps, 1)

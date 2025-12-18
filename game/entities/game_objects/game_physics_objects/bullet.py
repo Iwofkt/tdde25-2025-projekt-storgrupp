@@ -1,14 +1,32 @@
 import pymunk
-from config.settings import BULLET_SPEED, TILE_SIZE, COLLISION_TYPE
-from game.entities.game_objects.game_physics_objects.game_physics_object import GamePhysicsObject
+import settings as settings
+from typing import Optional
+
+from game.entities.game_objects.game_physics_objects.game_physics_object import (
+    GamePhysicsObject,
+)
 
 
 class Bullet(GamePhysicsObject):
-    def __init__(self, x, y, orientation, sprite, space):
+    """Simple bullet object that moves at a fixed speed in its forward dir."""
+
+    def __init__(
+        self,
+        x: float,
+        y: float,
+        orientation: float,
+        sprite: object,
+        bullet_speed: float,
+        space: pymunk.Space,
+    ) -> None:
         super().__init__(x, y, orientation, sprite, space, True)
-        self.shape.collision_type = COLLISION_TYPE["bullet"]
+        self.shape.collision_type = settings.COLLISION_TYPE["bullet"]
 
-        self.follow = None
+        self.follow: Optional[object] = None
+        self.bullet_speed: float = bullet_speed
 
-    def update(self):
-        self.body.velocity = pymunk.Vec2d(0, BULLET_SPEED).rotated(self.body.angle)
+    def update(self) -> None:
+        """Update bullet velocity each tick."""
+        self.body.velocity = pymunk.Vec2d(0, self.bullet_speed).rotated(
+            self.body.angle
+        )

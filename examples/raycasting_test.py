@@ -21,21 +21,22 @@ player_angle = math.pi
 
 # map
 MAP = (
-    '########'
-    '# #    #'
-    '# #  ###'
-    '#      #'
-    '#      #'
-    '#  ##  #'
-    '#   #  #'
-    '########'
+    "########"
+    "# #    #"
+    "# #  ###"
+    "#      #"
+    "#      #"
+    "#  ##  #"
+    "#   #  #"
+    "########"
 )
 
 # init pygame
 pygame.init()
 win = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-pygame.display.set_caption('Raycasting Shadows')
+pygame.display.set_caption("Raycasting Shadows")
 clock = pygame.time.Clock()
+
 
 # draw map
 def draw_map():
@@ -44,9 +45,10 @@ def draw_map():
             square = row * MAP_SIZE + col
             pygame.draw.rect(
                 win,
-                (60, 60, 60) if MAP[square] == '#' else (30, 30, 30),
-                (col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE - 2, TILE_SIZE - 2)
+                (60, 60, 60) if MAP[square] == "#" else (30, 30, 30),
+                (col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE - 2, TILE_SIZE - 2),
             )
+
 
 # raycasting light and shadow system
 def cast_light():
@@ -62,7 +64,7 @@ def cast_light():
             row = int(target_y / TILE_SIZE)
             square = row * MAP_SIZE + col
 
-            if square >= 0 and square < len(MAP) and MAP[square] == '#':
+            if square >= 0 and square < len(MAP) and MAP[square] == "#":
                 light_points.append((target_x, target_y))
                 break
         else:
@@ -78,10 +80,13 @@ def cast_light():
     shadow_surface.fill((0, 0, 0, 230))  # mostly dark
 
     # draw light cone polygon
-    pygame.draw.polygon(shadow_surface, (0, 0, 0, 0), [(player_x, player_y)] + light_points)
+    pygame.draw.polygon(
+        shadow_surface, (0, 0, 0, 0), [(player_x, player_y)] + light_points
+    )
 
     # blend it onto the screen
     win.blit(shadow_surface, (0, 0))
+
 
 # main game loop
 while True:
@@ -100,15 +105,22 @@ while True:
     # draw player
     pygame.draw.circle(win, (255, 100, 100), (int(player_x), int(player_y)), 6)
     pygame.draw.line(
-        win, (255, 255, 100),
+        win,
+        (255, 255, 100),
         (player_x, player_y),
-        (player_x - math.sin(player_angle) * 30, player_y + math.cos(player_angle) * 30), 2
+        (
+            player_x - math.sin(player_angle) * 30,
+            player_y + math.cos(player_angle) * 30,
+        ),
+        2,
     )
 
     # player movement
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_LEFT]: player_angle -= 0.1
-    if keys[pygame.K_RIGHT]: player_angle += 0.1
+    if keys[pygame.K_LEFT]:
+        player_angle -= 0.1
+    if keys[pygame.K_RIGHT]:
+        player_angle += 0.1
     if keys[pygame.K_UP]:
         player_x += -math.sin(player_angle) * 5
         player_y += math.cos(player_angle) * 5
