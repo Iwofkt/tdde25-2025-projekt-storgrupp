@@ -44,6 +44,7 @@ class Renderer:
         The order of drawing is: background, game objects, particles, boxes,
         lights, text, and finally flip the display buffer.
         """
+        self.background = self._create_background()
         self.screen.blit(self.background, (0, 0))
 
         # Draw game objects; tanks respect their `show` flag
