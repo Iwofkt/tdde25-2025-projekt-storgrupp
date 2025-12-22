@@ -196,7 +196,7 @@ class Raycasting:
         screen.blit(self.surface, (0, 0), special_flags=BLEND_RGB_ADD)
 
         # Optional: draw the collision shape outline for debugging
-        if True:  # Set to True to enable debug drawing
+        if False:  # Set to True to enable debug drawing
             if self.shape and hasattr(self.shape, "get_vertices"):
                 try:
                     # Get vertices in world coordinates
