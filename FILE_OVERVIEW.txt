@@ -168,18 +168,6 @@ config/
 
 ================================================================================
 
-documentation/
-
-- documentation/filestruct.md
-  - Human-written overview of the folder structure.
-  - Not used at runtime.
-
-- documentation/todo.md
-  - Project TODO notes.
-  - Not used at runtime.
-
-================================================================================
-
 examples/
 
 - examples/Basics.py

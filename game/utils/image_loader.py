@@ -125,7 +125,7 @@ def get_bases() -> List[pygame.Surface]:
 
 def get_menu_background() -> pygame.Surface:
     global _menu_background
-    
+
     if _menu_background is None:
         _menu_background = load_image("menu_background.png")
     return _menu_background
